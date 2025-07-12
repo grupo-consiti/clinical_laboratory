@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Menú Principal -->
+        <menuitem 
+            id="lims_menu_root"
+            name="Laboratorio"
+            sequence="10"/>
+
+        <!-- Submenú de Órdenes de Laboratorio -->
+        <menuitem
+            id="lims_menu_orders"
+            name="Órdenes de Laboratorio"
+            parent="lims_menu_root"
+            sequence="10"/>
+
+        <!-- Submenú de Pacientes -->
+        <menuitem
+            id="lims_menu_patients"
+            name="Pacientes"
+            parent="lims_menu_root"
+            action="base.action_partner_customer_form"
+            sequence="20"/>
+
+        <!-- Submenú de Configuración -->
+        <menuitem
+            id="lims_menu_config"
+            name="Configuración"
+            parent="lims_menu_root"
+            sequence="100"/>
+
+        <!-- Submenú de Catálogo de Pruebas -->
+        <menuitem
+            id="lims_menu_tests_catalog"
+            name="Catálogo de Pruebas"
+            parent="lims_menu_config"
+            sequence="10"/>
+
+    </data>
+</odoo>
