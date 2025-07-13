@@ -1,0 +1,28 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "Gestión de Laboratorio Clínico (LIMS)",
+    'summary': """
+        Módulo para la gestión integral de un laboratorio clínico, desde la
+        recepción de pacientes hasta la entrega de resultados.""",
+    'description': """
+        Este módulo cubre todo el flujo de trabajo de un laboratorio clínico:
+        - Registro de pacientes y órdenes de laboratorio.
+        - Gestión y trazabilidad de muestras.
+        - Ingreso y validación de resultados.
+        - Generación de informes en PDF.
+        - Integración con Facturación, Ventas e Inventario de Odoo.
+    """,
+    'author': "Gemini",
+    'website': "https://gitea.grupoconsiti.com/luis_portillo/clinical_laboratory",
+    'category': 'Industries',
+    'version': '18.0.1.0.0',
+    'depends': ['base', 'sale_management', 'stock', 'account'],
+    'data': [
+        'security/lims_security.xml',
+        'security/ir.model.access.csv',
+        'views/menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}
