@@ -55,6 +55,26 @@ Esto asegura que el formato del mensaje del commit se preserve correctamente.
 
 ---
 
+## Crear un Pull Request
+
+Para crear un pull request (PR), se utiliza el comando `tea pulls create`. Debes especificar la rama base (hacia donde van los cambios) y la rama `head` (tu rama actual), junto con un título que referencie el issue que resuelve.
+
+**Formato del comando:**
+```bash
+tea pulls create --base "<rama_base>" --head "<tu_rama>" --title "<Tipo>(#issue): Título descriptivo"
+```
+
+**Ejemplo:**
+```bash
+tea pulls create --base "dev" --head "feature/3-core-setup" --title "feat(#3): Actualiza instrucciones en GEMINI.md"
+```
+
+- `--base`: La rama de destino (ej. `dev`, `main`).
+- `--head`: Tu rama de trabajo actual.
+- `--title`: Un título claro que incluya el tipo de cambio (`feat`, `fix`, `docs`) y el número de issue.
+
+---
+
 ## Contexto del Proyecto
 
 Al iniciar cada sesión de trabajo, es **mandatorio** leer los siguientes documentos para comprender el contexto completo de los requerimientos y el diseño técnico:
