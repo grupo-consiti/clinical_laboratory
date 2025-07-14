@@ -85,8 +85,7 @@
                 (0, 0, {'view_mode': 'form', 'view_id': ref('view_lab_sample_form')})]"/>
             <field name="domain">[('is_lab_sample', '=', True)]</field>
             <field name="context" eval="{
-                'default_is_lab_sample': True,
-                'default_product_id': ref('lims_management.product_lab_sample')
+                'default_is_lab_sample': True
             }"/>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
@@ -136,5 +135,30 @@
             parent="lims_menu_config"
             action="action_lims_analysis_catalog"
             sequence="10"/>
+
+        <!-- Acción de Ventana para Tipos de Muestra -->
+        <record id="action_lims_sample_type_catalog" model="ir.actions.act_window">
+            <field name="name">Tipos de Muestra</field>
+            <field name="res_model">product.template</field>
+            <field name="view_mode">kanban,form</field>
+            <field name="domain">[('is_sample_type', '=', True)]</field>
+            <field name="context" eval="{
+                'default_is_sample_type': True,
+                'default_type': 'service'
+            }"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crea un nuevo tipo de muestra
+                </p>
+            </field>
+        </record>
+
+        <!-- Menú para Tipos de Muestra -->
+        <menuitem
+            id="lims_menu_sample_type_catalog"
+            name="Tipos de Muestra"
+            parent="lims_menu_config"
+            action="action_lims_sample_type_catalog"
+            sequence="20"/>
     </data>
 </odoo>

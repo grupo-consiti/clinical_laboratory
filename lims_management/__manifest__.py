@@ -22,7 +22,6 @@
         'security/ir.model.access.csv',
         'data/ir_sequence.xml',
         'data/product_category.xml',
-        'data/product_data.xml',
         'views/partner_views.xml',
         'views/analysis_views.xml',
         'views/sale_order_views.xml',
@@ -32,6 +31,7 @@
     'demo': [
         'demo/z_lims_demo.xml',
         'demo/z_analysis_demo.xml',
+        'demo/z_sample_demo.xml',
     ],
     'installable': True,
     'application': True,

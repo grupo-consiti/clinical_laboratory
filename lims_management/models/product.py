@@ -26,3 +26,8 @@ class ProductTemplate(models.Model):
         'analysis_id',
         string="Rangos de Referencia"
     )
+
+    is_sample_type = fields.Boolean(
+        string="Is a Sample Type",
+        help="Check if this product represents a type of laboratory sample container."
+    )
