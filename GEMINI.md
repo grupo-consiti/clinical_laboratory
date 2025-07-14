@@ -140,3 +140,104 @@ Busca errores en la salida. Si encuentras alguno, debes presentar un resumen del
 - **Errores de sintaxis:** Problemas en archivos Python (`.py`) o XML (`.views`, `.xml`).
 - **Permisos incorrectos:** Problemas de acceso a archivos o directorios.
 - **Datos incorrectos:** Errores en los archivos de datos de demostración o iniciales.
+
+### Política de Persistencia de la Instancia
+
+Después de una instalación o actualización exitosa, la instancia de Odoo **debe permanecer activa** para permitir la validación manual por parte del usuario. **No se debe detener la instancia** (`docker-compose down -v`) hasta que el usuario confirme explícitamente que ha finalizado sus pruebas.
+
+---
+
+## Convenciones de Desarrollo en Odoo 18
+
+Para evitar errores recurrentes, es **mandatorio** seguir las siguientes convenciones específicas para Odoo 18, especialmente en lo que respecta a la definición de vistas.
+
+### Uso de Vistas de Lista (Tree Views)
+
+En Odoo 18, la etiqueta `<tree>` ha sido **reemplazada por `<list>`**. El uso de `<tree>` provocará un error de validación (`ValueError: Wrong value for ir.ui.view.type: 'tree'`).
+
+**Forma Incorrecta (Odoo < 18):**
+```xml
+<record id="view_example_tree" model="ir.ui.view">
+    <field name="arch" type="xml">
+        <tree string="Ejemplo">
+            <field name="name"/>
+        </tree>
+    </field>
+</record>
+```
+
+**Forma Correcta (Odoo 18):**
+```xml
+<record id="view_example_list" model="ir.ui.view">
+    <field name="arch" type="xml">
+        <list string="Ejemplo">
+            <field name="name"/>
+        </list>
+    </field>
+</record>
+```
+
+### Definición de Acciones de Ventana (`view_mode`)
+
+Consecuente con el cambio anterior, al definir una acción de ventana (`ir.actions.act_window`) que deba mostrar una vista de lista, el `view_mode` debe ser `'list,form'` en lugar de `'tree,form'`.
+
+**Forma Incorrecta:**
+```xml
+<record id="action_example" model="ir.actions.act_window">
+    <field name="name">Ejemplo</field>
+    <field name="res_model">example.model</field>
+    <field name="view_mode">tree,form</field>
+</record>
+```
+
+**Forma Correcta:**
+```xml
+<record id="action_example" model="ir.actions.act_window">
+    <field name="name">Ejemplo</field>
+    <field name="res_model">example.model</field>
+    <field name="view_mode">list,form</field>
+</record>
+
+### Atributos de Visibilidad (`attrs`)
+
+A partir de Odoo 17, el atributo `attrs` para controlar la visibilidad de los elementos ha sido **reemplazado por el uso directo de `invisible`**.
+
+**Forma Incorrecta (Odoo < 17):**
+```xml
+<field name="special_field" attrs="{'invisible': [('is_special', '=', False)]}"/>
+```
+
+**Forma Correcta (Odoo 18):**
+Se utiliza el atributo `invisible` con una expresión de dominio simplificada. La expresión se evalúa como verdadera para ocultar el campo.
+```xml
+<field name="special_field" invisible="not is_special"/>
+```
+O, de forma equivalente:
+```xml
+<field name="special_field" invisible="is_special == False"/>
+```
+
+### Uso de `ref()` en el Contexto de Acciones de Ventana
+
+La función `ref('module.xml_id')` se utiliza para obtener el ID de base de datos de un registro a partir de su ID XML. Sin embargo, esta función **solo existe en el servidor**.
+
+Cuando se define el `context` de una acción de ventana (`ir.actions.act_window`), este se evalúa en el cliente (navegador), donde `ref()` no está definido, causando un error `Name 'ref' is not defined`.
+
+Para solucionar esto, el `context` debe ser evaluado en el servidor utilizando el atributo `eval`.
+
+**Forma Incorrecta:**
+```xml
+<field name="context">{
+    'default_categ_id': ref('lims_management.product_category_analysis')
+}</field>
+```
+Esto envía la cadena `"{'default_categ_id': ref(...)}"` al cliente, que no puede procesarla.
+
+**Forma Correcta:**
+```xml
+<field name="context" eval="{
+    'default_categ_id': ref('lims_management.product_category_analysis')
+}"/>
+```
+Al usar `eval`, Odoo ejecuta la expresión en el servidor, reemplaza `ref(...)` por el ID numérico correspondiente, y envía un diccionario JSON válido al cliente.
+```
