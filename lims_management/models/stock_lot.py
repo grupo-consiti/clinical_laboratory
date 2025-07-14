@@ -33,3 +33,27 @@ class StockLot(models.Model):
         string='Collected by',
         default=lambda self: self.env.user
     )
+
+    state = fields.Selection([
+        ('collected', 'Recolectada'),
+        ('received', 'Recibida en Laboratorio'),
+        ('in_process', 'En Proceso'),
+        ('analyzed', 'Analizada'),
+        ('stored', 'Almacenada'),
+        ('disposed', 'Desechada')
+    ], string='Estado', default='collected', tracking=True)
+
+    def action_receive(self):
+        self.write({'state': 'received'})
+
+    def action_start_analysis(self):
+        self.write({'state': 'in_process'})
+
+    def action_complete_analysis(self):
+        self.write({'state': 'analyzed'})
+
+    def action_store(self):
+        self.write({'state': 'stored'})
+
+    def action_dispose(self):
+        self.write({'state': 'disposed'})
