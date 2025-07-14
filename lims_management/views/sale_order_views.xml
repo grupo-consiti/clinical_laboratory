@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Inherit Form View to Modify Sale Order for Lab Requests -->
+        <record id="view_order_form_inherit_lims" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.lims</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="doctor_id" invisible="not is_lab_request"/>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="string">Paciente</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']//field[@name='product_id']" position="attributes">
+                    <attribute name="domain">[('is_analysis', '=', True)]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit List View to Add Referring Doctor -->
+        <record id="view_order_tree_inherit_lims" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit.lims</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="doctor_id"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

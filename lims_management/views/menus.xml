@@ -53,6 +53,28 @@
             action="action_lims_doctor"
             sequence="30"/>
 
+        <!-- Acción de Ventana para Solicitudes de Laboratorio -->
+        <record id="action_lims_lab_request" model="ir.actions.act_window">
+            <field name="name">Solicitudes de Laboratorio</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('is_lab_request', '=', True)]</field>
+            <field name="context">{'default_is_lab_request': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crea una nueva solicitud de laboratorio
+                </p>
+            </field>
+        </record>
+
+        <!-- Menú para Solicitudes de Laboratorio -->
+        <menuitem
+            id="lims_menu_lab_requests"
+            name="Solicitudes de Laboratorio"
+            parent="lims_menu_root"
+            action="action_lims_lab_request"
+            sequence="15"/>
+
         <!-- Submenú de Configuración -->
         <menuitem
             id="lims_menu_config"

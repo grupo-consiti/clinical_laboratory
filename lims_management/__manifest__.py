@@ -16,7 +16,7 @@
     'website': "https://gitea.grupoconsiti.com/luis_portillo/clinical_laboratory",
     'category': 'Industries',
     'version': '18.0.1.0.0',
-    'depends': ['base', 'product'],
+    'depends': ['base', 'product', 'sale'],
     'data': [
         'security/lims_security.xml',
         'security/ir.model.access.csv',
@@ -24,11 +24,12 @@
         'data/product_category.xml',
         'views/partner_views.xml',
         'views/analysis_views.xml',
+        'views/sale_order_views.xml',
         'views/menus.xml',
     ],
     'demo': [
-        'demo/lims_demo.xml',
-        'demo/analysis_demo.xml',
+        'demo/z_lims_demo.xml',
+        'demo/z_analysis_demo.xml',
     ],
     'installable': True,
     'application': True,

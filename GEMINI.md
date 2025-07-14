@@ -240,4 +240,87 @@ Esto envía la cadena `"{'default_categ_id': ref(...)}"` al cliente, que no pued
 }"/>
 ```
 Al usar `eval`, Odoo ejecuta la expresión en el servidor, reemplaza `ref(...)` por el ID numérico correspondiente, y envía un diccionario JSON válido al cliente.
+
+### Herencia de Vistas y XPath
+
+Al heredar vistas para modificarlas, es crucial que las expresiones `XPath` sean precisas. Un error común es hacer referencia a campos o estructuras que han cambiado en la nueva versión de Odoo.
+
+**Ejemplo de Error:**
+Al intentar modificar las líneas de una orden de venta (`sale.order`), una expresión XPath que funcionaba en versiones anteriores puede fallar en Odoo 18.
+
+**Expresión Incorrecta (para Odoo < 18):**
+```xml
+<xpath expr="//field[@name='order_line']/tree/field[@name='product_template_id']" position="attributes">
+    <attribute name="domain">[('is_analysis', '=', True)]</attribute>
+</xpath>
 ```
+Esta expresión falla por dos razones:
+1.  La vista de líneas ahora usa `<list>` en lugar de `<tree>`.
+2.  El campo del producto en las líneas de venta es `product_id`, no `product_template_id`.
+
+**Expresión Correcta (para Odoo 18):**
+Para hacer la expresión más robusta y compatible, se puede usar `//` para buscar en cualquier nivel descendiente.
+```xml
+<xpath expr="//field[@name='order_line']//field[@name='product_id']" position="attributes">
+    <attribute name="domain">[('is_analysis', '=', True)]</attribute>
+</xpath>
+```
+Esta expresión busca el campo `product_id` dentro del campo `order_line`, sin importar si está dentro de una etiqueta `<list>` o `<tree>`, haciendo la herencia más resistente a cambios menores de estructura.
+
+---
+
+## Consultar la Base de Datos con un Script
+
+Interactuar con la base de datos directamente usando `psql` a través de `docker-compose exec` puede ser complicado debido a la forma en que el shell maneja las comillas. Una alternativa más robusta y confiable es utilizar un script de Python que aproveche el ORM de Odoo.
+
+### Procedimiento
+
+1.  **Crear un Script de Python:**
+    Crea un script que se conecte a la base de datos y ejecute la consulta deseada.
+
+    **Ejemplo (`verify_products.py`):**
+    ```python
+    import odoo
+    import json
+
+    def verify_lab_order_products(cr):
+        cr.execute("""
+            SELECT
+                so.name AS order_name,
+                sol.id AS line_id,
+                pt.name->>'en_US' AS product_name,
+                pt.is_analysis
+            FROM
+                sale_order so
+            JOIN
+                sale_order_line sol ON so.id = sol.order_id
+            JOIN
+                product_product pp ON sol.product_id = pp.id
+            JOIN
+                product_template pt ON pp.product_tmpl_id = pt.id
+            WHERE
+                so.is_lab_request = TRUE;
+        """)
+        return cr.fetchall()
+
+    if __name__ == '__main__':
+        db_name = 'lims_demo'
+        registry = odoo.registry(db_name)
+        with registry.cursor() as cr:
+            results = verify_lab_order_products(cr)
+            print(json.dumps(results, indent=4))
+    ```
+
+2.  **Copiar el Script al Contenedor:**
+    Usa el comando `docker cp` para copiar el script al contenedor de Odoo.
+    ```bash
+    docker cp verify_products.py lims_odoo:/tmp/verify_products.py
+    ```
+
+3.  **Ejecutar el Script:**
+    Ejecuta el script dentro del contenedor usando `docker-compose exec`.
+    ```bash
+    docker-compose exec odoo python3 /tmp/verify_products.py
+    ```
+
+Este método evita los problemas de entrecomillado y permite ejecutar consultas complejas de manera confiable.
