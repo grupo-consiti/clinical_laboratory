@@ -27,7 +27,7 @@ Por lo tanto, el plan se centrará en adaptar y extender el modelo `sale.order` 
         -   [x] Añadir el campo `doctor_id` cerca del campo del paciente.
         -   [x] Cambiar la etiqueta (string) del campo `partner_id` de "Cliente" a "Paciente".
         -   [x] **(Nuevo)** Aplicar un dominio al campo `partner_id` para que solo muestre contactos que sean pacientes (`is_patient = True`).
-        -   [x] **(Nuevo)** Corregir y asegurar que el dominio en el campo `product_id` de las líneas de la orden restrinja la selección únicamente a análisis clínicos (`is_analysis = True`).
+        -   [x] **(Nuevo)** Corregir y asegurar que el dominio en el campo `product_template_id` de las líneas de la orden restrinja la selección únicamente a análisis clínicos (`is_analysis = True`).
     -   [x] **Heredar la vista de lista (tree/list) de `sale.order`** para:
         -   Añadir la columna "Médico Remitente" (`doctor_id`).
 

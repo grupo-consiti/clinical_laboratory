@@ -13,8 +13,9 @@
                 </xpath>
                 <xpath expr="//field[@name='partner_id']" position="attributes">
                     <attribute name="string">Paciente</attribute>
+                    <attribute name="domain">[('is_patient', '=', True)]</attribute>
                 </xpath>
-                <xpath expr="//field[@name='order_line']//field[@name='product_id']" position="attributes">
+                <xpath expr="//notebook/page[@name='order_lines']//field[@name='product_template_id']" position="attributes">
                     <attribute name="domain">[('is_analysis', '=', True)]</attribute>
                 </xpath>
             </field>
