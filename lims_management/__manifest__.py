@@ -20,6 +20,7 @@
     'data': [
         'security/lims_security.xml',
         'security/ir.model.access.csv',
+        'data/ir_sequence.xml',
         'views/menus.xml',
         'views/partner_views.xml',
     ],

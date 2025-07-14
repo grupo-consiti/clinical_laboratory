@@ -6,7 +6,8 @@
         <record id="demo_patient_1" model="res.partner">
             <field name="name">Ana Torres</field>
             <field name="is_patient" eval="True"/>
-            <field name="patient_identifier">P0001</field>
+            <field name="patient_identifier">P-A87B01</field>
+            <field name="origin">Carga Inicial</field>
             <field name="birthdate_date">1985-05-15</field>
             <field name="gender">female</field>
             <field name="phone">+1-202-555-0174</field>
@@ -16,7 +17,8 @@
         <record id="demo_patient_2" model="res.partner">
             <field name="name">Carlos Ruiz</field>
             <field name="is_patient" eval="True"/>
-            <field name="patient_identifier">P0002</field>
+            <field name="patient_identifier">P-C45D02</field>
+            <field name="origin">Carga Inicial</field>
             <field name="birthdate_date">1992-11-20</field>
             <field name="gender">male</field>
             <field name="phone">+1-202-555-0192</field>

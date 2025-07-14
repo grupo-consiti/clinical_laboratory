@@ -12,7 +12,8 @@
                         <group>
                             <group>
                                 <field name="is_patient"/>
-                                <field name="patient_identifier" invisible="not is_patient"/>
+                                <field name="patient_identifier" invisible="not is_patient" readonly="patient_identifier"/>
+                                <field name="origin" readonly="id" invisible="not is_patient"/>
                                 <field name="birthdate_date" invisible="not is_patient"/>
                                 <field name="gender" invisible="not is_patient"/>
                             </group>
