@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <!-- Vista de árbol para Pacientes -->
+        <record id="view_patient_tree" model="ir.ui.view">
+            <field name="name">res.partner.tree.patient</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <list string="Pacientes">
+                    <field name="patient_identifier"/>
+                    <field name="name"/>
+                    <field name="gender"/>
+                    <field name="birthdate_date"/>
+                </list>
+            </field>
+        </record>
+
         <!-- Hereda la vista de formulario para añadir una pestaña de "Información Clínica" -->
         <record id="view_partner_form_lims" model="ir.ui.view">
             <field name="name">res.partner.form.lims</field>
