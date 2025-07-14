@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Datos de Demostración para Pacientes -->
+        <record id="demo_patient_1" model="res.partner">
+            <field name="name">Ana Torres</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P0001</field>
+            <field name="phone">+1-202-555-0174</field>
+            <field name="email">ana.torres@example.com</field>
+        </record>
+
+        <record id="demo_patient_2" model="res.partner">
+            <field name="name">Carlos Ruiz</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P0002</field>
+            <field name="phone">+1-202-555-0192</field>
+            <field name="email">carlos.ruiz@example.com</field>
+        </record>
+
+        <!-- Datos de Demostración para Médicos -->
+        <record id="demo_doctor_1" model="res.partner">
+            <field name="name">Dr. Luis Herrera</field>
+            <field name="is_doctor" eval="True"/>
+            <field name="doctor_license">L-98765</field>
+            <field name="phone">+1-202-555-0145</field>
+            <field name="email">luis.herrera@hospital.com</field>
+        </record>
+
+        <record id="demo_doctor_2" model="res.partner">
+            <field name="name">Dra. Sofia Vargas</field>
+            <field name="is_doctor" eval="True"/>
+            <field name="doctor_license">L-54321</field>
+            <field name="phone">+1-202-555-0133</field>
+            <field name="email">sofia.vargas@clinic.com</field>
+        </record>
+
+    </data>
+</odoo>
