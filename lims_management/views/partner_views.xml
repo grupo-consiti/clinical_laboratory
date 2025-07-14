@@ -15,6 +15,20 @@
             </field>
         </record>
 
+        <!-- Vista de lista para Doctores -->
+        <record id="view_doctor_tree" model="ir.ui.view">
+            <field name="name">res.partner.tree.doctor</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <list string="Doctores">
+                    <field name="name"/>
+                    <field name="doctor_license"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                </list>
+            </field>
+        </record>
+
         <!-- Hereda la vista de formulario para añadir una pestaña de "Información Clínica" -->
         <record id="view_partner_form_lims" model="ir.ui.view">
             <field name="name">res.partner.form.lims</field>
