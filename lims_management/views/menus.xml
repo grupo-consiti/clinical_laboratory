@@ -66,12 +66,12 @@
             <field name="res_model">product.template</field>
             <field name="view_mode">kanban,form</field>
             <field name="domain">[('is_analysis', '=', True)]</field>
-            <field name="context">{
+            <field name="context" eval="{
                 'default_is_analysis': True,
                 'default_type': 'service',
                 'default_purchase_ok': False,
                 'default_categ_id': ref('lims_management.product_category_analysis')
-            }</field>
+            }"/>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
                     Crea un nuevo análisis clínico

@@ -29,14 +29,14 @@
   - [x] Mostrar campos condicionalmente (`is_analysis = True`).
   - [x] Crear una vista de árbol independiente para los rangos de referencia (`lims.analysis.range`).
   - [x] En la vista de formulario del producto, referenciar la nueva vista de árbol para el campo `value_range_ids`.
-  - [ ] **(Nuevo)** Modificar las etiquetas en la acción de ventana para que se muestre "Análisis Clinico" en lugar de "Producto".
+  - [x] **(Nuevo)** Modificar las etiquetas en la acción de ventana para que se muestre "Análisis Clinico" en lugar de "Producto".
 
 - [x] **Crear el Menú "Catálogo de Análisis":**
 
   - [x] Modificar `lims_management/views/menus.xml`.
   - [x] Crear una nueva acción de ventana (`ir.actions.act_window`).
-  - [ ] **(Nuevo)** Definir valores por defecto en el `context` de la acción para: `type`, `purchase_ok`, `categ_id`.
-  - [ ] **(Nuevo)** Crear la categoría de producto "Análisis Clínico" mediante un archivo de datos.
+  - [x] **(Nuevo)** Definir valores por defecto en el `context` de la acción para: `type`, `purchase_ok`, `categ_id`.
+  - [x] **(Nuevo)** Crear la categoría de producto "Análisis Clínico" mediante un archivo de datos.
   - [x] Crear un `menuitem` para "Catálogo de Análisis".
 
 - [x] **Actualizar el Manifiesto (`__manifest__.py`):**
@@ -49,11 +49,11 @@
   - [x] Revisar logs de `odoo_init`.
   - [x] Verificar la funcionalidad en la interfaz de Odoo.
 
-- [ ] **(Nuevo) Crear Datos de Demostración:**
-    - [ ] Crear el archivo `demo/analysis_demo.xml`.
-    - [ ] Definir registros de ejemplo para análisis clínicos (Hemograma, Perfil Lipídico, etc.).
-    - [ ] Asegurarse de que los datos de demostración incluyan la configuración de los rangos de referencia.
-    - [ ] Añadir el archivo `analysis_demo.xml` a la clave `demo` en `__manifest__.py`.
+- [x] **(Nuevo) Crear Datos de Demostración:**
+    - [x] Crear el archivo `demo/analysis_demo.xml`.
+    - [x] Definir registros de ejemplo para análisis clínicos (Hemograma, Perfil Lipídico, etc.).
+    - [x] Asegurarse de que los datos de demostración incluyan la configuración de los rangos de referencia.
+    - [x] Añadir el archivo `analysis_demo.xml` a la clave `demo` en `__manifest__.py`.
 
 ---
 

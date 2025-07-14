@@ -141,6 +141,10 @@ Busca errores en la salida. Si encuentras alguno, debes presentar un resumen del
 - **Permisos incorrectos:** Problemas de acceso a archivos o directorios.
 - **Datos incorrectos:** Errores en los archivos de datos de demostración o iniciales.
 
+### Política de Persistencia de la Instancia
+
+Después de una instalación o actualización exitosa, la instancia de Odoo **debe permanecer activa** para permitir la validación manual por parte del usuario. **No se debe detener la instancia** (`docker-compose down -v`) hasta que el usuario confirme explícitamente que ha finalizado sus pruebas.
+
 ---
 
 ## Convenciones de Desarrollo en Odoo 18
@@ -212,4 +216,28 @@ O, de forma equivalente:
 ```xml
 <field name="special_field" invisible="is_special == False"/>
 ```
+
+### Uso de `ref()` en el Contexto de Acciones de Ventana
+
+La función `ref('module.xml_id')` se utiliza para obtener el ID de base de datos de un registro a partir de su ID XML. Sin embargo, esta función **solo existe en el servidor**.
+
+Cuando se define el `context` de una acción de ventana (`ir.actions.act_window`), este se evalúa en el cliente (navegador), donde `ref()` no está definido, causando un error `Name 'ref' is not defined`.
+
+Para solucionar esto, el `context` debe ser evaluado en el servidor utilizando el atributo `eval`.
+
+**Forma Incorrecta:**
+```xml
+<field name="context">{
+    'default_categ_id': ref('lims_management.product_category_analysis')
+}</field>
+```
+Esto envía la cadena `"{'default_categ_id': ref(...)}"` al cliente, que no puede procesarla.
+
+**Forma Correcta:**
+```xml
+<field name="context" eval="{
+    'default_categ_id': ref('lims_management.product_category_analysis')
+}"/>
+```
+Al usar `eval`, Odoo ejecuta la expresión en el servidor, reemplaza `ref(...)` por el ID numérico correspondiente, y envía un diccionario JSON válido al cliente.
 ```
