@@ -25,6 +25,7 @@
     - [x] Mostrar campos condicionalmente (`is_analysis = True`).
     - [x] Crear una vista de árbol independiente para los rangos de referencia (`lims.analysis.range`).
     - [x] En la vista de formulario del producto, referenciar la nueva vista de árbol para el campo `value_range_ids`.
+    - [ ] **(Nuevo)** Modificar las etiquetas en la acción de ventana para que se muestre "Análisis" en lugar de "Producto".
 
 - [x] **Crear el Menú "Catálogo de Análisis":**
     - [x] Modificar `lims_management/views/menus.xml`.
