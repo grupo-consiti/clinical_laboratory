@@ -21,6 +21,7 @@
         'security/lims_security.xml',
         'security/ir.model.access.csv',
         'views/menus.xml',
+        'views/partner_views.xml',
     ],
     'installable': True,
     'application': True,
