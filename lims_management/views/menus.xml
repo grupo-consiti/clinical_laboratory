@@ -75,6 +75,34 @@
             action="action_lims_lab_request"
             sequence="15"/>
 
+        <!-- Acción de Ventana para Muestras de Laboratorio -->
+        <record id="action_lims_lab_sample" model="ir.actions.act_window">
+            <field name="name">Muestras de Laboratorio</field>
+            <field name="res_model">stock.lot</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_lab_sample_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_lab_sample_form')})]"/>
+            <field name="domain">[('is_lab_sample', '=', True)]</field>
+            <field name="context" eval="{
+                'default_is_lab_sample': True,
+                'default_product_id': ref('lims_management.product_lab_sample')
+            }"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crea una nueva muestra de laboratorio
+                </p>
+            </field>
+        </record>
+
+        <!-- Menú para Muestras de Laboratorio -->
+        <menuitem
+            id="lims_menu_lab_samples"
+            name="Muestras"
+            parent="lims_menu_root"
+            action="action_lims_lab_sample"
+            sequence="16"/>
+
         <!-- Submenú de Configuración -->
         <menuitem
             id="lims_menu_config"
