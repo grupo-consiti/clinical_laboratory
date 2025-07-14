@@ -44,7 +44,12 @@ Por lo tanto, el plan se centrará en adaptar y extender el modelo `sale.order` 
     -   [ ] Añadir el nuevo archivo de vistas `sale_order_views.xml` a la lista `data` en `__manifest__.py`.
     -   [ ] Asegurar que los grupos de usuarios del laboratorio (ej. Recepcionista) tengan los permisos adecuados para crear y modificar órdenes de venta (`sale.order`).
 
--   **5. Verificación Final:**
+-   **5. Crear Datos de Demostración:**
+    -   [ ] Crear un nuevo archivo de datos de demostración para las solicitudes de laboratorio.
+    -   [ ] Definir al menos dos solicitudes de ejemplo que incluyan diferentes análisis y pacientes.
+    -   [ ] Añadir el nuevo archivo a la clave `demo` en `__manifest__.py`.
+
+-   **6. Verificación Final:**
     -   [ ] Reiniciar la instancia de Odoo para aplicar los cambios.
     -   [ ] Verificar en la interfaz que el nuevo menú "Solicitudes de Laboratorio" aparece y funciona.
     -   [ ] Comprobar que al crear una nueva solicitud, solo se puedan añadir análisis del catálogo y que se pueda seleccionar un médico remitente.
