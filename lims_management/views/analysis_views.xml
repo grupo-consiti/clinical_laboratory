@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista de Lista para Rangos de Referencia -->
+        <record id="view_lims_analysis_range_tree" model="ir.ui.view">
+            <field name="name">lims.analysis.range.tree</field>
+            <field name="model">lims.analysis.range</field>
+            <field name="arch" type="xml">
+                <list string="Rangos de Referencia" editable="bottom">
+                    <field name="gender"/>
+                    <field name="age_min"/>
+                    <field name="age_max"/>
+                    <field name="min_value"/>
+                    <field name="max_value"/>
+                    <field name="unit_of_measure"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Hereda la vista de formulario de producto para añadir la pestaña de Análisis -->
+        <record id="view_product_template_form_lims" model="ir.ui.view">
+            <field name="name">product.template.form.lims</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Configuración de Análisis" name="analysis_config"
+                          invisible="not is_analysis">
+                        <group>
+                            <group>
+                                <field name="analysis_type"/>
+                            </group>
+                            <group>
+                                <field name="technical_specifications"/>
+                            </group>
+                        </group>
+                        <separator string="Rangos de Referencia"/>
+                        <field name="value_range_ids"
+                               view_id="lims_management.view_lims_analysis_range_tree"/>
+                    </page>
+                </xpath>
+                <!-- Añade el campo is_analysis cerca del nombre del producto para fácil acceso -->
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="is_analysis"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
