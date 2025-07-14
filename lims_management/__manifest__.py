@@ -22,9 +22,11 @@
         'security/ir.model.access.csv',
         'data/ir_sequence.xml',
         'data/product_category.xml',
+        'data/product_data.xml',
         'views/partner_views.xml',
         'views/analysis_views.xml',
         'views/sale_order_views.xml',
+        'views/stock_lot_views.xml',
         'views/menus.xml',
     ],
     'demo': [
