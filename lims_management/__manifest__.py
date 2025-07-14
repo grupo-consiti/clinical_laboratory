@@ -16,13 +16,19 @@
     'website': "https://gitea.grupoconsiti.com/luis_portillo/clinical_laboratory",
     'category': 'Industries',
     'version': '18.0.1.0.0',
-    'depends': ['base', 'sale_management', 'stock', 'account'],
+    'depends': ['base'],
     'data': [
         'security/lims_security.xml',
         'security/ir.model.access.csv',
+        'data/ir_sequence.xml',
+        'views/partner_views.xml',
         'views/menus.xml',
+    ],
+    'demo': [
+        'data/lims_demo.xml',
     ],
     'installable': True,
     'application': True,
     'auto_install': False,
+    'license': 'LGPL-3',
 }

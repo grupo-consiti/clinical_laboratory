@@ -7,34 +7,50 @@
             name="Laboratorio"
             sequence="10"/>
 
-        <!-- Submenú de Órdenes de Laboratorio -->
-        <menuitem
-            id="lims_menu_orders"
-            name="Órdenes de Laboratorio"
-            parent="lims_menu_root"
-            sequence="10"/>
+        <!-- Acción de Ventana para Pacientes -->
+        <record id="action_lims_patient" model="ir.actions.act_window">
+            <field name="name">Pacientes</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="lims_management.view_patient_tree"/>
+            <field name="domain">[('is_patient', '=', True)]</field>
+            <field name="context">{'default_is_patient': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crea un nuevo paciente
+                </p>
+            </field>
+        </record>
 
         <!-- Submenú de Pacientes -->
         <menuitem
             id="lims_menu_patients"
             name="Pacientes"
             parent="lims_menu_root"
-            action="base.action_partner_customer_form"
+            action="action_lims_patient"
             sequence="20"/>
 
-        <!-- Submenú de Configuración -->
+        <!-- Acción de Ventana para Doctores -->
+        <record id="action_lims_doctor" model="ir.actions.act_window">
+            <field name="name">Doctores</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="lims_management.view_doctor_tree"/>
+            <field name="domain">[('is_doctor', '=', True)]</field>
+            <field name="context">{'default_is_doctor': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crea un nuevo doctor
+                </p>
+            </field>
+        </record>
+
+        <!-- Submenú de Doctores -->
         <menuitem
-            id="lims_menu_config"
-            name="Configuración"
+            id="lims_menu_doctors"
+            name="Doctores"
             parent="lims_menu_root"
-            sequence="100"/>
-
-        <!-- Submenú de Catálogo de Pruebas -->
-        <menuitem
-            id="lims_menu_tests_catalog"
-            name="Catálogo de Pruebas"
-            parent="lims_menu_config"
-            sequence="10"/>
-
+            action="action_lims_doctor"
+            sequence="30"/>
     </data>
 </odoo>
