@@ -24,6 +24,7 @@ services:
       - ./lims_management:/mnt/extra-addons/lims_management
       - ./odoo.conf:/etc/odoo/odoo.conf
       - ./init_odoo.py:/app/init_odoo.py
+      - ./create_lab_requests.py:/app/create_lab_requests.py
     command: ["/usr/bin/python3", "/app/init_odoo.py"]
     environment:
       HOST: db
