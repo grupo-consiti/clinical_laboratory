@@ -27,3 +27,9 @@ class StockLot(models.Model):
         ('urine', 'Urine Container'),
         ('other', 'Other')
     ], string='Container Type')
+
+    collector_id = fields.Many2one(
+        'res.users', 
+        string='Collected by',
+        default=lambda self: self.env.user
+    )

@@ -24,6 +24,7 @@
             <field name="product_id" model="product.product" eval="obj().env.ref('lims_management.sample_type_serum').product_variant_id.id"/>
             <field name="is_lab_sample" eval="True"/>
             <field name="patient_id" ref="lims_management.demo_patient_1"/>
+            <field name="collector_id" ref="base.user_admin"/>
             <field name="collection_date" eval="(DateTime.now() - timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
             <field name="container_type">serum_tube</field>
         </record>
@@ -32,6 +33,7 @@
             <field name="product_id" model="product.product" eval="obj().env.ref('lims_management.sample_type_edta').product_variant_id.id"/>
             <field name="is_lab_sample" eval="True"/>
             <field name="patient_id" ref="lims_management.demo_patient_2"/>
+            <field name="collector_id" ref="base.user_admin"/>
             <field name="collection_date" eval="(DateTime.now() - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
             <field name="container_type">edta_tube</field>
         </record>
