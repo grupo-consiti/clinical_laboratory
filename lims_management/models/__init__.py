@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from . import partner
-from . import product
 from . import analysis_range
+from . import product
+from . import partner
 from . import sale_order
+from . import stock_lot

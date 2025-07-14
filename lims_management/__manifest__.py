@@ -25,11 +25,13 @@
         'views/partner_views.xml',
         'views/analysis_views.xml',
         'views/sale_order_views.xml',
+        'views/stock_lot_views.xml',
         'views/menus.xml',
     ],
     'demo': [
         'demo/z_lims_demo.xml',
         'demo/z_analysis_demo.xml',
+        'demo/z_sample_demo.xml',
     ],
     'installable': True,
     'application': True,
