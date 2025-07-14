@@ -1,28 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <!-- Hereda la vista de formulario para añadir campos de Paciente -->
-        <record id="view_partner_form_patient" model="ir.ui.view">
-            <field name="name">res.partner.form.patient</field>
+        <!-- Hereda la vista de formulario para añadir una pestaña de "Información Clínica" -->
+        <record id="view_partner_form_lims" model="ir.ui.view">
+            <field name="name">res.partner.form.lims</field>
             <field name="model">res.partner</field>
             <field name="inherit_id" ref="base.view_partner_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='vat']" position="after">
-                    <field name="is_patient"/>
-                    <field name="patient_identifier" invisible="not is_patient"/>
-                </xpath>
-            </field>
-        </record>
-
-        <!-- Hereda la vista de formulario para añadir campos de Médico -->
-        <record id="view_partner_form_doctor" model="ir.ui.view">
-            <field name="name">res.partner.form.doctor</field>
-            <field name="model">res.partner</field>
-            <field name="inherit_id" ref="base.view_partner_form"/>
-            <field name="arch" type="xml">
-                <xpath expr="//field[@name='vat']" position="after">
-                    <field name="is_doctor"/>
-                    <field name="doctor_license" invisible="not is_doctor"/>
+                <xpath expr="//page[@name='internal_notes']" position="before">
+                    <page string="Información Clínica" name="clinical_info">
+                        <group>
+                            <group>
+                                <field name="is_patient"/>
+                                <field name="patient_identifier" invisible="not is_patient"/>
+                                <field name="birthdate_date" invisible="not is_patient"/>
+                                <field name="gender" invisible="not is_patient"/>
+                            </group>
+                            <group>
+                                <field name="is_doctor"/>
+                                <field name="doctor_license" invisible="not is_doctor"/>
+                            </group>
+                        </group>
+                    </page>
                 </xpath>
             </field>
         </record>

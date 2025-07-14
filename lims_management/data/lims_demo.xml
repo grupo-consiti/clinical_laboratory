@@ -7,6 +7,8 @@
             <field name="name">Ana Torres</field>
             <field name="is_patient" eval="True"/>
             <field name="patient_identifier">P0001</field>
+            <field name="birthdate_date">1985-05-15</field>
+            <field name="gender">female</field>
             <field name="phone">+1-202-555-0174</field>
             <field name="email">ana.torres@example.com</field>
         </record>
@@ -15,6 +17,8 @@
             <field name="name">Carlos Ruiz</field>
             <field name="is_patient" eval="True"/>
             <field name="patient_identifier">P0002</field>
+            <field name="birthdate_date">1992-11-20</field>
+            <field name="gender">male</field>
             <field name="phone">+1-202-555-0192</field>
             <field name="email">carlos.ruiz@example.com</field>
         </record>

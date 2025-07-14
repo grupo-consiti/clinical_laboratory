@@ -6,6 +6,12 @@ class ResPartner(models.Model):
 
     is_patient = fields.Boolean(string="Es Paciente")
     patient_identifier = fields.Char(string="Identificador de Paciente", copy=False)
+    birthdate_date = fields.Date(string="Fecha de Nacimiento")
+    gender = fields.Selection([
+        ('male', 'Masculino'),
+        ('female', 'Femenino'),
+        ('other', 'Otro')
+    ], string="Género")
 
     is_doctor = fields.Boolean(string="Es Médico")
     doctor_license = fields.Char(string="Licencia Médica", copy=False)
