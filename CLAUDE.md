@@ -62,7 +62,7 @@ docker exec -it lims_db psql -U odoo -d odoo
 #### Python Script Method (Recommended)
 For complex queries, use Python scripts with Odoo ORM:
 
-1. Create script (e.g., `verify_products.py`):
+1. Create script (e.g., `test/verify_products.py`):
 ```python
 import odoo
 import json
@@ -81,7 +81,7 @@ if __name__ == '__main__':
 
 2. Copy to container:
 ```bash
-docker cp verify_products.py lims_odoo:/tmp/verify_products.py
+docker cp test/verify_products.py lims_odoo:/tmp/verify_products.py
 ```
 
 3. Execute:
@@ -92,25 +92,25 @@ docker-compose exec odoo python3 /tmp/verify_products.py
 ### Gitea Integration
 ```bash
 # Create issue
-python gitea_cli_helper.py create-issue --title "Title" --body "Description\nSupports multiple lines"
+python utils/gitea_cli_helper.py create-issue --title "Title" --body "Description\nSupports multiple lines"
 
 # Create PR with inline description
-python gitea_cli_helper.py create-pr --head "feature-branch" --base "dev" --title "Title" --body "Description"
+python utils/gitea_cli_helper.py create-pr --head "feature-branch" --base "dev" --title "Title" --body "Description"
 
 # Create PR with description from file
-python gitea_cli_helper.py create-pr dev --title "feat(#31): Sample lifecycle" --description-file pr_description.txt
+python utils/gitea_cli_helper.py create-pr dev --title "feat(#31): Sample lifecycle" --description-file pr_description.txt
 
 # Comment on issue
-python gitea_cli_helper.py comment-issue --issue-number 123 --body "Comment text"
+python utils/gitea_cli_helper.py comment-issue --issue-number 123 --body "Comment text"
 
 # Close issue
-python gitea_cli_helper.py close-issue --issue-number 123
+python utils/gitea_cli_helper.py close-issue --issue-number 123
 
 # Get issue details and comments
-python gitea_cli_helper.py get-issue --issue-number 8
+python utils/gitea_cli_helper.py get-issue --issue-number 8
 
 # List all open issues
-python gitea_cli_helper.py list-open-issues
+python utils/gitea_cli_helper.py list-open-issues
 ```
 
 ## Mandatory Reading
@@ -169,7 +169,7 @@ At the start of each work session, read these documents to understand requiremen
 - **Initial Data**: `lims_management/data/` - Sequences, categories, basic configuration
 - **Demo Data**: 
   - XML files in `lims_management/demo/`
-  - Python scripts in root directory for complex demo data creation
+  - Python scripts in `test/` directory for complex demo data creation
   - Use `noupdate="1"` for demo data to prevent reloading
 
 ### Security Model

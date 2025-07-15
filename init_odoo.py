@@ -128,6 +128,64 @@ EOF
             else:
                 print(f"Advertencia: Fallo al crear datos de demostración de pruebas (código {result.returncode})")
         
+        # --- Actualizar logo de la empresa ---
+        print("\nActualizando logo de la empresa...")
+        sys.stdout.flush()
+        
+        if os.path.exists("/app/scripts/update_company_logo_odoo18.py"):
+            with open("/app/scripts/update_company_logo_odoo18.py", "r") as f:
+                logo_script_content = f.read()
+            
+            update_logo_command = f"""
+                odoo shell -c {ODOO_CONF} -d {DB_NAME} <<'EOF'
+{logo_script_content}
+EOF
+            """
+            
+            result = subprocess.run(
+                update_logo_command,
+                shell=True,
+                capture_output=True,
+                text=True,
+                check=False
+            )
+            
+            print("--- Update Company Logo stdout ---")
+            print(result.stdout)
+            print("--- Update Company Logo stderr ---")
+            print(result.stderr)
+            sys.stdout.flush()
+            
+            if result.returncode == 0:
+                print("Logo de empresa actualizado exitosamente.")
+            else:
+                print(f"Advertencia: Fallo al actualizar logo de empresa (código {result.returncode})")
+        
+        # --- Validación final del logo ---
+        print("\nValidando estado final del logo y nombre...")
+        sys.stdout.flush()
+        
+        if os.path.exists("/app/test/verify_company_logo.py"):
+            with open("/app/test/verify_company_logo.py", "r") as f:
+                verify_script_content = f.read()
+            
+            verify_command = f"""
+                odoo shell -c {ODOO_CONF} -d {DB_NAME} <<'EOF'
+{verify_script_content}
+EOF
+            """
+            
+            result = subprocess.run(
+                verify_command,
+                shell=True,
+                capture_output=True,
+                text=True,
+                check=False
+            )
+            
+            print("--- Verify Company Logo stdout ---")
+            print(result.stdout)
+            
         sys.exit(0)
 
     except Exception as e:

@@ -15,7 +15,10 @@
       "Bash(mkdir:*)",
       "Bash(mv:*)",
       "Bash(rm:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(move lab_logo.png lims_management/static/img/lab_logo.png)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:apps.odoo.com)"
     ],
     "deny": []
   }
