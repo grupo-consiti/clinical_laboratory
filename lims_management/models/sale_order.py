@@ -136,8 +136,16 @@ class SaleOrder(models.Model):
         try:
             sample_type = group_data['sample_type']
             
+            # Generate a unique lot name using sequence
+            sequence = self.env['ir.sequence'].next_by_code('stock.lot.serial')
+            if not sequence:
+                # Fallback to timestamp-based name if no sequence exists
+                import time
+                sequence = 'LAB-' + str(int(time.time()))[-8:]
+            
             # Prepare sample values
             vals = {
+                'name': sequence,  # Add the lot name
                 'product_id': sample_type.product_variant_id.id,
                 'patient_id': self.partner_id.id,
                 'doctor_id': self.doctor_id.id if self.doctor_id else False,
