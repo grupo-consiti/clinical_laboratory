@@ -39,6 +39,21 @@
                         <separator string="Rangos de Referencia"/>
                         <field name="value_range_ids"
                                view_id="lims_management.view_lims_analysis_range_tree"/>
+                        <separator string="Parámetros del Análisis"/>
+                        <field name="parameter_ids"
+                               context="{'default_product_tmpl_id': id}">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="parameter_id" 
+                                       options="{'no_create': True}"
+                                       domain="[('active', '=', True)]"/>
+                                <field name="parameter_code"/>
+                                <field name="parameter_value_type"/>
+                                <field name="parameter_unit"/>
+                                <field name="required"/>
+                                <field name="instructions" optional="show"/>
+                            </list>
+                        </field>
                     </page>
                 </xpath>
                 <!-- Añade el campo is_analysis cerca del nombre del producto para fácil acceso -->

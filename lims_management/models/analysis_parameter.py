@@ -54,18 +54,30 @@ class LimsAnalysisParameter(models.Model):
         help='Si está desmarcado, el parámetro no estará disponible para nuevas configuraciones'
     )
     
-    # Relaciones - Se agregarán cuando se creen los modelos relacionados
-    # template_parameter_ids = fields.One2many(
-    #     'product.template.parameter',
-    #     'parameter_id',
-    #     string='Análisis que usan este parámetro'
-    # )
+    # Relaciones
+    template_parameter_ids = fields.One2many(
+        'product.template.parameter',
+        'parameter_id',
+        string='Análisis que usan este parámetro'
+    )
     
     # range_ids = fields.One2many(
     #     'lims.parameter.range',
     #     'parameter_id',
     #     string='Rangos de Referencia'
     # )
+    
+    # Campos computados
+    analysis_count = fields.Integer(
+        string='Cantidad de Análisis',
+        compute='_compute_analysis_count',
+        store=True
+    )
+    
+    @api.depends('template_parameter_ids')
+    def _compute_analysis_count(self):
+        for record in self:
+            record.analysis_count = len(record.template_parameter_ids)
     
     @api.constrains('code')
     def _check_code_unique(self):

@@ -8,6 +8,13 @@
             <form string="Parámetro de Análisis">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
+                        <button name="%(lims_management.action_product_template_parameter)d" 
+                                type="action" 
+                                class="oe_stat_button" 
+                                icon="fa-flask"
+                                context="{'search_default_parameter_id': id}">
+                            <field name="analysis_count" widget="statinfo" string="Análisis"/>
+                        </button>
                         <button name="toggle_active" 
                                 type="object" 
                                 class="oe_stat_button" 
@@ -38,7 +45,17 @@
                             <field name="description" widget="text" nolabel="1" colspan="2"/>
                         </group>
                     </group>
-                    <!-- Notebook se agregará cuando se creen los modelos relacionados -->
+                    <notebook>
+                        <page string="Análisis Configurados" name="analysis">
+                            <field name="template_parameter_ids">
+                                <list>
+                                    <field name="product_tmpl_id"/>
+                                    <field name="sequence"/>
+                                    <field name="required"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -54,6 +71,7 @@
                 <field name="name"/>
                 <field name="value_type"/>
                 <field name="unit" optional="show"/>
+                <field name="analysis_count" optional="show"/>
                 <field name="active" invisible="1"/>
             </list>
         </field>

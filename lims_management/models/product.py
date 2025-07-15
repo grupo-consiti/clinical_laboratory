@@ -27,6 +27,13 @@ class ProductTemplate(models.Model):
         'analysis_id',
         string="Rangos de Referencia"
     )
+    
+    parameter_ids = fields.One2many(
+        'product.template.parameter',
+        'product_tmpl_id',
+        string="Parámetros del Análisis",
+        help="Parámetros que se medirán en este análisis"
+    )
 
     is_sample_type = fields.Boolean(
         string="Es Tipo de Muestra",
