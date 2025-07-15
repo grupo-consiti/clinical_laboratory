@@ -47,7 +47,7 @@ class LimsTest(models.Model):
     sample_id = fields.Many2one(
         'stock.lot',
         string='Muestra',
-        domain="[('is_lab_sample', '=', True)]",
+        domain="[('is_lab_sample', '=', True), ('patient_id', '=', patient_id), ('state', 'in', ['collected', 'in_analysis'])]",
         tracking=True
     )
     
@@ -109,6 +109,36 @@ class LimsTest(models.Model):
         require_validation = IrConfig.get_param('lims_management.require_validation', 'True')
         for record in self:
             record.require_validation = require_validation == 'True'
+    
+    @api.onchange('sale_order_line_id')
+    def _onchange_sale_order_line(self):
+        """Update sample domain when order line changes"""
+        if self.sale_order_line_id:
+            # Try to find a suitable sample from the order
+            order = self.sale_order_line_id.order_id
+            product = self.sale_order_line_id.product_id
+            
+            if order.is_lab_request and product.required_sample_type_id:
+                # Find samples for this patient with the required sample type
+                suitable_samples = self.env['stock.lot'].search([
+                    ('is_lab_sample', '=', True),
+                    ('patient_id', '=', order.partner_id.id),
+                    ('sample_type_product_id', '=', product.required_sample_type_id.id),
+                    ('state', 'in', ['collected', 'in_analysis'])
+                ])
+                
+                if suitable_samples:
+                    # If only one sample, select it automatically
+                    if len(suitable_samples) == 1:
+                        self.sample_id = suitable_samples[0]
+                    # Update domain to show only suitable samples
+                    return {
+                        'domain': {
+                            'sample_id': [
+                                ('id', 'in', suitable_samples.ids)
+                            ]
+                        }
+                    }
     
     @api.model_create_multi
     def create(self, vals_list):
