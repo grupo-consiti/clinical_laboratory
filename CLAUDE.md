@@ -94,6 +94,12 @@ python gitea_cli_helper.py comment-issue --issue-number 123 --body "Comment text
 
 # Close issue
 python gitea_cli_helper.py close-issue --issue-number 123
+
+# Get issue details and comments
+python gitea_cli_helper.py get-issue --issue-number 8
+
+# List all open issues
+python gitea_cli_helper.py list-open-issues
 ```
 
 ## Mandatory Reading

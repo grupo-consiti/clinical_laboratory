@@ -110,6 +110,60 @@ def close_issue(issue_number):
     _make_gitea_request("PATCH", endpoint, payload)
     print(f"Issue #{issue_number} cerrado exitosamente.")
 
+def get_issue_details(issue_number):
+    """Gets details and comments for a specific issue."""
+    # Get issue details
+    endpoint = f"repos/{GITEA_USERNAME}/{GITEA_REPO_NAME}/issues/{issue_number}"
+    print(f"Obteniendo detalles del issue #{issue_number}...")
+    
+    try:
+        issue = _make_gitea_request("GET", endpoint)
+        
+        # Display issue information
+        print(f"\n{'=' * 80}")
+        print(f"Issue #{issue.get('number', 'N/A')}: {issue.get('title', 'Sin título')}")
+        print(f"{'=' * 80}")
+        print(f"Estado: {'Abierto' if issue.get('state') == 'open' else 'Cerrado'}")
+        print(f"Autor: {issue.get('user', {}).get('login', 'Desconocido')}")
+        print(f"Creado: {issue.get('created_at', '').replace('T', ' ').split('+')[0] if issue.get('created_at') else 'N/A'}")
+        
+        if issue.get('closed_at'):
+            print(f"Cerrado: {issue.get('closed_at', '').replace('T', ' ').split('+')[0]}")
+        
+        labels = [label.get('name', '') for label in issue.get('labels', [])]
+        if labels:
+            print(f"Etiquetas: {', '.join(labels)}")
+        
+        print(f"URL: {issue.get('html_url', 'N/A')}")
+        
+        print(f"\nDescripción:")
+        print("-" * 40)
+        print(issue.get('body', 'Sin descripción'))
+        
+        # Get comments
+        comments_endpoint = f"{endpoint}/comments"
+        comments = _make_gitea_request("GET", comments_endpoint)
+        
+        if comments:
+            print(f"\nComentarios ({len(comments)}):")
+            print("-" * 40)
+            for i, comment in enumerate(comments, 1):
+                author = comment.get('user', {}).get('login', 'Desconocido')
+                created = comment.get('created_at', '').replace('T', ' ').split('+')[0] if comment.get('created_at') else 'N/A'
+                body = comment.get('body', '')
+                
+                print(f"\nComentario {i} - {author} ({created}):")
+                print(body)
+                if i < len(comments):
+                    print("-" * 40)
+        else:
+            print(f"\nNo hay comentarios en este issue.")
+        
+        print(f"\n{'=' * 80}\n")
+        
+    except Exception as e:
+        print(f"Error al obtener el issue #{issue_number}: {e}")
+
 def list_open_issues():
     """Lists all open issues in the repository."""
     endpoint = f"repos/{GITEA_USERNAME}/{GITEA_REPO_NAME}/issues"
@@ -223,6 +277,10 @@ def main():
     
     # Subparser para listar issues abiertos
     list_issues_parser = subparsers.add_parser("list-open-issues", help="Lista todos los issues abiertos del repositorio.")
+    
+    # Subparser para obtener detalles de un issue
+    get_issue_parser = subparsers.add_parser("get-issue", help="Obtiene detalles y comentarios de un issue específico.")
+    get_issue_parser.add_argument("--issue-number", type=int, required=True, help="Número del issue a consultar.")
 
     args = parser.parse_args()
 
@@ -238,6 +296,8 @@ def main():
         merge_pull_request(args.pr_number, args.merge_method)
     elif args.command == "list-open-issues":
         list_open_issues()
+    elif args.command == "get-issue":
+        get_issue_details(args.issue_number)
     else:
         parser.print_help()
 
