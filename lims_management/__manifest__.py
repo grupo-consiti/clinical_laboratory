@@ -33,7 +33,6 @@
         'views/analysis_views.xml',
         'views/sale_order_views.xml',
         'views/stock_lot_views.xml',
-        'views/menus.xml',
         'views/lims_test_views.xml',
         'views/lims_result_views.xml',
         'views/lims_result_bulk_entry_views.xml',
@@ -43,6 +42,7 @@
         'views/analysis_parameter_views.xml',
         'views/product_template_parameter_config_views.xml',
         'views/parameter_dashboard_views.xml',
+        'views/menus.xml',
     ],
     'demo': [
         'demo/z_lims_demo.xml',
