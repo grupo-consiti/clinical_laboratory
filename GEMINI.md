@@ -19,6 +19,12 @@ Asegúrate de que las siguientes variables estén definidas en tu archivo `.env`
 
 El script `gitea_cli_helper.py` utiliza `argparse` para diferentes comandos:
 
+**IMPORTANTE**: Los archivos descriptivos (como `pr_description.txt`) creados para usar con el helper de Gitea:
+- Pueden crearse dentro del proyecto temporalmente
+- NO deben versionarse en git
+- Deben eliminarse después de ser utilizados por el helper
+- Se recomienda usar nombres descriptivos que faciliten su identificación para eliminación posterior
+
 #### 1. Crear un Issue
 
 ```bash
