@@ -21,7 +21,9 @@
       "WebFetch(domain:apps.odoo.com)",
       "Bash(dir:*)",
       "Bash(find:*)",
-      "Bash(true)"
+      "Bash(true)",
+      "Bash(bash:*)",
+      "Bash(grep:*)"
     ],
     "deny": []
   }
