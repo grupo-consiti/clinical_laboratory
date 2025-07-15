@@ -20,7 +20,7 @@ Establecer una relación entre los productos tipo análisis (tests) y los tipos 
 ### 1. Modificar el modelo ProductTemplate
 - **Archivo:** `lims_management/models/product.py`
 - **Tareas:**
-    - [ ] Agregar campo `required_sample_type_id`:
+    - [x] Agregar campo `required_sample_type_id`:
         ```python
         required_sample_type_id = fields.Many2one(
             'product.template',
@@ -29,8 +29,8 @@ Establecer una relación entre los productos tipo análisis (tests) y los tipos 
             help="Tipo de muestra/contenedor requerido para realizar este análisis"
         )
         ```
-    - [ ] Agregar validación para asegurar que solo se puede asignar a productos con `is_analysis=True`
-    - [ ] Considerar agregar campo `sample_volume_ml` para indicar volumen requerido
+    - [x] Agregar validación para asegurar que solo se puede asignar a productos con `is_analysis=True`
+    - [x] Considerar agregar campo `sample_volume_ml` para indicar volumen requerido
 
 ### 2. Actualizar el modelo StockLot
 - **Archivo:** `lims_management/models/stock_lot.py`
