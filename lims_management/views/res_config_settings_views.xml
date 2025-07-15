@@ -23,15 +23,5 @@
             </field>
         </record>
         
-        <!-- Acción para abrir configuración de laboratorio -->
-        <record id="action_lims_config_settings" model="ir.actions.act_window">
-            <field name="name">Configuración</field>
-            <field name="type">ir.actions.act_window</field>
-            <field name="res_model">res.config.settings</field>
-            <field name="view_mode">form</field>
-            <field name="target">inline</field>
-            <field name="context">{'module' : 'lims_management'}</field>
-        </record>
-        
     </data>
 </odoo>

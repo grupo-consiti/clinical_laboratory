@@ -102,12 +102,43 @@
             action="action_lims_lab_sample"
             sequence="16"/>
             
+        <!-- Submenú de Laboratorio -->
+        <menuitem
+            id="lims_menu_laboratory"
+            name="Laboratorio"
+            parent="lims_menu_root"
+            sequence="20"/>
+            
+        <!-- Acción para lims.test -->
+        <record id="action_lims_test" model="ir.actions.act_window">
+            <field name="name">Pruebas de Laboratorio</field>
+            <field name="res_model">lims.test</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="context">{'search_default_my_tests': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crear primera prueba de laboratorio
+                </p>
+                <p>
+                    Aquí podrá gestionar las pruebas de laboratorio,
+                    ingresar resultados y validarlos.
+                </p>
+            </field>
+        </record>
+            
         <!-- Menú para Pruebas -->
         <menuitem id="menu_lims_tests"
                   name="Pruebas"
-                  parent="lims_menu_root"
+                  parent="lims_menu_laboratory"
                   action="action_lims_test"
-                  sequence="25"/>
+                  sequence="10"/>
+                  
+        <!-- Submenú de Reportes -->
+        <menuitem
+            id="lims_menu_reports"
+            name="Reportes"
+            parent="lims_menu_root"
+            sequence="90"/>
 
         <!-- Submenú de Configuración -->
         <menuitem
@@ -168,11 +199,21 @@
             action="action_lims_sample_type_catalog"
             sequence="20"/>
             
+        <!-- Acción para abrir configuración de laboratorio -->
+        <record id="action_lims_config_settings" model="ir.actions.act_window">
+            <field name="name">Configuración</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module' : 'lims_management'}</field>
+        </record>
+            
         <!-- Menú de configuración de ajustes -->
         <menuitem id="menu_lims_config_settings"
                   name="Ajustes"
                   parent="lims_menu_config"
-                  action="lims_management.action_lims_config_settings"
+                  action="action_lims_config_settings"
                   sequence="100"/>
     </data>
 </odoo>

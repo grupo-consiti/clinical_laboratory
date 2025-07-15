@@ -59,24 +59,53 @@
                             <page string="Resultados">
                                 <field name="result_ids" 
                                        readonly="state in ['validated', 'cancelled']"
-                                       context="{'default_test_id': id}">
-                                    <list string="Resultados" editable="bottom">
-                                        <field name="sequence" widget="handle"/>
-                                        <field name="parameter_id" options="{'no_create': True}"/>
+                                       context="{'default_test_id': id, 'default_patient_id': patient_id, 'default_test_date': create_date}"
+                                       mode="tree">
+                                    <list string="Resultados" editable="bottom" 
+                                          decoration-danger="is_out_of_range and not is_critical"
+                                          decoration-warning="is_critical"
+                                          decoration-success="not is_out_of_range and not is_critical and parameter_value_type == 'numeric'">
+                                        <field name="sequence" widget="handle" optional="show"/>
+                                        <field name="parameter_id" 
+                                               options="{'no_create': True, 'no_open': True}"
+                                               readonly="1"/>
+                                        <field name="parameter_code" optional="show" readonly="1"/>
                                         <field name="parameter_value_type" invisible="1"/>
+                                        <!-- Campos de valor con mejores widgets -->
                                         <field name="value_numeric" 
                                                invisible="parameter_value_type != 'numeric'"
-                                               decoration-danger="is_out_of_range"
-                                               decoration-warning="is_critical"/>
+                                               widget="float" 
+                                               options="{'digits': [16, 4]}"
+                                               class="oe_edit_only"/>
                                         <field name="value_text" 
-                                               invisible="parameter_value_type != 'text'"/>
+                                               invisible="parameter_value_type != 'text'"
+                                               class="oe_edit_only"/>
                                         <field name="value_selection" 
-                                               invisible="parameter_value_type != 'selection'"/>
+                                               invisible="parameter_value_type != 'selection'"
+                                               widget="selection"
+                                               class="oe_edit_only"/>
                                         <field name="value_boolean" 
-                                               invisible="parameter_value_type != 'boolean'"/>
-                                        <field name="parameter_unit" optional="show"/>
+                                               invisible="parameter_value_type != 'boolean'"
+                                               widget="boolean_toggle"
+                                               class="oe_edit_only"/>
+                                        <!-- Unidad y rangos -->
+                                        <field name="parameter_unit" 
+                                               invisible="parameter_value_type != 'numeric'"
+                                               optional="show" 
+                                               readonly="1"/>
+                                        <field name="applicable_range_id" 
+                                               optional="hide" 
+                                               readonly="1"/>
+                                        <!-- Indicadores de estado -->
                                         <field name="is_out_of_range" invisible="1"/>
                                         <field name="is_critical" invisible="1"/>
+                                        <!-- Campo de estado visual -->
+                                        <field name="result_status" 
+                                               widget="badge" 
+                                               optional="show"
+                                               decoration-success="result_status == 'normal'"
+                                               decoration-warning="result_status == 'abnormal'"
+                                               decoration-danger="result_status == 'critical'"/>
                                         <field name="notes" optional="show"/>
                                     </list>
                                 </field>
@@ -195,24 +224,6 @@
                         <filter string="Fecha" name="group_by_date" context="{'group_by':'create_date:day'}"/>
                     </group>
                 </search>
-            </field>
-        </record>
-        
-        <!-- Acción para lims.test -->
-        <record id="action_lims_test" model="ir.actions.act_window">
-            <field name="name">Pruebas de Laboratorio</field>
-            <field name="res_model">lims.test</field>
-            <field name="view_mode">list,kanban,form</field>
-            <field name="search_view_id" ref="view_lims_test_search"/>
-            <field name="context">{'search_default_my_tests': 1}</field>
-            <field name="help" type="html">
-                <p class="o_view_nocontent_smiling_face">
-                    Crear primera prueba de laboratorio
-                </p>
-                <p>
-                    Aquí podrá gestionar las pruebas de laboratorio,
-                    ingresar resultados y validarlos.
-                </p>
             </field>
         </record>
         

@@ -41,6 +41,13 @@ class LimsResult(models.Model):
         readonly=True
     )
     
+    parameter_code = fields.Char(
+        string='Código',
+        related='parameter_id.code',
+        store=True,
+        readonly=True
+    )
+    
     sequence = fields.Integer(
         string='Secuencia',
         default=10
@@ -120,6 +127,12 @@ class LimsResult(models.Model):
         string='Fecha de la Prueba',
         store=True
     )
+    
+    result_status = fields.Selection([
+        ('normal', 'Normal'),
+        ('abnormal', 'Anormal'),
+        ('critical', 'Crítico')
+    ], string='Estado', compute='_compute_result_status', store=True)
     
     @api.depends('test_id', 'parameter_name')
     def _compute_display_name(self):
@@ -204,6 +217,19 @@ class LimsResult(models.Model):
             
             record.is_out_of_range = (status != 'normal')
             record.is_critical = (status == 'critical')
+    
+    @api.depends('parameter_id', 'value_numeric', 'is_out_of_range', 'is_critical', 'parameter_value_type')
+    def _compute_result_status(self):
+        """Calcula el estado visual del resultado."""
+        for record in self:
+            if record.parameter_value_type != 'numeric':
+                record.result_status = 'normal'
+            elif record.is_critical:
+                record.result_status = 'critical'
+            elif record.is_out_of_range:
+                record.result_status = 'abnormal'
+            else:
+                record.result_status = 'normal'
     
     @api.constrains('value_numeric', 'value_text', 'value_selection', 'value_boolean', 'parameter_value_type')
     def _check_value_type(self):
