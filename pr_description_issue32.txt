@@ -1,0 +1,48 @@
+## Resumen
+
+Este Pull Request implementa la generación automática de muestras al confirmar órdenes de laboratorio (Issue #32), incluyendo correcciones de traducciones y flujo de trabajo.
+
+## Funcionalidades principales
+
+### 1. Generación Automática de Muestras
+- Al confirmar una orden de laboratorio, se generan automáticamente las muestras necesarias
+- Los análisis que requieren el mismo tipo de muestra se agrupan en un único contenedor
+- Cálculo automático del volumen total sumando todos los análisis del grupo
+- Cada muestra recibe un código de barras único (formato YYMMDDNNNNNNC con dígito verificador Luhn)
+
+### 2. Flujo de trabajo completo
+- Estados: Pendiente de Recolección → Recolectada → Recibida → En Proceso → Analizada → Almacenada/Desechada
+- Agregado método `action_collect()` que faltaba para el estado inicial
+- Botones de acción visibles según el estado actual
+
+### 3. Traducciones al español
+- Todos los campos de modelos traducidos al español
+- Vistas actualizadas con etiquetas en español
+- Estados del flujo de trabajo en español
+- Inicialización de Odoo con idioma español (--load-language es_ES)
+
+### 4. Notificaciones y manejo de errores
+- Notificaciones en el chatter de la orden sobre muestras generadas
+- Advertencias para análisis sin tipo de muestra definido
+- Manejo robusto de errores sin interrumpir la confirmación de órdenes
+
+## Cambios técnicos
+
+- Extendido modelo `sale.order` con campo `generated_sample_ids` y lógica de generación
+- Mejorado modelo `stock.lot` con campos adicionales y generación de códigos de barras
+- Actualización de vistas con nuevos campos y mejoras de usabilidad
+- Script de verificación para pruebas completas
+- Actualización de CLAUDE.md con timeout de 5 minutos y ubicación de scripts de prueba
+
+## Pruebas
+
+- Todas las tareas probadas individualmente con reinicio de instancia efímera
+- Verificación de logs sin errores en cada paso
+- Demo data funcional con órdenes confirmadas automáticamente
+- Criterios de aceptación cumplidos (7 de 8, uno opcional no implementado)
+
+## Dependencias
+
+- Requiere Issue #44 (relaciones test-muestra) - Ya completado y mergeado
+
+Ready for merge to dev branch.
