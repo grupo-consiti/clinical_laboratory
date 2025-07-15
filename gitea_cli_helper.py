@@ -40,23 +40,37 @@ def _make_gitea_request(method, endpoint, payload=None):
             print(f"Respuesta del servidor: {e.response.text}")
         raise
 
-def create_issue(title, body):
+def create_issue(title, body_file):
     """Creates a new issue in the Gitea repository."""
+    try:
+        with open(body_file, 'r', encoding='utf-8') as f:
+            body = f.read()
+    except FileNotFoundError:
+        print(f"Error: El archivo de cuerpo '{body_file}' no fue encontrado.")
+        return
+
     endpoint = f"repos/{GITEA_USERNAME}/{GITEA_REPO_NAME}/issues"
     payload = {
         "title": title,
         "body": body,
         "closed": False
     }
-    print(f"Creando issue: '{title}'...")
+    print(f"Creando issue: '{title}' desde archivo '{body_file}'...")
     issue_data = _make_gitea_request("POST", endpoint, payload)
     print(f"Issue creado exitosamente:")
     print(f"  Número: {issue_data['number']}")
     print(f"  Título: {issue_data['title']}")
     print(f"  URL: {issue_data['html_url']}")
 
-def create_pull_request(head_branch, base_branch, title, body):
+def create_pull_request(head_branch, base_branch, title, body_file):
     """Creates a new pull request in the Gitea repository."""
+    try:
+        with open(body_file, 'r', encoding='utf-8') as f:
+            body = f.read()
+    except FileNotFoundError:
+        print(f"Error: El archivo de cuerpo '{body_file}' no fue encontrado.")
+        return
+
     endpoint = f"repos/{GITEA_USERNAME}/{GITEA_REPO_NAME}/pulls"
     payload = {
         "head": head_branch,
@@ -64,7 +78,7 @@ def create_pull_request(head_branch, base_branch, title, body):
         "title": title,
         "body": body
     }
-    print(f"Creando Pull Request: '{title}' de '{head_branch}' a '{base_branch}'...")
+    print(f"Creando Pull Request: '{title}' de '{head_branch}' a '{base_branch}' desde archivo '{body_file}'...")
     pr_data = _make_gitea_request("POST", endpoint, payload)
     print(f"Pull Request creado exitosamente:")
     print(f"  Número: {pr_data['number']}")
@@ -98,14 +112,14 @@ def main():
     # Subparser para crear issue
     create_issue_parser = subparsers.add_parser("create-issue", help="Crea un nuevo issue.")
     create_issue_parser.add_argument("--title", required=True, help="Título del issue.")
-    create_issue_parser.add_argument("--body", required=True, help="Cuerpo/descripción del issue (soporta multilínea con \n).")
+    create_issue_parser.add_argument("--body-file", required=True, help="Ruta al archivo de texto con el cuerpo/descripción del issue.")
 
     # Subparser para crear pull request
     create_pr_parser = subparsers.add_parser("create-pr", help="Crea un nuevo pull request.")
     create_pr_parser.add_argument("--head", required=True, help="Rama de origen (head branch).")
     create_pr_parser.add_argument("--base", required=True, help="Rama de destino (base branch).")
     create_pr_parser.add_argument("--title", required=True, help="Título del pull request.")
-    create_pr_parser.add_argument("--body", required=True, help="Cuerpo/descripción del pull request (soporta multilínea con \n).")
+    create_pr_parser.add_argument("--body-file", required=True, help="Ruta al archivo de texto con el cuerpo/descripción del pull request.")
 
     # Subparser para comentar issue
     comment_issue_parser = subparsers.add_parser("comment-issue", help="Añade un comentario a un issue existente.")
@@ -119,9 +133,9 @@ def main():
     args = parser.parse_args()
 
     if args.command == "create-issue":
-        create_issue(args.title, args.body)
+        create_issue(args.title, args.body_file)
     elif args.command == "create-pr":
-        create_pull_request(args.head, args.base, args.title, args.body)
+        create_pull_request(args.head, args.base, args.title, args.body_file)
     elif args.command == "comment-issue":
         comment_issue(args.issue_number, args.body)
     elif args.command == "close-issue":
