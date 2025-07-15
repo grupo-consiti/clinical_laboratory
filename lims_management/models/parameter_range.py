@@ -44,7 +44,7 @@ class LimsParameterRange(models.Model):
     
     age_max = fields.Integer(
         string='Edad Máxima',
-        default=999,
+        default=150,
         help='Edad máxima en años (inclusive)'
     )
     
@@ -117,7 +117,7 @@ class LimsParameterRange(models.Model):
                 parts.append(gender_name)
             
             # Agregar rango de edad
-            if record.age_min == 0 and record.age_max == 999:
+            if record.age_min == 0 and record.age_max == 150:
                 parts.append('Todas las edades')
             else:
                 parts.append(f"{record.age_min}-{record.age_max} años")
