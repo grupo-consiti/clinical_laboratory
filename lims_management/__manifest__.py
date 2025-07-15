@@ -39,6 +39,8 @@
         'views/product_template_parameter_views.xml',
         'views/parameter_range_views.xml',
         'views/analysis_parameter_views.xml',
+        'views/product_template_parameter_config_views.xml',
+        'views/parameter_dashboard_views.xml',
     ],
     'demo': [
         'demo/z_lims_demo.xml',
