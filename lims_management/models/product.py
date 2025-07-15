@@ -29,8 +29,8 @@ class ProductTemplate(models.Model):
     )
 
     is_sample_type = fields.Boolean(
-        string="Is a Sample Type",
-        help="Check if this product represents a type of laboratory sample container."
+        string="Es Tipo de Muestra",
+        help="Marcar si este producto representa un tipo de contenedor de muestra de laboratorio."
     )
     
     required_sample_type_id = fields.Many2one(

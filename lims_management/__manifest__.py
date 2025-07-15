@@ -33,6 +33,7 @@
         'demo/z_lims_demo.xml',
         'demo/z_analysis_demo.xml',
         'demo/z_sample_demo.xml',
+        'demo/z_automatic_generation_demo.xml',
     ],
     'installable': True,
     'application': True,

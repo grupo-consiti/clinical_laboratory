@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- 
+    Note: Sale orders are created via Python script in create_lab_requests.py
+    This file is kept for future non-order demo data if needed
+    -->
+</odoo>

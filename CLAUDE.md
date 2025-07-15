@@ -27,6 +27,8 @@ docker-compose logs odoo_init
 docker-compose down -v
 ```
 
+**IMPORTANT**: Odoo initialization takes approximately 5 minutes. When using docker-compose commands, set timeout to 5 minutes (300000ms) to avoid premature timeouts.
+
 ### Instance Persistence Policy
 After successful installation/update, the instance must remain active for user validation. Do NOT stop the instance until user explicitly confirms testing is complete.
 
@@ -188,9 +190,15 @@ STATE_CANCELLED = 'cancelled'
 - Use for basic records without complex dependencies
 - Place in `lims_management/demo/`
 - Use `noupdate="1"` to prevent reloading
+- **IMPORTANT**: Do NOT create sale.order records in XML demo files - use Python scripts instead
 
 #### Python Scripts (Complex Data)
 For data with dependencies or business logic:
+
+#### Test Scripts
+- **IMPORTANT**: Always create test scripts inside the `test/` folder within the project directory
+- Example: `test/test_sample_generation.py`
+- This ensures scripts are properly organized and accessible
 
 1. Create script:
 ```python
