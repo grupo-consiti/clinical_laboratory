@@ -9,17 +9,17 @@ class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
     is_lab_request = fields.Boolean(
-        string="Is a Laboratory Request",
+        string="Es Orden de Laboratorio",
         default=False,
         copy=False,
-        help="Technical field to identify if the sale order is a laboratory request."
+        help="Campo técnico para identificar si la orden de venta es una solicitud de laboratorio."
     )
     
     doctor_id = fields.Many2one(
         'res.partner',
-        string="Referring Doctor",
+        string="Médico Referente",
         domain="[('is_doctor', '=', True)]",
-        help="The doctor who referred the patient for this laboratory request."
+        help="El médico que refirió al paciente para esta solicitud de laboratorio."
     )
     
     generated_sample_ids = fields.Many2many(
@@ -30,7 +30,7 @@ class SaleOrder(models.Model):
         string='Muestras Generadas',
         domain="[('is_lab_sample', '=', True)]",
         readonly=True,
-        help="Laboratory samples automatically generated when this order was confirmed"
+        help="Muestras de laboratorio generadas automáticamente cuando se confirmó esta orden"
     )
     
     def action_confirm(self):

@@ -153,14 +153,14 @@ graph TD
 
 ## Criterios de Aceptación
 
-1. [ ] Al confirmar una orden de laboratorio, se generan automáticamente las muestras necesarias
-2. [ ] Los análisis que requieren el mismo tipo de muestra se agrupan en un solo contenedor
-3. [ ] Cada muestra tiene un código de barras único
-4. [ ] Se muestra claramente qué muestras fueron generadas para cada orden
-5. [ ] Se manejan adecuadamente los análisis sin tipo de muestra definido
-6. [ ] El sistema registra un log de la generación para auditoría
-7. [ ] La funcionalidad se puede deshabilitar si es necesario
-8. [ ] No afecta el rendimiento de confirmación de órdenes regulares
+1. [x] Al confirmar una orden de laboratorio, se generan automáticamente las muestras necesarias
+2. [x] Los análisis que requieren el mismo tipo de muestra se agrupan en un solo contenedor
+3. [x] Cada muestra tiene un código de barras único
+4. [x] Se muestra claramente qué muestras fueron generadas para cada orden
+5. [x] Se manejan adecuadamente los análisis sin tipo de muestra definido
+6. [x] El sistema registra un log de la generación para auditoría
+7. [ ] La funcionalidad se puede deshabilitar si es necesario (opcional - no implementado)
+8. [x] No afecta el rendimiento de confirmación de órdenes regulares
 
 ## Estimación de Tiempo
 

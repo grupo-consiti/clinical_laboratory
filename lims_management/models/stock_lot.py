@@ -6,7 +6,7 @@ import random
 class StockLot(models.Model):
     _inherit = 'stock.lot'
 
-    is_lab_sample = fields.Boolean(string='Is a Laboratory Sample')
+    is_lab_sample = fields.Boolean(string='Es Muestra de Laboratorio')
     
     barcode = fields.Char(
         string='Código de Barras',
@@ -18,25 +18,25 @@ class StockLot(models.Model):
     
     patient_id = fields.Many2one(
         'res.partner', 
-        string='Patient',
+        string='Paciente',
         domain="[('is_patient', '=', True)]"
     )
     
     request_id = fields.Many2one(
         'sale.order', 
-        string='Lab Request',
+        string='Orden de Laboratorio',
         domain="[('is_lab_request', '=', True)]"
     )
     
-    collection_date = fields.Datetime(string='Collection Date')
+    collection_date = fields.Datetime(string='Fecha de Recolección')
     
     container_type = fields.Selection([
-        ('serum_tube', 'Serum Tube'),
-        ('edta_tube', 'EDTA Tube'),
-        ('swab', 'Swab'),
-        ('urine', 'Urine Container'),
-        ('other', 'Other')
-    ], string='Container Type (Legacy)', help='Deprecated field, use sample_type_product_id instead')
+        ('serum_tube', 'Tubo de Suero'),
+        ('edta_tube', 'Tubo EDTA'),
+        ('swab', 'Hisopo'),
+        ('urine', 'Contenedor de Orina'),
+        ('other', 'Otro')
+    ], string='Tipo de Contenedor (Obsoleto)', help='Campo obsoleto, use sample_type_product_id en su lugar')
     
     sample_type_product_id = fields.Many2one(
         'product.template',
@@ -47,7 +47,7 @@ class StockLot(models.Model):
 
     collector_id = fields.Many2one(
         'res.users', 
-        string='Collected by',
+        string='Recolectado por',
         default=lambda self: self.env.user
     )
     
@@ -83,19 +83,28 @@ class StockLot(models.Model):
         ('disposed', 'Desechada')
     ], string='Estado', default='collected', tracking=True)
 
+    def action_collect(self):
+        """Mark sample as collected"""
+        self.write({'state': 'collected', 'collection_date': fields.Datetime.now()})
+
     def action_receive(self):
+        """Mark sample as received in laboratory"""
         self.write({'state': 'received'})
 
     def action_start_analysis(self):
+        """Start analysis process"""
         self.write({'state': 'in_process'})
 
     def action_complete_analysis(self):
+        """Mark analysis as completed"""
         self.write({'state': 'analyzed'})
 
     def action_store(self):
+        """Store the sample"""
         self.write({'state': 'stored'})
 
     def action_dispose(self):
+        """Dispose of the sample"""
         self.write({'state': 'disposed'})
     
     @api.onchange('sample_type_product_id')

@@ -35,6 +35,7 @@ odoo_command = [
     "-c", ODOO_CONF,
     "-d", DB_NAME,
     "-i", MODULES_TO_INSTALL,
+    "--load-language", "es_ES",
     "--stop-after-init"
 ]
 
