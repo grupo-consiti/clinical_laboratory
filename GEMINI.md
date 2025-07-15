@@ -56,6 +56,34 @@ python gitea_cli_helper.py close-issue --issue-number 123
 
 -   `--issue-number`: Número del issue a cerrar.
 
+#### 5. Hacer Merge de un Pull Request
+
+```bash
+python gitea_cli_helper.py merge-pr --pr-number 46 --merge-method merge
+```
+
+-   `--pr-number`: Número del Pull Request a mergear.
+-   `--merge-method`: Método de merge a utilizar. Opciones disponibles: `merge` (default), `squash`, `rebase`.
+
+**IMPORTANTE**: Solo se permite hacer merge a la rama `dev`. El script validará automáticamente que el PR tenga como destino la rama `dev` antes de proceder. Si el PR apunta a otra rama (como `main`), el merge será rechazado con un mensaje de error.
+
+**Ejemplo de uso:**
+```bash
+# Merge estándar (commit de merge)
+python gitea_cli_helper.py merge-pr --pr-number 46
+
+# Merge con squash (un solo commit con todos los cambios)
+python gitea_cli_helper.py merge-pr --pr-number 46 --merge-method squash
+
+# Merge con rebase (aplica commits individualmente sobre la rama base)
+python gitea_cli_helper.py merge-pr --pr-number 46 --merge-method rebase
+```
+
+El script también verifica:
+- Si el PR ya fue mergeado (mostrará mensaje informativo)
+- Si el PR está cerrado sin mergear (error)
+- Si el PR tiene conflictos o no es mergeable (error)
+
 ---
 
 

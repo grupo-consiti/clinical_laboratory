@@ -25,7 +25,9 @@ def _make_gitea_request(method, endpoint, payload=None):
         "Content-Type": "application/json"
     }
     try:
-        if method == "POST":
+        if method == "GET":
+            response = requests.get(api_url, headers=headers)
+        elif method == "POST":
             response = requests.post(api_url, headers=headers, data=json.dumps(payload))
         elif method == "PATCH":
             response = requests.patch(api_url, headers=headers, data=json.dumps(payload))
@@ -33,7 +35,10 @@ def _make_gitea_request(method, endpoint, payload=None):
             raise ValueError(f"Unsupported HTTP method: {method}")
 
         response.raise_for_status()
-        return response.json()
+        # Some endpoints return empty responses (like merge)
+        if response.text:
+            return response.json()
+        return {}
     except requests.exceptions.RequestException as e:
         print(f"Error en la solicitud {method} a {api_url}: {e}")
         if hasattr(e, 'response') and e.response is not None:
@@ -105,6 +110,50 @@ def close_issue(issue_number):
     _make_gitea_request("PATCH", endpoint, payload)
     print(f"Issue #{issue_number} cerrado exitosamente.")
 
+def merge_pull_request(pr_number, merge_method="merge"):
+    """Merges a pull request (only allowed to dev branch)."""
+    # First, get PR information to check the base branch
+    endpoint = f"repos/{GITEA_USERNAME}/{GITEA_REPO_NAME}/pulls/{pr_number}"
+    print(f"Obteniendo información del PR #{pr_number}...")
+    pr_info = _make_gitea_request("GET", endpoint)
+    
+    # Check if PR is already merged
+    if pr_info.get('merged', False):
+        print(f"INFO: El PR #{pr_number} ya fue mergeado.")
+        return
+    
+    # Check if PR is closed
+    if pr_info.get('state') == 'closed':
+        print(f"ERROR: El PR #{pr_number} está cerrado y no se puede mergear.")
+        return
+    
+    # Check if base branch is 'dev'
+    base_branch = pr_info.get('base', {}).get('ref', '')
+    if base_branch != 'dev':
+        print(f"ERROR: Solo se permite hacer merge a la rama 'dev'.")
+        print(f"Este PR tiene como destino la rama '{base_branch}'.")
+        return
+    
+    # Check if PR is mergeable
+    if not pr_info.get('mergeable', False):
+        print(f"ERROR: El PR #{pr_number} no se puede mergear. Puede tener conflictos.")
+        return
+    
+    # Proceed with merge
+    merge_endpoint = f"repos/{GITEA_USERNAME}/{GITEA_REPO_NAME}/pulls/{pr_number}/merge"
+    payload = {
+        "do": merge_method,
+        "merge_title_field": pr_info.get('title', ''),
+        "merge_message_field": f"Merge pull request #{pr_number} from {pr_info.get('head', {}).get('ref', '')}\n\n{pr_info.get('title', '')}"
+    }
+    
+    print(f"Haciendo merge del PR #{pr_number} a la rama 'dev' usando método '{merge_method}'...")
+    try:
+        _make_gitea_request("POST", merge_endpoint, payload)
+        print(f"PR #{pr_number} mergeado exitosamente a la rama 'dev'.")
+    except Exception as e:
+        print(f"Error al hacer merge del PR #{pr_number}: {e}")
+
 def main():
     parser = argparse.ArgumentParser(description="Helper CLI para interactuar con la API de Gitea.")
     subparsers = parser.add_subparsers(dest="command", help="Comandos disponibles")
@@ -129,6 +178,12 @@ def main():
     # Subparser para cerrar issue
     close_issue_parser = subparsers.add_parser("close-issue", help="Cierra un issue existente.")
     close_issue_parser.add_argument("--issue-number", type=int, required=True, help="Número del issue a cerrar.")
+    
+    # Subparser para merge PR
+    merge_pr_parser = subparsers.add_parser("merge-pr", help="Hace merge de un pull request (solo a rama dev).")
+    merge_pr_parser.add_argument("--pr-number", type=int, required=True, help="Número del pull request.")
+    merge_pr_parser.add_argument("--merge-method", choices=["merge", "squash", "rebase"], default="merge",
+                                help="Método de merge: merge, squash o rebase (default: merge).")
 
     args = parser.parse_args()
 
@@ -140,6 +195,8 @@ def main():
         comment_issue(args.issue_number, args.body)
     elif args.command == "close-issue":
         close_issue(args.issue_number)
+    elif args.command == "merge-pr":
+        merge_pull_request(args.pr_number, args.merge_method)
     else:
         parser.print_help()
 
