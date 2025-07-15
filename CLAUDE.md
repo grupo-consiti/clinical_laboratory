@@ -40,6 +40,17 @@ After successful installation/update, the instance must remain active for user v
 4. Only proceed to next task if no errors are found
 5. If errors are found, fix them before continuing
 
+### Development Workflow per Task
+When implementing issues with multiple tasks, follow this workflow for EACH task:
+1. **Stop instance**: `docker-compose down -v`
+2. **Implement the task**: Make code changes
+3. **Start instance**: `docker-compose up -d` (timeout: 300000ms)
+4. **Validate logs**: Check for errors in initialization
+5. **Commit & Push**: `git add -A && git commit -m "feat(#X): Task description" && git push`
+6. **Comment on issue**: Update issue with task completion
+7. **Mark task completed**: Update todo list
+8. **Proceed to next task**: Only if no errors found
+
 ### Database Operations
 
 #### Direct PostgreSQL Access

@@ -23,6 +23,7 @@
         'data/ir_sequence.xml',
         'data/product_category.xml',
         'data/sample_types.xml',
+        'data/lims_sequence.xml',
         'views/partner_views.xml',
         'views/analysis_views.xml',
         'views/sale_order_views.xml',

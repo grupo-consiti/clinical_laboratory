@@ -4,3 +4,5 @@ from . import product
 from . import partner
 from . import sale_order
 from . import stock_lot
+from . import lims_test
+from . import lims_result
