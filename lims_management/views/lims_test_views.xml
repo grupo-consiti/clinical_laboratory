@@ -24,6 +24,10 @@
                         <button name="action_draft" string="Volver a Borrador" 
                                 type="object"
                                 invisible="state != 'cancelled'"/>
+                        <button name="action_regenerate_results" string="Regenerar Resultados" 
+                                type="object"
+                                invisible="state not in ['draft', 'in_process']"
+                                confirm="¿Está seguro de regenerar los resultados? Esto eliminará los resultados actuales."/>
                         <field name="state" widget="statusbar" 
                                statusbar_visible="draft,in_process,result_entered,validated"/>
                     </header>
