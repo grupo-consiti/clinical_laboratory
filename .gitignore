@@ -1,2 +1,5 @@
 
 __pycache__/
+
+# Temporary PR description files for Gitea helper
+pr_description*.txt
