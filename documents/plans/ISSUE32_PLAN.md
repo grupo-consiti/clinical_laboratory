@@ -64,11 +64,11 @@ Automatizar la generación de muestras cuando se confirman órdenes de laborator
 - [x] Crear método para generar muestras por grupo
 - [x] Implementar logging para trazabilidad
 
-### 3. Generación de códigos de barras
+### 3. Generación de códigos de barras ✅
 **Archivo:** `lims_management/models/stock_lot.py`
-- [ ] Mejorar el método `_compute_barcode()` para asegurar unicidad
-- [ ] Agregar validación de duplicados
-- [ ] Considerar prefijos por tipo de muestra
+- [x] Mejorar el método `_compute_barcode()` para asegurar unicidad
+- [x] Agregar validación de duplicados
+- [x] Considerar prefijos por tipo de muestra
 
 ### 4. Actualizar vistas de sale.order
 **Archivo:** `lims_management/views/sale_order_views.xml`
