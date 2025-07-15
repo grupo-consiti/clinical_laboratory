@@ -46,6 +46,21 @@
                         </group>
                     </group>
                     <notebook>
+                        <page string="Rangos de Referencia" name="ranges">
+                            <field name="range_ids" context="{'default_parameter_id': id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="gender"/>
+                                    <field name="age_min"/>
+                                    <field name="age_max"/>
+                                    <field name="pregnant" optional="show"/>
+                                    <field name="normal_min"/>
+                                    <field name="normal_max"/>
+                                    <field name="critical_min" optional="show"/>
+                                    <field name="critical_max" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Análisis Configurados" name="analysis">
                             <field name="template_parameter_ids">
                                 <list>

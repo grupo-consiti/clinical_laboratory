@@ -37,6 +37,7 @@
         'views/res_config_settings_views.xml',
         'views/menus.xml',
         'views/product_template_parameter_views.xml',
+        'views/parameter_range_views.xml',
         'views/analysis_parameter_views.xml',
     ],
     'demo': [

@@ -61,11 +61,11 @@ class LimsAnalysisParameter(models.Model):
         string='Análisis que usan este parámetro'
     )
     
-    # range_ids = fields.One2many(
-    #     'lims.parameter.range',
-    #     'parameter_id',
-    #     string='Rangos de Referencia'
-    # )
+    range_ids = fields.One2many(
+        'lims.parameter.range',
+        'parameter_id',
+        string='Rangos de Referencia'
+    )
     
     # Campos computados
     analysis_count = fields.Integer(
