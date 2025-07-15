@@ -70,12 +70,12 @@ Automatizar la generación de muestras cuando se confirman órdenes de laborator
 - [x] Agregar validación de duplicados
 - [x] Considerar prefijos por tipo de muestra
 
-### 4. Actualizar vistas de sale.order
+### 4. Actualizar vistas de sale.order ✅
 **Archivo:** `lims_management/views/sale_order_views.xml`
-- [ ] Agregar pestaña "Muestras Generadas" en formulario de orden
-- [ ] Mostrar campo `generated_sample_ids` con vista de lista embebida
-- [ ] Agregar botón para regenerar muestras (si es necesario)
-- [ ] Incluir indicadores visuales del estado de generación
+- [x] Agregar pestaña "Muestras Generadas" en formulario de orden
+- [x] Mostrar campo `generated_sample_ids` con vista de lista embebida
+- [x] Agregar botón para regenerar muestras (si es necesario)
+- [x] Incluir indicadores visuales del estado de generación
 
 ### 5. Crear wizard de configuración (opcional)
 **Archivos:** 
@@ -85,13 +85,13 @@ Automatizar la generación de muestras cuando se confirman órdenes de laborator
 - [ ] Permitir ajustes manuales de agrupación si es necesario
 - [ ] Opción para excluir ciertos análisis de la generación automática
 
-### 6. Notificaciones y alertas
+### 6. Notificaciones y alertas ✅
 **Archivo:** `lims_management/models/sale_order.py`
-- [ ] Implementar sistema de notificaciones:
+- [x] Implementar sistema de notificaciones:
   - Análisis sin tipo de muestra definido
   - Muestras generadas exitosamente
   - Errores en la generación
-- [ ] Usar el sistema de mensajería de Odoo (`mail.thread`)
+- [x] Usar el sistema de mensajería de Odoo (`mail.thread`)
 
 ### 7. Pruebas y validación
 **Archivo:** `verify_automatic_sample_generation.py`
