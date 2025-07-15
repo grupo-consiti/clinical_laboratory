@@ -21,6 +21,9 @@
         'web.assets_backend': [
             'lims_management/static/src/css/lims_test.css',
         ],
+        'web.report_assets_common': [
+            'lims_management/static/src/css/report_test_result.css',
+        ],
     },
     'data': [
         'security/lims_security.xml',
@@ -43,6 +46,7 @@
         'views/analysis_parameter_views.xml',
         'views/product_template_parameter_config_views.xml',
         'views/parameter_dashboard_views.xml',
+        'report/report_test_result.xml',
     ],
     'demo': [
         'demo/z_lims_demo.xml',

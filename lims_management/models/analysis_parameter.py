@@ -54,6 +54,13 @@ class LimsAnalysisParameter(models.Model):
         help='Si está desmarcado, el parámetro no estará disponible para nuevas configuraciones'
     )
     
+    category_id = fields.Many2one(
+        'product.category',
+        string='Categoría',
+        domain="[('parent_id.name', '=', 'Análisis de Laboratorio')]",
+        help='Categoría del parámetro para agrupar en reportes'
+    )
+    
     # Relaciones
     template_parameter_ids = fields.One2many(
         'product.template.parameter',
