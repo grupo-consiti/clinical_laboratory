@@ -25,6 +25,7 @@ services:
       - ./odoo.conf:/etc/odoo/odoo.conf
       - ./init_odoo.py:/app/init_odoo.py
       - ./create_lab_requests.py:/app/create_lab_requests.py
+      - ./test:/app/test
     command: ["/usr/bin/python3", "/app/init_odoo.py"]
     environment:
       HOST: db

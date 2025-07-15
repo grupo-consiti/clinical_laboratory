@@ -34,20 +34,21 @@ class SaleOrder(models.Model):
     )
     
     def action_confirm(self):
-        """Override to generate laboratory samples automatically"""
+        """Override to generate laboratory samples and tests automatically"""
         res = super(SaleOrder, self).action_confirm()
         
-        # Generate samples only for laboratory requests
+        # Generate samples and tests only for laboratory requests
         for order in self.filtered('is_lab_request'):
             try:
                 order._generate_lab_samples()
+                order._generate_lab_tests()
             except Exception as e:
-                _logger.error(f"Error generating samples for order {order.name}: {str(e)}")
-                # Continue with order confirmation even if sample generation fails
+                _logger.error(f"Error generating samples/tests for order {order.name}: {str(e)}")
+                # Continue with order confirmation even if generation fails
                 # But notify the user
                 order.message_post(
-                    body=_("Error al generar muestras automáticamente: %s. "
-                          "Por favor, genere las muestras manualmente.") % str(e),
+                    body=_("Error al generar muestras/pruebas automáticamente: %s. "
+                          "Por favor, genere las muestras y pruebas manualmente.") % str(e),
                     message_type='notification'
                 )
         
@@ -163,3 +164,71 @@ class SaleOrder(models.Model):
             raise UserError(
                 _("Error al crear muestra para %s: %s") % (sample_type.name, str(e))
             )
+    
+    def _generate_lab_tests(self):
+        """Generate laboratory tests for analysis order lines"""
+        self.ensure_one()
+        _logger.info(f"Generating laboratory tests for order {self.name}")
+        
+        # Get the test model
+        TestModel = self.env['lims.test']
+        created_tests = TestModel.browse()
+        
+        # Create a test for each analysis line
+        for line in self.order_line:
+            if not line.product_id.is_analysis:
+                continue
+            
+            # Find appropriate sample for this analysis
+            sample = self._find_sample_for_analysis(line.product_id)
+            
+            if not sample:
+                _logger.warning(
+                    f"No sample found for analysis {line.product_id.name} in order {self.name}"
+                )
+                self.message_post(
+                    body=_("Advertencia: No se encontró muestra para el análisis '%s'") % line.product_id.name,
+                    message_type='notification'
+                )
+                continue
+            
+            # Create the test
+            try:
+                test = TestModel.create({
+                    'sale_order_line_id': line.id,
+                    'sample_id': sample.id,
+                })
+                created_tests |= test
+                _logger.info(f"Created test {test.name} for analysis {line.product_id.name}")
+            except Exception as e:
+                _logger.error(f"Error creating test for {line.product_id.name}: {str(e)}")
+                self.message_post(
+                    body=_("Error al crear prueba para '%s': %s") % (line.product_id.name, str(e)),
+                    message_type='notification'
+                )
+        
+        # Post message with created tests
+        if created_tests:
+            test_list = "<ul>"
+            for test in created_tests:
+                test_list += f"<li>{test.name} - {test.product_id.name}</li>"
+            test_list += "</ul>"
+            
+            self.message_post(
+                body=_("Pruebas generadas automáticamente: %s") % test_list,
+                message_type='notification'
+            )
+            _logger.info(f"Created {len(created_tests)} tests for order {self.name}")
+    
+    def _find_sample_for_analysis(self, product):
+        """Find the appropriate sample for an analysis product"""
+        # Check if the analysis has a required sample type
+        if not product.required_sample_type_id:
+            return False
+        
+        # Find a generated sample with matching sample type
+        for sample in self.generated_sample_ids:
+            if sample.sample_type_product_id.id == product.required_sample_type_id.id:
+                return sample
+        
+        return False

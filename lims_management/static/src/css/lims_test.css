@@ -1,0 +1,21 @@
+/* Estilos para pruebas de laboratorio LIMS */
+
+/* Resaltar valores fuera de rango con decoration-danger */
+.o_list_view .o_data_row td[name="value_numeric"].text-danger,
+.o_list_view .o_data_row td[name="value_numeric"] .text-danger {
+    color: #dc3545 !important;
+    font-weight: bold;
+}
+
+/* Asegurar que funcione con el decoration-danger de Odoo 18 */
+.o_list_renderer tbody tr td.o_list_number.text-danger,
+.o_list_renderer tbody tr td .o_field_number.text-danger {
+    color: #dc3545 !important;
+    font-weight: bold;
+}
+
+/* Para campos en vista formulario también */
+.o_form_sheet .o_field_widget[name="value_numeric"].text-danger input {
+    color: #dc3545 !important;
+    font-weight: bold;
+}

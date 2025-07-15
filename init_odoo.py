@@ -94,6 +94,40 @@ EOF
             sys.exit(result.returncode)
 
         print("Solicitudes de laboratorio de demostración creadas exitosamente.")
+        
+        # --- Crear datos de demostración de pruebas ---
+        print("\nCreando datos de demostración de pruebas de laboratorio...")
+        sys.stdout.flush()
+        
+        if os.path.exists("/app/test/create_test_demo_data.py"):
+            with open("/app/test/create_test_demo_data.py", "r") as f:
+                test_script_content = f.read()
+            
+            create_tests_command = f"""
+                odoo shell -c {ODOO_CONF} -d {DB_NAME} <<'EOF'
+{test_script_content}
+EOF
+            """
+            
+            result = subprocess.run(
+                create_tests_command,
+                shell=True,
+                capture_output=True,
+                text=True,
+                check=False
+            )
+            
+            print("--- Create Test Demo Data stdout ---")
+            print(result.stdout)
+            print("--- Create Test Demo Data stderr ---")
+            print(result.stderr)
+            sys.stdout.flush()
+            
+            if result.returncode == 0:
+                print("Datos de demostración de pruebas creados exitosamente.")
+            else:
+                print(f"Advertencia: Fallo al crear datos de demostración de pruebas (código {result.returncode})")
+        
         sys.exit(0)
 
     except Exception as e:
