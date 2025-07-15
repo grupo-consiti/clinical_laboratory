@@ -101,6 +101,13 @@
             parent="lims_menu_root"
             action="action_lims_lab_sample"
             sequence="16"/>
+            
+        <!-- Menú para Pruebas -->
+        <menuitem id="menu_lims_tests"
+                  name="Pruebas"
+                  parent="lims_menu_root"
+                  action="action_lims_test"
+                  sequence="25"/>
 
         <!-- Submenú de Configuración -->
         <menuitem
