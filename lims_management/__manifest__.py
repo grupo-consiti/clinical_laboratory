@@ -17,6 +17,11 @@
     'category': 'Industries',
     'version': '18.0.1.0.0',
     'depends': ['base', 'product', 'sale'],
+    'assets': {
+        'web.assets_backend': [
+            'lims_management/static/src/css/lims_test.css',
+        ],
+    },
     'data': [
         'security/lims_security.xml',
         'security/ir.model.access.csv',
