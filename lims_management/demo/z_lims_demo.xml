@@ -25,6 +25,17 @@
             <field name="email">carlos.ruiz@example.com</field>
         </record>
 
+        <record id="demo_patient_3" model="res.partner">
+            <field name="name">María González</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-M78E03</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1978-03-10</field>
+            <field name="gender">female</field>
+            <field name="phone">+1-202-555-0201</field>
+            <field name="email">maria.gonzalez@example.com</field>
+        </record>
+
         <!-- Datos de Demostración para Médicos -->
         <record id="demo_doctor_1" model="res.partner">
             <field name="name">Dr. Luis Herrera</field>
