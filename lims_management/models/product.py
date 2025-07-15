@@ -22,12 +22,6 @@ class ProductTemplate(models.Model):
         string="Especificaciones Técnicas"
     )
 
-    value_range_ids = fields.One2many(
-        'lims.analysis.range',
-        'analysis_id',
-        string="Rangos de Referencia"
-    )
-    
     parameter_ids = fields.One2many(
         'product.template.parameter',
         'product_tmpl_id',

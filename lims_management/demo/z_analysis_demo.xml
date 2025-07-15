@@ -19,25 +19,6 @@
             </field>
         </record>
 
-        <!-- Rangos de Referencia para Hemograma -->
-        <record id="range_hemograma_globulos_rojos_m" model="lims.analysis.range">
-            <field name="analysis_id" ref="analysis_hemograma"/>
-            <field name="gender">male</field>
-            <field name="age_min">18</field>
-            <field name="age_max">99</field>
-            <field name="min_value">4.5</field>
-            <field name="max_value">5.9</field>
-            <field name="unit_of_measure">millones/µL</field>
-        </record>
-        <record id="range_hemograma_globulos_rojos_f" model="lims.analysis.range">
-            <field name="analysis_id" ref="analysis_hemograma"/>
-            <field name="gender">female</field>
-            <field name="age_min">18</field>
-            <field name="age_max">99</field>
-            <field name="min_value">4.0</field>
-            <field name="max_value">5.2</field>
-            <field name="unit_of_measure">millones/µL</field>
-        </record>
 
         <!-- Análisis: Perfil Lipídico -->
         <record id="analysis_perfil_lipidico" model="product.template">
@@ -55,21 +36,6 @@
             </field>
         </record>
 
-        <!-- Rangos para Colesterol Total -->
-        <record id="range_colesterol_total" model="lims.analysis.range">
-            <field name="analysis_id" ref="analysis_perfil_lipidico"/>
-            <field name="min_value">0</field>
-            <field name="max_value">200</field>
-            <field name="unit_of_measure">mg/dL</field>
-        </record>
-
-        <!-- Rangos para Colesterol LDL -->
-        <record id="range_colesterol_ldl" model="lims.analysis.range">
-            <field name="analysis_id" ref="analysis_perfil_lipidico"/>
-            <field name="min_value">0</field>
-            <field name="max_value">100</field>
-            <field name="unit_of_measure">mg/dL</field>
-        </record>
 
         
         <!-- Análisis: Glucosa -->
