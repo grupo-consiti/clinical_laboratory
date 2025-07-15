@@ -22,6 +22,7 @@
         'security/ir.model.access.csv',
         'data/ir_sequence.xml',
         'data/product_category.xml',
+        'data/sample_types.xml',
         'views/partner_views.xml',
         'views/analysis_views.xml',
         'views/sale_order_views.xml',
