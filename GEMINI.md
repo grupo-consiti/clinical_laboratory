@@ -90,6 +90,34 @@ El script también verifica:
 - Si el PR está cerrado sin mergear (error)
 - Si el PR tiene conflictos o no es mergeable (error)
 
+#### 6. Listar Issues Abiertos
+
+```bash
+python gitea_cli_helper.py list-open-issues
+```
+
+Lista todos los issues abiertos del repositorio, mostrando:
+- Número del issue
+- Título
+- Etiquetas (si las tiene)
+- Autor y fecha de creación
+- URL del issue
+
+**Ejemplo de salida:**
+```
+Issues abiertos (3):
+--------------------------------------------------------------------------------
+#15: [Extensión Opcional] Integración con Calendario para Citas
+  Autor: luis_portillo | Creado: 2025-07-12
+  URL: https://gitea.grupoconsiti.com/luis_portillo/clinical_laboratory/issues/15
+
+#14: [Extensión Opcional] Portal Web para Pacientes/Médicos
+  Autor: luis_portillo | Creado: 2025-07-12
+  URL: https://gitea.grupoconsiti.com/luis_portillo/clinical_laboratory/issues/14
+--------------------------------------------------------------------------------
+Total: 2 issues abiertos
+```
+
 ---
 
 
