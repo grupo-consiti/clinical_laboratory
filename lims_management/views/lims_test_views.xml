@@ -28,11 +28,13 @@
                                 type="object"
                                 invisible="state not in ['draft', 'in_process']"
                                 confirm="¿Está seguro de regenerar los resultados? Esto eliminará los resultados actuales."/>
+                        <!-- Report not implemented yet
                         <button name="%(lims_management.action_report_test_result)d" 
                                 string="Imprimir Resultados" 
                                 type="action" 
                                 class="btn-primary"
                                 invisible="state not in ['result_entered', 'validated']"/>
+                        -->
                         <field name="state" widget="statusbar" 
                                statusbar_visible="draft,in_process,result_entered,validated"/>
                     </header>
