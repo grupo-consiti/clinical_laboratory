@@ -58,18 +58,21 @@
                                        context="{'default_test_id': id}">
                                     <list string="Resultados" editable="bottom">
                                         <field name="sequence" widget="handle"/>
-                                        <field name="parameter_name"/>
+                                        <field name="parameter_id" options="{'no_create': True}"/>
+                                        <field name="parameter_value_type" invisible="1"/>
                                         <field name="value_numeric" 
-                                               invisible="value_text or value_selection"
-                                               decoration-danger="is_out_of_range"/>
+                                               invisible="parameter_value_type != 'numeric'"
+                                               decoration-danger="is_out_of_range"
+                                               decoration-warning="is_critical"/>
                                         <field name="value_text" 
-                                               invisible="value_numeric or value_selection"/>
+                                               invisible="parameter_value_type != 'text'"/>
                                         <field name="value_selection" 
-                                               invisible="value_numeric or value_text"/>
-                                        <field name="unit" optional="show"/>
-                                        <field name="normal_min" optional="hide"/>
-                                        <field name="normal_max" optional="hide"/>
+                                               invisible="parameter_value_type != 'selection'"/>
+                                        <field name="value_boolean" 
+                                               invisible="parameter_value_type != 'boolean'"/>
+                                        <field name="parameter_unit" optional="show"/>
                                         <field name="is_out_of_range" invisible="1"/>
+                                        <field name="is_critical" invisible="1"/>
                                         <field name="notes" optional="show"/>
                                     </list>
                                 </field>
