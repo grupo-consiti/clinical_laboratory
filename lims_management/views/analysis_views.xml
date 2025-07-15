@@ -29,6 +29,8 @@
                         <group>
                             <group>
                                 <field name="analysis_type"/>
+                                <field name="required_sample_type_id"/>
+                                <field name="sample_volume_ml" invisible="not required_sample_type_id"/>
                             </group>
                             <group>
                                 <field name="technical_specifications"/>
@@ -42,6 +44,44 @@
                 <!-- Añade el campo is_analysis cerca del nombre del producto para fácil acceso -->
                 <xpath expr="//field[@name='name']" position="after">
                     <field name="is_analysis"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Vista de Lista para Productos de Análisis -->
+        <record id="view_product_template_analysis_list" model="ir.ui.view">
+            <field name="name">product.template.analysis.list</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='categ_id']" position="after">
+                    <field name="is_analysis" optional="show"/>
+                    <field name="analysis_type" optional="hide"/>
+                    <field name="required_sample_type_id" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Vista de Lista para Productos tipo Muestra -->
+        <record id="view_product_template_sample_list" model="ir.ui.view">
+            <field name="name">product.template.sample.list</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='categ_id']" position="after">
+                    <field name="is_sample_type" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Añadir is_sample_type al formulario de producto -->
+        <record id="view_product_template_form_sample_type" model="ir.ui.view">
+            <field name="name">product.template.form.sample.type</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='is_analysis']" position="after">
+                    <field name="is_sample_type"/>
                 </xpath>
             </field>
         </record>
