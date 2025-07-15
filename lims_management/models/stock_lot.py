@@ -40,8 +40,31 @@ class StockLot(models.Model):
         string='Collected by',
         default=lambda self: self.env.user
     )
+    
+    doctor_id = fields.Many2one(
+        'res.partner',
+        string='Médico Referente',
+        domain="[('is_doctor', '=', True)]",
+        help="Médico que ordenó los análisis"
+    )
+    
+    origin = fields.Char(
+        string='Origen',
+        help="Referencia a la orden de laboratorio que generó esta muestra"
+    )
+    
+    volume_ml = fields.Float(
+        string='Volumen (ml)',
+        help="Volumen total de muestra requerido"
+    )
+    
+    analysis_names = fields.Char(
+        string='Análisis',
+        help="Lista de análisis que se realizarán con esta muestra"
+    )
 
     state = fields.Selection([
+        ('pending_collection', 'Pendiente de Recolección'),
         ('collected', 'Recolectada'),
         ('received', 'Recibida en Laboratorio'),
         ('in_process', 'En Proceso'),
