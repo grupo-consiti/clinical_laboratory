@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vista formulario heredada para res.config.settings -->
+        <record id="res_config_settings_view_form_lims" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.lims</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app data-string="Laboratorio" string="Laboratorio" name="lims_management">
+                        <block title="Configuración del Laboratorio" name="lims_settings">
+                            <setting help="Si está activado, los resultados de las pruebas deben ser validados por un administrador">
+                                <field name="lims_require_validation"/>
+                            </setting>
+                            <setting help="Si está activado, se generarán automáticamente registros de pruebas al confirmar órdenes">
+                                <field name="lims_auto_generate_tests"/>
+                            </setting>
+                        </block>
+                    </app>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Acción para abrir configuración de laboratorio -->
+        <record id="action_lims_config_settings" model="ir.actions.act_window">
+            <field name="name">Configuración</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module' : 'lims_management'}</field>
+        </record>
+        
+    </data>
+</odoo>

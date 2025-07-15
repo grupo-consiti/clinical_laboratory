@@ -167,5 +167,12 @@
             parent="lims_menu_config"
             action="action_lims_sample_type_catalog"
             sequence="20"/>
+            
+        <!-- Menú de configuración de ajustes -->
+        <menuitem id="menu_lims_config_settings"
+                  name="Ajustes"
+                  parent="lims_menu_config"
+                  action="lims_management.action_lims_config_settings"
+                  sequence="100"/>
     </data>
 </odoo>

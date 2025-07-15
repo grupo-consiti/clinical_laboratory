@@ -105,10 +105,10 @@ class LimsTest(models.Model):
     @api.depends('company_id')
     def _compute_require_validation(self):
         """Calcula si la prueba requiere validación basado en configuración."""
+        IrConfig = self.env['ir.config_parameter'].sudo()
+        require_validation = IrConfig.get_param('lims_management.require_validation', 'True')
         for record in self:
-            # Por ahora, siempre requiere validación
-            # TODO: Implementar cuando se agregue res.config.settings
-            record.require_validation = True
+            record.require_validation = require_validation == 'True'
     
     @api.model_create_multi
     def create(self, vals_list):
@@ -148,13 +148,23 @@ class LimsTest(models.Model):
         if not self.result_ids:
             raise UserError(_('Debe ingresar al menos un resultado.'))
         
-        self.state = 'result_entered'
-        
-        # Log en el chatter
-        self.message_post(
-            body=_('Resultados ingresados por %s') % self.env.user.name,
-            subject=_('Resultados Ingresados')
-        )
+        # Si no requiere validación, pasar directamente a validado
+        if not self.require_validation:
+            self.write({
+                'state': 'validated',
+                'validator_id': self.env.user.id,
+                'validation_date': fields.Datetime.now()
+            })
+            self.message_post(
+                body=_('Resultados ingresados y auto-validados por %s') % self.env.user.name,
+                subject=_('Resultados Validados')
+            )
+        else:
+            self.state = 'result_entered'
+            self.message_post(
+                body=_('Resultados ingresados por %s') % self.env.user.name,
+                subject=_('Resultados Ingresados')
+            )
         
         return True
     
