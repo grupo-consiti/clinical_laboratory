@@ -145,11 +145,4 @@
             </p>
         </field>
     </record>
-
-    <!-- Menu item -->
-    <menuitem id="menu_lims_result"
-              name="Resultados"
-              parent="lims_management.lims_menu_laboratory"
-              action="action_lims_result"
-              sequence="30"/>
 </odoo>

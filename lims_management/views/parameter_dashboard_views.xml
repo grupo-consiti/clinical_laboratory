@@ -156,17 +156,4 @@
             </xpath>
         </field>
     </record>
-
-    <!-- Add menus -->
-    <menuitem id="menu_lims_parameter_dashboard"
-              name="Panel de Parámetros"
-              parent="lims_management.lims_menu_config"
-              action="action_lims_parameter_dashboard"
-              sequence="10"/>
-              
-    <menuitem id="menu_lims_parameter_statistics"
-              name="Estadísticas"
-              parent="lims_management.lims_menu_config"
-              action="action_lims_parameter_statistics"
-              sequence="40"/>
 </odoo>

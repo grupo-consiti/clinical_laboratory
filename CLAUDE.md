@@ -132,8 +132,8 @@ At the start of each work session, read these documents to understand requiremen
 ### Odoo 18 Specific Conventions
 
 #### View Definitions
-- **CRITICAL**: Use `<list>` instead of `<tree>` - using `<tree>` causes `ValueError: Wrong value for ir.ui.view.type: 'tree'`
-- View mode in actions must be `list,form` not `tree,form`
+- **CRITICAL**: Use `<list>` instead of `<tree>` in view XML - using `<tree>` causes error "El nodo raíz de una vista list debe ser <list>, no <tree>"
+- View mode in actions must be `tree,form` not `list,form` (paradójicamente, el modo se llama "tree" pero el XML debe usar `<list>`)
 
 #### Visibility Attributes
 - Use `invisible` attribute directly instead of `attrs`:

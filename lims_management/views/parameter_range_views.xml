@@ -122,11 +122,4 @@
             </p>
         </field>
     </record>
-
-    <!-- Menu -->
-    <menuitem id="menu_lims_parameter_range"
-              name="Rangos de Referencia"
-              parent="lims_management.lims_menu_config"
-              action="action_lims_parameter_range"
-              sequence="25"/>
 </odoo>

@@ -242,31 +242,32 @@ class LimsResult(models.Model):
             has_value = False
             
             if value_type == 'numeric':
-                has_value = record.value_numeric is not False
+                has_value = record.value_numeric not in [False, 0.0]
                 if record.value_text or record.value_selection:
                     raise ValidationError(
                         _('Para parámetros numéricos solo se debe ingresar el valor numérico.')
                     )
             elif value_type == 'text':
                 has_value = bool(record.value_text)
-                if record.value_numeric is not False or record.value_selection or record.value_boolean:
+                if (record.value_numeric not in [False, 0.0]) or record.value_selection or record.value_boolean:
                     raise ValidationError(
                         _('Para parámetros de texto solo se debe ingresar el valor de texto.')
                     )
             elif value_type == 'selection':
                 has_value = bool(record.value_selection)
-                if record.value_numeric is not False or record.value_text or record.value_boolean:
+                if (record.value_numeric not in [False, 0.0]) or record.value_text or record.value_boolean:
                     raise ValidationError(
                         _('Para parámetros de selección solo se debe elegir una opción.')
                     )
             elif value_type == 'boolean':
                 has_value = True  # Boolean siempre tiene valor (True o False)
-                if record.value_numeric is not False or record.value_text or record.value_selection:
+                if (record.value_numeric not in [False, 0.0]) or record.value_text or record.value_selection:
                     raise ValidationError(
                         _('Para parámetros Sí/No solo se debe marcar el checkbox.')
                     )
             
-            if not has_value and record.parameter_id:
+            # Solo requerir valor si la prueba no está en borrador
+            if not has_value and record.parameter_id and record.test_id.state != 'draft':
                 raise ValidationError(
                     _('Debe ingresar un valor para el resultado del parámetro %s.') % record.parameter_name
                 )

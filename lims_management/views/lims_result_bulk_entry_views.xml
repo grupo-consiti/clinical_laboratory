@@ -159,17 +159,4 @@
             </p>
         </field>
     </record>
-
-    <!-- Menu items -->
-    <menuitem id="menu_lims_result_entry"
-              name="Ingreso de Resultados"
-              parent="lims_management.lims_menu_laboratory"
-              action="action_lims_result_entry"
-              sequence="25"/>
-              
-    <menuitem id="menu_lims_result_analysis"
-              name="Análisis de Resultados"
-              parent="lims_management.lims_menu_reports"
-              action="action_lims_result_analysis"
-              sequence="20"/>
 </odoo>

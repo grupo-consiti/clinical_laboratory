@@ -119,11 +119,4 @@
             </p>
         </field>
     </record>
-
-    <!-- Menu -->
-    <menuitem id="menu_product_template_parameter_config"
-              name="Config. Parámetros-Análisis"
-              parent="lims_management.lims_menu_config"
-              action="action_product_template_parameter_config"
-              sequence="30"/>
 </odoo>

@@ -97,8 +97,8 @@ def create_demo_lab_data(cr):
             'partner_id': patients[0].id,
             'doctor_id': doctors[0].id if doctors else False,
             'is_lab_request': True,
-            'lab_request_priority': 'normal',
-            'observations': 'Chequeo general anual - Control de salud preventivo',
+            # 'lab_request_priority': 'normal',  # Campo no existe aún
+            'note': 'Chequeo general anual - Control de salud preventivo',
             'order_line': [
                 (0, 0, {
                     'product_id': analyses[0].product_variant_id.id,  # Hemograma
@@ -123,16 +123,16 @@ def create_demo_lab_data(cr):
         print(f"✓ Orden {order1.name} creada para {order1.partner_id.name}")
     
     # Orden 2: Control prenatal para paciente embarazada
-    if len(patients) > 1 and len(analyses) >= 5:
-        # Asegurarse de que la paciente esté marcada como embarazada
-        patients[1].is_pregnant = True
+    if len(patients) > 2 and len(analyses) >= 5:
+        # Usar María González (índice 2) que es femenina
+        patients[2].is_pregnant = True
         
         order2 = env['sale.order'].create({
-            'partner_id': patients[1].id,
+            'partner_id': patients[2].id,
             'doctor_id': doctors[-1].id if doctors else False,
             'is_lab_request': True,
-            'lab_request_priority': 'high',
-            'observations': 'Control prenatal - 20 semanas de gestación',
+            # 'lab_request_priority': 'high',  # Campo no existe aún
+            'note': 'Control prenatal - 20 semanas de gestación',
             'order_line': [
                 (0, 0, {
                     'product_id': analyses[0].product_variant_id.id,  # Hemograma
@@ -157,13 +157,13 @@ def create_demo_lab_data(cr):
         print(f"✓ Orden {order2.name} creada para {order2.partner_id.name} (embarazada)")
     
     # Orden 3: Urgencia - Sospecha de infección
-    if len(patients) > 2 and len(analyses) >= 3:
+    if len(patients) > 1 and len(analyses) >= 3:
         order3 = env['sale.order'].create({
-            'partner_id': patients[2].id,
+            'partner_id': patients[1].id,
             'doctor_id': doctors[0].id if doctors else False,
             'is_lab_request': True,
-            'lab_request_priority': 'urgent',
-            'observations': 'Urgencia - Fiebre de 39°C, dolor lumbar, sospecha de infección urinaria',
+            # 'lab_request_priority': 'urgent',  # Campo no existe aún
+            'note': 'Urgencia - Fiebre de 39°C, dolor lumbar, sospecha de infección urinaria',
             'order_line': [
                 (0, 0, {
                     'product_id': analyses[4].product_variant_id.id if len(analyses) > 4 else analyses[0].product_variant_id.id,  # Urianálisis
@@ -189,8 +189,8 @@ def create_demo_lab_data(cr):
             'partner_id': patients[3].id,
             'doctor_id': doctors[-1].id if doctors else False,
             'is_lab_request': True,
-            'lab_request_priority': 'normal',
-            'observations': 'Control pediátrico - Evaluación de anemia, niña con palidez',
+            # 'lab_request_priority': 'normal',  # Campo no existe aún
+            'note': 'Control pediátrico - Evaluación de anemia, niña con palidez',
             'order_line': [
                 (0, 0, {
                     'product_id': analyses[0].product_variant_id.id,  # Hemograma completo
@@ -209,12 +209,12 @@ def create_demo_lab_data(cr):
         print(f"\n--- Procesando orden {idx + 1}/{len(orders_created)}: {order.name} ---")
         
         # Generar muestras si no existen
-        if not order.lab_sample_ids:
+        if not order.generated_sample_ids:
             order.action_generate_samples()
-            print(f"  ✓ Muestras generadas: {len(order.lab_sample_ids)}")
+            print(f"  ✓ Muestras generadas: {len(order.generated_sample_ids)}")
         
         # Procesar cada muestra
-        for sample in order.lab_sample_ids:
+        for sample in order.generated_sample_ids:
             # Marcar como recolectada
             if sample.sample_state == 'pending_collection':
                 sample.action_collect()

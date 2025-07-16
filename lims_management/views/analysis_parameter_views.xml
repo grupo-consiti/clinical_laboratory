@@ -133,11 +133,4 @@
             </p>
         </field>
     </record>
-
-    <!-- Menu -->
-    <menuitem id="menu_lims_analysis_parameter"
-              name="Parámetros de Análisis"
-              parent="lims_management.lims_menu_config"
-              action="action_lims_analysis_parameter"
-              sequence="20"/>
 </odoo>

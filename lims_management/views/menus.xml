@@ -114,8 +114,6 @@
             <field name="name">Pruebas de Laboratorio</field>
             <field name="res_model">lims.test</field>
             <field name="view_mode">list,kanban,form</field>
-            <field name="view_id" ref="view_lims_test_list"/>
-            <field name="search_view_id" ref="view_lims_test_search"/>
             <field name="context">{'search_default_my_tests': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
@@ -135,12 +133,33 @@
                   action="action_lims_test"
                   sequence="10"/>
                   
+        <!-- Menú para Ingreso de Resultados -->
+        <menuitem id="menu_lims_result_entry"
+                  name="Ingreso de Resultados"
+                  parent="lims_menu_laboratory"
+                  action="action_lims_result_entry"
+                  sequence="25"/>
+                  
+        <!-- Menú para Resultados -->
+        <menuitem id="menu_lims_result"
+                  name="Resultados"
+                  parent="lims_menu_laboratory"
+                  action="action_lims_result"
+                  sequence="30"/>
+                  
         <!-- Submenú de Reportes -->
         <menuitem
             id="lims_menu_reports"
             name="Reportes"
             parent="lims_menu_root"
             sequence="90"/>
+            
+        <!-- Menú para Análisis de Resultados en Reportes -->
+        <menuitem id="menu_lims_result_analysis"
+                  name="Análisis de Resultados"
+                  parent="lims_menu_reports"
+                  action="action_lims_result_analysis"
+                  sequence="20"/>
 
         <!-- Submenú de Configuración -->
         <menuitem
@@ -211,6 +230,41 @@
             <field name="context">{'module' : 'lims_management'}</field>
         </record>
             
+        <!-- Menú de Panel de Parámetros -->
+        <menuitem id="menu_lims_parameter_dashboard"
+                  name="Panel de Parámetros"
+                  parent="lims_menu_config"
+                  action="action_lims_parameter_dashboard"
+                  sequence="10"/>
+                  
+        <!-- Menú de Parámetros de Análisis -->
+        <menuitem id="menu_lims_analysis_parameter"
+                  name="Parámetros de Análisis"
+                  parent="lims_menu_config"
+                  action="action_lims_analysis_parameter"
+                  sequence="20"/>
+                  
+        <!-- Menú de Rangos de Referencia -->
+        <menuitem id="menu_lims_parameter_range"
+                  name="Rangos de Referencia"
+                  parent="lims_menu_config"
+                  action="action_lims_parameter_range"
+                  sequence="25"/>
+                  
+        <!-- Menú de Config. Parámetros-Análisis -->
+        <menuitem id="menu_product_template_parameter_config"
+                  name="Config. Parámetros-Análisis"
+                  parent="lims_menu_config"
+                  action="action_product_template_parameter_config"
+                  sequence="30"/>
+                  
+        <!-- Menú de Estadísticas -->
+        <menuitem id="menu_lims_parameter_statistics"
+                  name="Estadísticas"
+                  parent="lims_menu_config"
+                  action="action_lims_parameter_statistics"
+                  sequence="40"/>
+                  
         <!-- Menú de configuración de ajustes -->
         <menuitem id="menu_lims_config_settings"
                   name="Ajustes"

@@ -60,7 +60,7 @@
                                 <field name="result_ids" 
                                        readonly="state in ['validated', 'cancelled']"
                                        context="{'default_test_id': id, 'default_patient_id': patient_id, 'default_test_date': create_date}"
-                                       mode="tree">
+                                       mode="list">
                                     <list string="Resultados" editable="bottom" 
                                           decoration-danger="is_out_of_range and not is_critical"
                                           decoration-warning="is_critical"
@@ -125,8 +125,8 @@
         </record>
         
         <!-- Vista lista para lims.test -->
-        <record id="view_lims_test_list" model="ir.ui.view">
-            <field name="name">lims.test.list</field>
+        <record id="view_lims_test_tree" model="ir.ui.view">
+            <field name="name">lims.test.tree</field>
             <field name="model">lims.test</field>
             <field name="arch" type="xml">
                 <list string="Pruebas de Laboratorio">
