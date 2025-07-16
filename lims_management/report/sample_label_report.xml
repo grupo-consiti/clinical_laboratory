@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Definir el reporte -->
+        <record id="action_report_sample_label" model="ir.actions.report">
+            <field name="name">Etiquetas de Muestras</field>
+            <field name="model">stock.lot</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">lims_management.report_sample_label</field>
+            <field name="report_file">lims_management.report_sample_label</field>
+            <field name="print_report_name">'Etiquetas - ' + object.name</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="lims_management.paperformat_sample_label"/>
+        </record>
+
+        <!-- Formato de papel para etiquetas -->
+        <record id="paperformat_sample_label" model="report.paperformat">
+            <field name="name">Formato Etiqueta Muestra</field>
+            <field name="default" eval="False"/>
+            <field name="format">custom</field>
+            <field name="page_height">50</field>
+            <field name="page_width">100</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">2</field>
+            <field name="margin_bottom">2</field>
+            <field name="margin_left">2</field>
+            <field name="margin_right">2</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">0</field>
+            <field name="dpi">200</field>
+        </record>
+
+        <!-- Template del reporte -->
+        <template id="report_sample_label">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="page-break-after: always;">
+                        <div style="width: 96mm; height: 46mm; border: 1px solid #ccc; padding: 2mm; font-family: Arial, sans-serif;">
+                            <!-- Encabezado -->
+                            <div style="text-align: center; margin-bottom: 2mm;">
+                                <h4 style="margin: 0; font-size: 14px;">LABORATORIO CLÍNICO</h4>
+                            </div>
+                            
+                            <!-- Información del paciente -->
+                            <div style="font-size: 11px; margin-bottom: 2mm;">
+                                <div><strong>Paciente:</strong> <span t-field="o.patient_id.name"/></div>
+                                <div><strong>ID:</strong> <span t-field="o.patient_id.vat" t-if="o.patient_id.vat"/>
+                                     <span t-else="">Sin ID</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Información de la muestra -->
+                            <div style="font-size: 10px; margin-bottom: 3mm;">
+                                <div><strong>Orden:</strong> <span t-field="o.origin"/></div>
+                                <div><strong>Tipo:</strong> <span t-esc="o.get_container_name()"/></div>
+                                <div><strong>Fecha:</strong> <span t-field="o.collection_date" t-options='{"widget": "date"}'/></div>
+                            </div>
+                            
+                            <!-- Código de barras -->
+                            <div style="text-align: center; margin-top: 3mm;">
+                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s&amp;humanreadable=%s' % ('Code128', o.barcode, 250, 60, 1)"
+                                     style="width: 250px; height: 60px;"/>
+                            </div>
+                            
+                            <!-- Análisis a realizar (si caben) -->
+                            <div style="font-size: 9px; margin-top: 2mm;" t-if="o.analysis_names">
+                                <div><strong>Análisis:</strong> <span t-field="o.analysis_names"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
