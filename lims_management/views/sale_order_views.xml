@@ -14,7 +14,7 @@
                             string="Imprimir Etiquetas" 
                             type="object" 
                             class="btn-primary"
-                            invisible="not is_lab_request or state != 'sale' or not generated_sample_ids"
+                            invisible="not is_lab_request or state != 'sale' or not all_sample_ids"
                             icon="fa-print"/>
                 </xpath>
                 <xpath expr="//field[@name='partner_id']" position="after">
