@@ -67,12 +67,8 @@ class SampleRejectionWizard(models.TransientModel):
             'rejection_notes': self.rejection_notes
         })
         
-        # Call the rejection method on the sample
-        self.sample_id.action_reject()
-        
-        # Create new sample request if needed
-        if self.create_new_sample and self.sample_id.request_id:
-            self._create_new_sample_request()
+        # Call the rejection method on the sample with explicit resample creation preference
+        self.sample_id.action_reject(create_resample=self.create_new_sample)
         
         return {'type': 'ir.actions.act_window_close'}
     

@@ -91,10 +91,12 @@
                         </group>
                         <notebook>
                             <page string="Re-muestreo" invisible="not is_resample and resample_count == 0">
-                                <group>
+                                <group col="4">
                                     <field name="is_resample" invisible="1"/>
                                     <field name="resample_count" invisible="1"/>
                                     <field name="parent_sample_id" readonly="1" invisible="not is_resample"/>
+                                    <field name="root_sample_id" readonly="1" invisible="not is_resample"/>
+                                    <field name="resample_chain_count" readonly="1" invisible="resample_chain_count == 0"/>
                                 </group>
                                 <group string="Re-muestras Generadas" invisible="resample_count == 0">
                                     <field name="child_sample_ids" nolabel="1">
@@ -103,8 +105,15 @@
                                             <field name="state" widget="badge"/>
                                             <field name="collection_date"/>
                                             <field name="rejection_reason_id"/>
+                                            <field name="resample_count" string="Re-muestras propias"/>
                                         </list>
                                     </field>
+                                </group>
+                                <group string="Información de Trazabilidad" invisible="not is_resample">
+                                    <div class="alert alert-info" role="alert">
+                                        <p><i class="fa fa-info-circle"/> Esta muestra es parte de una cadena de re-muestreo.</p>
+                                        <p>Total de re-muestreos en la cadena: <field name="resample_chain_count" readonly="1" nolabel="1" class="oe_inline"/></p>
+                                    </div>
                                 </group>
                             </page>
                         </notebook>
