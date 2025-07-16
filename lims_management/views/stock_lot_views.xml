@@ -94,12 +94,16 @@
                                 <group col="4">
                                     <field name="is_resample" invisible="1"/>
                                     <field name="resample_count" invisible="1"/>
-                                    <field name="parent_sample_id" readonly="1" invisible="not is_resample"/>
+                                    <field name="parent_sample_id" readonly="1" invisible="not is_resample"
+                                           context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                                    'tree_view_ref': 'lims_management.view_lab_sample_list'}"/>
                                     <field name="root_sample_id" readonly="1" invisible="not is_resample"/>
                                     <field name="resample_chain_count" readonly="1" invisible="resample_chain_count == 0"/>
                                 </group>
                                 <group string="Re-muestras Generadas" invisible="resample_count == 0">
-                                    <field name="child_sample_ids" nolabel="1">
+                                    <field name="child_sample_ids" nolabel="1"
+                                           context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                                    'tree_view_ref': 'lims_management.view_lab_sample_list'}">
                                         <list>
                                             <field name="name"/>
                                             <field name="state" widget="badge"/>

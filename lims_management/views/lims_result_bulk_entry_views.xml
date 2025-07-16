@@ -35,7 +35,9 @@
                     
                     <group>
                         <group>
-                            <field name="sample_id" readonly="1"/>
+                            <field name="sample_id" readonly="1"
+                                   context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                            'tree_view_ref': 'lims_management.view_lab_sample_list'}"/>
                             <field name="technician_id" readonly="state != 'in_process'"/>
                         </group>
                         <group>

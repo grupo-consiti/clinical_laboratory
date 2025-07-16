@@ -25,6 +25,22 @@ class LimsResult(models.Model):
         ondelete='cascade'
     )
     
+    # Campo relacionado para acceder a la muestra sin duplicar datos
+    test_sample_id = fields.Many2one(
+        'stock.lot',
+        string='Muestra',
+        related='test_id.sample_id',
+        readonly=True,
+        store=True  # Para poder buscar y filtrar
+    )
+    
+    # Campo relacionado para mostrar el estado sin duplicar
+    test_sample_state = fields.Selection(
+        string='Estado de Muestra',
+        related='test_sample_id.state',
+        readonly=True
+    )
+    
     # Cambio de parameter_name a parameter_id
     parameter_id = fields.Many2one(
         'lims.analysis.parameter',

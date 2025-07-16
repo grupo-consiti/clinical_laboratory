@@ -50,7 +50,9 @@
                                 <field name="product_id"/>
                                 <field name="sample_id" 
                                        options="{'no_create': True}"
-                                       domain="[('is_lab_sample', '=', True), ('patient_id', '=', patient_id)]"/>
+                                       domain="[('is_lab_sample', '=', True), ('patient_id', '=', patient_id)]"
+                                       context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                                'tree_view_ref': 'lims_management.view_lab_sample_list'}"/>
                             </group>
                             <group>
                                 <field name="technician_id" readonly="state != 'draft'"/>
@@ -139,7 +141,9 @@
                     <field name="name"/>
                     <field name="patient_id"/>
                     <field name="product_id"/>
-                    <field name="sample_id"/>
+                    <field name="sample_id"
+                           context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                    'tree_view_ref': 'lims_management.view_lab_sample_list'}"/>
                     <field name="technician_id" optional="show"/>
                     <field name="state" widget="badge" 
                            decoration-success="state == 'validated'"

@@ -51,6 +51,12 @@ class LimsTest(models.Model):
         tracking=True
     )
     
+    sample_state = fields.Selection(
+        related='sample_id.state',
+        string='Estado de Muestra',
+        readonly=True
+    )
+    
     state = fields.Selection([
         ('draft', 'Borrador'),
         ('in_process', 'En Proceso'),
@@ -215,7 +221,7 @@ class LimsTest(models.Model):
         
         # Actualizar estado de la muestra si es necesario
         if self.sample_id and self.sample_id.state == 'collected':
-            self.sample_id.write({'state': 'in_analysis'})
+            self.sample_id.write({'state': 'in_process'})
             self.sample_id.message_post(
                 body=_('Muestra en análisis para la prueba %s') % self.name,
                 subject=_('Estado actualizado'),
@@ -283,7 +289,7 @@ class LimsTest(models.Model):
         # Verificar que todos los resultados críticos tengan observaciones si están fuera de rango
         critical_results = []
         for result in self.result_ids:
-            if result.is_out_of_range and result.parameter_id.is_critical:
+            if result.is_critical:  # Usar el campo is_critical del resultado, no del parámetro
                 if not result.notes:
                     critical_results.append(result.parameter_id.name)
         
