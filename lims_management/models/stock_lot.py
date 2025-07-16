@@ -80,7 +80,8 @@ class StockLot(models.Model):
         ('in_process', 'En Proceso'),
         ('analyzed', 'Analizada'),
         ('stored', 'Almacenada'),
-        ('disposed', 'Desechada')
+        ('disposed', 'Desechada'),
+        ('cancelled', 'Cancelada')
     ], string='Estado', default='collected', tracking=True)
 
     def action_collect(self):
@@ -106,6 +107,10 @@ class StockLot(models.Model):
     def action_dispose(self):
         """Dispose of the sample"""
         self.write({'state': 'disposed'})
+    
+    def action_cancel(self):
+        """Cancel the sample"""
+        self.write({'state': 'cancelled'})
     
     @api.onchange('sample_type_product_id')
     def _onchange_sample_type_product_id(self):
