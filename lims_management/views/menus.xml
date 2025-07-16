@@ -102,6 +102,14 @@
             action="action_lims_lab_sample"
             sequence="16"/>
             
+        <!-- Menú para Muestras Rechazadas -->
+        <menuitem
+            id="lims_menu_lab_samples_rejected"
+            name="Muestras Rechazadas"
+            parent="lims_menu_root"
+            action="action_lab_sample_rejected"
+            sequence="17"/>
+            
         <!-- Submenú de Laboratorio -->
         <menuitem
             id="lims_menu_laboratory"
@@ -264,6 +272,13 @@
                   parent="lims_menu_config"
                   action="action_lims_parameter_statistics"
                   sequence="40"/>
+                  
+        <!-- Menú de Motivos de Rechazo -->
+        <menuitem id="menu_lims_rejection_reason"
+                  name="Motivos de Rechazo"
+                  parent="lims_menu_config"
+                  action="action_lims_rejection_reason"
+                  sequence="50"/>
                   
         <!-- Menú de configuración de ajustes -->
         <menuitem id="menu_lims_config_settings"

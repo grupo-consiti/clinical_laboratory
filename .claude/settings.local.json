@@ -24,7 +24,8 @@
       "Bash(true)",
       "Bash(bash:*)",
       "Bash(grep:*)",
-      "Bash(gh pr merge:*)"
+      "Bash(gh pr merge:*)",
+      "Bash(git cherry-pick:*)"
     ],
     "deny": []
   }
