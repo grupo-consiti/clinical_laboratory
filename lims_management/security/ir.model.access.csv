@@ -7,5 +7,9 @@ access_lims_parameter_range_user,lims.parameter.range.user,model_lims_parameter_
 access_lims_parameter_range_manager,lims.parameter.range.manager,model_lims_parameter_range,group_lims_admin,1,1,1,1
 access_sale_order_receptionist,sale.order.receptionist,sale.model_sale_order,group_lims_receptionist,1,1,1,0
 access_stock_lot_user,stock.lot.user,stock.model_stock_lot,base.group_user,1,1,1,1
-access_lims_test_user,lims.test.user,model_lims_test,base.group_user,1,1,1,1
-access_lims_result_user,lims.result.user,model_lims_result,base.group_user,1,1,1,1
+access_lims_test_receptionist,lims.test.receptionist,model_lims_test,group_lims_receptionist,1,0,0,0
+access_lims_test_technician,lims.test.technician,model_lims_test,group_lims_technician,1,1,1,0
+access_lims_test_admin,lims.test.admin,model_lims_test,group_lims_admin,1,1,1,1
+access_lims_result_receptionist,lims.result.receptionist,model_lims_result,group_lims_receptionist,1,0,0,0
+access_lims_result_technician,lims.result.technician,model_lims_result,group_lims_technician,1,1,1,0
+access_lims_result_admin,lims.result.admin,model_lims_result,group_lims_admin,1,1,1,1

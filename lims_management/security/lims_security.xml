@@ -33,5 +33,81 @@
                 El usuario tiene acceso completo al módulo LIMS, incluyendo la validación de resultados, configuración y reportes.
             </field>
         </record>
+
+        <!-- Reglas de registro para lims.test -->
+        
+        <!-- Recepcionistas: Solo pueden ver pruebas, no editarlas -->
+        <record id="lims_test_receptionist_read_rule" model="ir.rule">
+            <field name="name">Recepcionista: Solo lectura en pruebas</field>
+            <field name="model_id" ref="model_lims_test"/>
+            <field name="groups" eval="[(4, ref('group_lims_receptionist'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Técnicos: Pueden editar solo pruebas no validadas -->
+        <record id="lims_test_technician_write_rule" model="ir.rule">
+            <field name="name">Técnico: Editar solo pruebas no validadas</field>
+            <field name="model_id" ref="model_lims_test"/>
+            <field name="groups" eval="[(4, ref('group_lims_technician'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[('state', '!=', 'validated')]</field>
+        </record>
+
+        <!-- Administradores: Acceso completo (sin restricciones) -->
+        <record id="lims_test_admin_all_rule" model="ir.rule">
+            <field name="name">Administrador: Acceso completo a pruebas</field>
+            <field name="model_id" ref="model_lims_test"/>
+            <field name="groups" eval="[(4, ref('group_lims_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Reglas de registro para lims.result -->
+        
+        <!-- Recepcionistas: Solo pueden ver resultados -->
+        <record id="lims_result_receptionist_read_rule" model="ir.rule">
+            <field name="name">Recepcionista: Solo lectura en resultados</field>
+            <field name="model_id" ref="model_lims_result"/>
+            <field name="groups" eval="[(4, ref('group_lims_receptionist'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Técnicos: Pueden editar resultados de pruebas no validadas -->
+        <record id="lims_result_technician_write_rule" model="ir.rule">
+            <field name="name">Técnico: Editar resultados de pruebas no validadas</field>
+            <field name="model_id" ref="model_lims_result"/>
+            <field name="groups" eval="[(4, ref('group_lims_technician'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[('test_id.state', '!=', 'validated')]</field>
+        </record>
+
+        <!-- Administradores: Acceso completo a resultados -->
+        <record id="lims_result_admin_all_rule" model="ir.rule">
+            <field name="name">Administrador: Acceso completo a resultados</field>
+            <field name="model_id" ref="model_lims_result"/>
+            <field name="groups" eval="[(4, ref('group_lims_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
     </data>
 </odoo>
