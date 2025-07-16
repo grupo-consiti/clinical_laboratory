@@ -58,8 +58,15 @@
                             
                             <!-- Código de barras -->
                             <div style="text-align: center; margin-top: 3mm;">
-                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s&amp;humanreadable=%s' % ('Code128', o.barcode, 250, 60, 1)"
-                                     style="width: 250px; height: 60px;"/>
+                                <t t-if="o.barcode">
+                                    <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s&amp;humanreadable=%s' % ('Code128', o.barcode, 250, 60, 1)"
+                                         style="width: 250px; height: 60px;"/>
+                                </t>
+                                <t t-else="">
+                                    <!-- Si no hay barcode, usar el name del lote -->
+                                    <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s&amp;humanreadable=%s' % ('Code128', o.name, 250, 60, 1)"
+                                         style="width: 250px; height: 60px;"/>
+                                </t>
                             </div>
                             
                             <!-- Análisis a realizar (si caben) -->

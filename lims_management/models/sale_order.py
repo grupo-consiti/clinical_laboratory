@@ -301,6 +301,9 @@ class SaleOrder(models.Model):
         if not self.generated_sample_ids:
             raise UserError(_('No hay muestras generadas para esta orden. Por favor, confirme la orden primero.'))
         
+        # Asegurar que todas las muestras tengan código de barras
+        self.generated_sample_ids._ensure_barcode()
+        
         # Obtener el reporte
         report = self.env.ref('lims_management.action_report_sample_label')
         
