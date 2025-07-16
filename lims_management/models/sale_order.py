@@ -33,6 +33,31 @@ class SaleOrder(models.Model):
         help="Muestras de laboratorio generadas automáticamente cuando se confirmó esta orden"
     )
     
+    all_sample_ids = fields.Many2many(
+        'stock.lot',
+        string='Todas las Muestras (inc. Re-muestras)',
+        compute='_compute_all_samples',
+        help="Todas las muestras relacionadas con esta orden, incluyendo re-muestras"
+    )
+    
+    @api.depends('generated_sample_ids', 'generated_sample_ids.child_sample_ids')
+    def _compute_all_samples(self):
+        """Compute all samples including resamples"""
+        for order in self:
+            all_samples = order.generated_sample_ids
+            # Add all resamples recursively
+            resamples = self.env['stock.lot']
+            for sample in order.generated_sample_ids:
+                resamples |= self._get_all_resamples(sample)
+            order.all_sample_ids = all_samples | resamples
+    
+    def _get_all_resamples(self, sample):
+        """Recursively get all resamples of a sample"""
+        resamples = sample.child_sample_ids
+        for resample in sample.child_sample_ids:
+            resamples |= self._get_all_resamples(resample)
+        return resamples
+    
     def action_confirm(self):
         """Override to generate laboratory samples and tests automatically"""
         res = super(SaleOrder, self).action_confirm()
@@ -295,17 +320,22 @@ class SaleOrder(models.Model):
         return res
     
     def action_print_sample_labels(self):
-        """Imprimir etiquetas de todas las muestras generadas para esta orden"""
+        """Imprimir etiquetas de todas las muestras activas (incluyendo re-muestras)"""
         self.ensure_one()
         
-        if not self.generated_sample_ids:
-            raise UserError(_('No hay muestras generadas para esta orden. Por favor, confirme la orden primero.'))
+        # Obtener todas las muestras activas (no rechazadas ni canceladas)
+        active_samples = self.all_sample_ids.filtered(
+            lambda s: s.state not in ['rejected', 'cancelled', 'disposed']
+        )
+        
+        if not active_samples:
+            raise UserError(_('No hay muestras activas para imprimir. Todas las muestras están rechazadas, canceladas o desechadas.'))
         
         # Asegurar que todas las muestras tengan código de barras
-        self.generated_sample_ids._ensure_barcode()
+        active_samples._ensure_barcode()
         
         # Obtener el reporte
         report = self.env.ref('lims_management.action_report_sample_label')
         
-        # Retornar la acción de imprimir el reporte para todas las muestras
-        return report.report_action(self.generated_sample_ids)
+        # Retornar la acción de imprimir el reporte para las muestras activas
+        return report.report_action(active_samples)

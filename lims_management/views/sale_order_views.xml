@@ -14,7 +14,7 @@
                             string="Imprimir Etiquetas" 
                             type="object" 
                             class="btn-primary"
-                            invisible="not is_lab_request or state != 'sale' or not generated_sample_ids"
+                            invisible="not is_lab_request or state != 'sale' or not all_sample_ids"
                             icon="fa-print"/>
                 </xpath>
                 <xpath expr="//field[@name='partner_id']" position="after">
@@ -29,26 +29,42 @@
                 </xpath>
                 <!-- Add Generated Samples tab -->
                 <xpath expr="//notebook" position="inside">
-                    <page string="Muestras Generadas" name="generated_samples" invisible="not is_lab_request">
-                        <group>
-                            <field name="generated_sample_ids" nolabel="1" readonly="1">
-                                <list string="Muestras Generadas" create="false" edit="false" delete="false">
+                    <page string="Muestras" name="all_samples" invisible="not is_lab_request">
+                        <group string="Todas las Muestras (incluyendo Re-muestras)">
+                            <field name="all_sample_ids" nolabel="1" readonly="1">
+                                <list string="Todas las Muestras" create="false" edit="false" delete="false">
                                     <field name="name" string="Código de Muestra"/>
-                                    <field name="barcode" string="Código de Barras"/>
+                                    <field name="barcode" string="Código de Barras" optional="show"/>
                                     <field name="sample_type_product_id" string="Tipo de Muestra"/>
-                                    <field name="volume_ml" string="Volumen (ml)"/>
-                                    <field name="analysis_names" string="Análisis"/>
-                                    <field name="state" string="Estado"/>
+                                    <field name="volume_ml" string="Volumen (ml)" optional="show"/>
+                                    <field name="analysis_names" string="Análisis" optional="show"/>
+                                    <field name="is_resample" string="Es Re-muestra" widget="boolean_toggle"/>
+                                    <field name="parent_sample_id" string="Muestra Original" optional="show"/>
+                                    <field name="state" string="Estado" widget="badge" 
+                                           decoration-success="state == 'analyzed'" 
+                                           decoration-info="state == 'in_process'" 
+                                           decoration-danger="state == 'rejected'"
+                                           decoration-warning="state == 'pending_collection'"/>
+                                    <field name="rejection_reason_id" string="Motivo Rechazo" optional="show"/>
                                     <button name="action_collect" string="Recolectar" type="object" 
-                                            class="btn-primary" invisible="state != 'pending_collection'"/>
+                                            class="btn-sm btn-primary" invisible="state != 'pending_collection'"/>
                                 </list>
                             </field>
                         </group>
-                        <group invisible="not generated_sample_ids">
-                            <div class="alert alert-info" role="alert">
-                                <p>Las muestras han sido generadas automáticamente basándose en los análisis solicitados. 
-                                   Cada muestra agrupa los análisis que requieren el mismo tipo de contenedor.</p>
-                            </div>
+                        <group string="Resumen" col="4">
+                            <field name="generated_sample_ids" invisible="1"/>
+                            <group>
+                                <label for="generated_sample_ids" string="Muestras Originales:"/>
+                                <div>
+                                    <span class="badge badge-primary"><field name="generated_sample_ids" readonly="1" widget="many2many_tags"/></span>
+                                </div>
+                            </group>
+                            <group>
+                                <div class="alert alert-info" role="alert">
+                                    <p><i class="fa fa-info-circle"/> Las muestras han sido generadas automáticamente basándose en los análisis solicitados.</p>
+                                    <p>Las re-muestras se generan cuando una muestra es rechazada.</p>
+                                </div>
+                            </group>
                         </group>
                     </page>
                 </xpath>

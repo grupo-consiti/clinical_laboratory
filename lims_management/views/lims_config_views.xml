@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Laboratory Configuration Form View -->
+        <record id="view_lims_config_settings_form" model="ir.ui.view">
+            <field name="name">lims.config.settings.form</field>
+            <field name="model">lims.config.settings</field>
+            <field name="arch" type="xml">
+                <form string="Configuración del Laboratorio">
+                    <header>
+                        <button string="Guardar" type="object" name="execute" class="oe_highlight"/>
+                        <button string="Cancelar" special="cancel"/>
+                    </header>
+                    <sheet>
+                        <div class="o_form_label">Configuración de Re-muestreo</div>
+                        <group>
+                            <group name="resample_settings" string="Re-muestreo Automático">
+                                <field name="auto_resample_on_rejection"/>
+                                <field name="resample_state" invisible="not auto_resample_on_rejection"/>
+                                <field name="resample_prefix" invisible="not auto_resample_on_rejection"/>
+                                <field name="max_resample_attempts" invisible="not auto_resample_on_rejection"/>
+                            </group>
+                            <group name="notification_settings" string="Notificaciones">
+                                <field name="auto_notify_resample" invisible="not auto_resample_on_rejection"/>
+                            </group>
+                        </group>
+                        <group string="Información">
+                            <div class="text-muted">
+                                <p>El re-muestreo automático permite generar una nueva muestra cuando se rechaza una existente.</p>
+                                <p>Las notificaciones se enviarán a todos los usuarios con rol de Recepcionista.</p>
+                            </div>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action to open laboratory configuration -->
+        <record id="action_lims_config_settings" model="ir.actions.act_window">
+            <field name="name">Configuración del Laboratorio</field>
+            <field name="res_model">lims.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'dialog_size': 'medium'}</field>
+        </record>
+
+        <!-- Menu for Laboratory Configuration -->
+        <menuitem id="menu_lims_lab_config"
+                  name="Configuración del Laboratorio"
+                  parent="lims_management.lims_menu_config"
+                  action="action_lims_config_settings"
+                  sequence="60"
+                  groups="lims_management.group_lims_admin"/>
+    </data>
+</odoo>

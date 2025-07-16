@@ -189,6 +189,39 @@ EOF
             else:
                 print(f"Advertencia: Fallo al actualizar logo de empresa (código {result.returncode})")
         
+        # --- Asignar admin al grupo de Administrador de Laboratorio ---
+        print("\nAsignando usuario admin al grupo de Administrador de Laboratorio...")
+        sys.stdout.flush()
+        
+        if os.path.exists("/app/scripts/assign_admin_to_lab_group.py"):
+            with open("/app/scripts/assign_admin_to_lab_group.py", "r") as f:
+                admin_group_script = f.read()
+            
+            assign_admin_command = f"""
+                odoo shell -c {ODOO_CONF} -d {DB_NAME} <<'EOF'
+{admin_group_script}
+EOF
+            """
+            
+            result = subprocess.run(
+                assign_admin_command,
+                shell=True,
+                capture_output=True,
+                text=True,
+                check=False
+            )
+            
+            print("--- Assign Admin to Lab Group stdout ---")
+            print(result.stdout)
+            print("--- Assign Admin to Lab Group stderr ---")
+            print(result.stderr)
+            sys.stdout.flush()
+            
+            if result.returncode == 0:
+                print("Usuario admin asignado exitosamente al grupo de Administrador de Laboratorio.")
+            else:
+                print(f"Advertencia: Fallo al asignar admin al grupo (código {result.returncode})")
+        
         # --- Validación final del logo ---
         print("\nValidando estado final del logo y nombre...")
         sys.stdout.flush()
