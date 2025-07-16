@@ -240,3 +240,56 @@ class SaleOrder(models.Model):
                 return sample
         
         return False
+    
+    def action_cancel(self):
+        """Override para cancelar automáticamente muestras y pruebas asociadas cuando se cancela una orden de laboratorio"""
+        # Primero llamar al método padre
+        res = super(SaleOrder, self).action_cancel()
+        
+        # Si es una orden de laboratorio, cancelar muestras y pruebas asociadas
+        if self.is_lab_request:
+            # Cancelar muestras que estén en estados cancelables
+            cancelable_sample_states = ['pending_collection', 'collected', 'received', 'in_process']
+            samples_to_cancel = self.generated_sample_ids.filtered(
+                lambda s: s.state in cancelable_sample_states
+            )
+            
+            if samples_to_cancel:
+                # Cancelar las muestras
+                samples_to_cancel.action_cancel()
+                
+                # Registrar en el chatter de cada muestra
+                for sample in samples_to_cancel:
+                    sample.message_post(
+                        body=_("Muestra cancelada automáticamente debido a la cancelación de la orden %s") % self.name,
+                        message_type='notification'
+                    )
+                
+                # Buscar y cancelar pruebas asociadas a estas muestras
+                tests_to_cancel = self.env['lims.test'].search([
+                    ('sample_id', 'in', samples_to_cancel.ids),
+                    ('state', 'not in', ['validated', 'cancelled'])
+                ])
+                
+                if tests_to_cancel:
+                    for test in tests_to_cancel:
+                        test.action_cancel()
+                        test.message_post(
+                            body=_("Prueba cancelada automáticamente debido a la cancelación de la orden %s") % self.name,
+                            message_type='notification'
+                        )
+                
+                # Registrar en el chatter de la orden
+                message = _("Se cancelaron automáticamente:<br/>")
+                message += _("- %d muestras<br/>") % len(samples_to_cancel)
+                if tests_to_cancel:
+                    message += _("- %d pruebas de laboratorio") % len(tests_to_cancel)
+                
+                self.message_post(
+                    body=message,
+                    message_type='notification'
+                )
+                
+                _logger.info(f"Cancelled {len(samples_to_cancel)} samples and {len(tests_to_cancel)} tests for order {self.name}")
+        
+        return res
