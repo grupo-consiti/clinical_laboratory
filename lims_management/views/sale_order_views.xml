@@ -31,7 +31,9 @@
                 <xpath expr="//notebook" position="inside">
                     <page string="Muestras" name="all_samples" invisible="not is_lab_request">
                         <group string="Todas las Muestras (incluyendo Re-muestras)">
-                            <field name="all_sample_ids" nolabel="1" readonly="1">
+                            <field name="all_sample_ids" nolabel="1" readonly="1"
+                                   context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                            'tree_view_ref': 'lims_management.view_lab_sample_list'}">
                                 <list string="Todas las Muestras" create="false" edit="false" delete="false">
                                     <field name="name" string="Código de Muestra"/>
                                     <field name="barcode" string="Código de Barras" optional="show"/>

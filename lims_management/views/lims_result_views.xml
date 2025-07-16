@@ -10,6 +10,10 @@
                     <group>
                         <group string="Información del Test">
                             <field name="test_id" readonly="1"/>
+                            <field name="test_sample_id" readonly="1"
+                                   context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                            'tree_view_ref': 'lims_management.view_lab_sample_list'}"/>
+                            <field name="test_sample_state" widget="badge"/>
                             <field name="patient_id" readonly="1"/>
                             <field name="test_date" readonly="1"/>
                         </group>
@@ -69,6 +73,13 @@
         <field name="arch" type="xml">
             <list string="Resultados de Análisis" editable="bottom">
                 <field name="sequence" widget="handle"/>
+                <field name="test_sample_id"
+                       context="{'form_view_ref': 'lims_management.view_lab_sample_form', 
+                                'tree_view_ref': 'lims_management.view_lab_sample_list'}"
+                       optional="show"/>
+                <field name="test_sample_state"
+                       widget="badge" 
+                       optional="show"/>
                 <field name="parameter_id" options="{'no_create': True, 'no_open': True}"/>
                 <field name="parameter_code" optional="show"/>
                 <field name="parameter_value_type" invisible="1"/>
@@ -101,6 +112,7 @@
         <field name="arch" type="xml">
             <search string="Buscar Resultados">
                 <field name="test_id"/>
+                <field name="test_sample_id"/>
                 <field name="parameter_id"/>
                 <field name="parameter_name"/>
                 <field name="patient_id"/>
@@ -118,10 +130,19 @@
                         domain="[('parameter_value_type', '=', 'selection')]"/>
                 <filter string="Sí/No" name="boolean" 
                         domain="[('parameter_value_type', '=', 'boolean')]"/>
+                <separator/>
+                <filter string="Muestras Pendientes" name="sample_pending" 
+                        domain="[('test_sample_state', 'in', ['pending_collection', 'collected'])]"/>
+                <filter string="Muestras en Proceso" name="sample_process" 
+                        domain="[('test_sample_state', '=', 'in_process')]"/>
+                <filter string="Muestras Completadas" name="sample_completed" 
+                        domain="[('test_sample_state', '=', 'completed')]"/>
                 <group expand="0" string="Agrupar por">
                     <filter string="Test" name="group_test" context="{'group_by': 'test_id'}"/>
                     <filter string="Parámetro" name="group_parameter" context="{'group_by': 'parameter_id'}"/>
                     <filter string="Paciente" name="group_patient" context="{'group_by': 'patient_id'}"/>
+                    <filter string="Muestra" name="group_sample" context="{'group_by': 'test_sample_id'}"/>
+                    <filter string="Estado de Muestra" name="group_sample_state" context="{'group_by': 'test_sample_state'}"/>
                     <filter string="Tipo de Valor" name="group_value_type" context="{'group_by': 'parameter_value_type'}"/>
                 </group>
             </search>
