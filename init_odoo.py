@@ -36,7 +36,6 @@ odoo_command = [
     "-d", DB_NAME,
     "-i", MODULES_TO_INSTALL,
     "--load-language", "es_ES",
-    "--without-demo=",  # Forzar carga de datos demo
     "--stop-after-init"
 ]
 

@@ -64,7 +64,7 @@
                         <notebook>
                             <page string="Resultados">
                                 <field name="result_ids" 
-                                       readonly="state in ['validated', 'cancelled'] or not env.user.has_group('lims_management.group_lims_technician')"
+                                       readonly="state in ['validated', 'cancelled']"
                                        context="{'default_test_id': id, 'default_patient_id': patient_id, 'default_test_date': create_date}"
                                        mode="list">
                                     <list string="Resultados" editable="bottom" 

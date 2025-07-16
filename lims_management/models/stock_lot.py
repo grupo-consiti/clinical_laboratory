@@ -82,8 +82,29 @@ class StockLot(models.Model):
         ('analyzed', 'Analizada'),
         ('stored', 'Almacenada'),
         ('disposed', 'Desechada'),
-        ('cancelled', 'Cancelada')
+        ('cancelled', 'Cancelada'),
+        ('rejected', 'Rechazada')
     ], string='Estado', default='collected', tracking=True)
+    
+    # Rejection fields
+    rejection_reason_id = fields.Many2one(
+        'lims.rejection.reason',
+        string='Motivo de Rechazo',
+        tracking=True
+    )
+    rejection_notes = fields.Text(
+        string='Notas de Rechazo',
+        help="Información adicional sobre el rechazo"
+    )
+    rejected_by = fields.Many2one(
+        'res.users',
+        string='Rechazado por',
+        readonly=True
+    )
+    rejection_date = fields.Datetime(
+        string='Fecha de Rechazo',
+        readonly=True
+    )
 
     def action_collect(self):
         """Mark sample as collected"""
@@ -154,6 +175,54 @@ class StockLot(models.Model):
             subject='Estado actualizado: Cancelada',
             message_type='notification'
         )
+    
+    def action_open_rejection_wizard(self):
+        """Open the rejection wizard"""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Rechazar Muestra',
+            'res_model': 'lims.sample.rejection.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_sample_id': self.id,
+            }
+        }
+    
+    def action_reject(self):
+        """Reject the sample - to be called from wizard"""
+        self.ensure_one()
+        if self.state == 'completed':
+            raise ValueError('No se puede rechazar una muestra ya completada')
+        
+        # This method is called from the wizard, so rejection fields should already be set
+        self.write({
+            'state': 'rejected',
+            'rejected_by': self.env.user.id,
+            'rejection_date': fields.Datetime.now()
+        })
+        
+        reason_name = self.rejection_reason_id.name if self.rejection_reason_id else 'Sin especificar'
+        notes = self.rejection_notes or ''
+        
+        body = f'Muestra rechazada por {self.env.user.name}<br/>Motivo: {reason_name}'
+        if notes:
+            body += f'<br/>Notas: {notes}'
+            
+        self.message_post(
+            body=body,
+            subject='Estado actualizado: Rechazada',
+            message_type='notification'
+        )
+        
+        # Notify related sale order if exists
+        if self.request_id:
+            self.request_id.message_post(
+                body=f'La muestra {self.name} ha sido rechazada. Motivo: {reason_name}',
+                subject='Muestra Rechazada',
+                message_type='notification'
+            )
     
     @api.onchange('sample_type_product_id')
     def _onchange_sample_type_product_id(self):

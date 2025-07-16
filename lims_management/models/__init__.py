@@ -6,6 +6,7 @@ from . import product
 from . import partner
 from . import sale_order
 from . import stock_lot
+from . import rejection_reason
 from . import lims_test
 from . import lims_result
 from . import res_config_settings

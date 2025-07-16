@@ -1,0 +1,32 @@
+## Descripción
+Implementación del sistema de etiquetas con código de barras para las muestras de laboratorio.
+
+## Cambios realizados
+
+### Funcionalidad principal
+- Creado reporte QWeb para imprimir etiquetas de muestras (100x50mm)
+- Implementado botón 'Imprimir Etiquetas' en órdenes de laboratorio
+- Las etiquetas incluyen:
+  - Información del paciente
+  - Código de muestra y orden
+  - Tipo de contenedor
+  - Fecha de recolección
+  - Código de barras Code128
+  - Lista de análisis a realizar
+
+### Correcciones técnicas
+- **Código de barras**: Corregido problema de visualización usando widget nativo de Odoo 18
+- **Caracteres especiales**: Solucionado problema de codificación UTF-8 con referencias numéricas
+- **Layout**: Ajustado diseño para mostrar múltiples etiquetas por página sin solapamiento
+- **Espaciado**: Optimizado el tamaño y posición del código de barras
+
+## Testing
+- Probado con órdenes que tienen múltiples muestras
+- Verificado que los códigos de barras se generen y visualicen correctamente
+- Confirmado que los caracteres en español (tildes, ñ) se muestren bien
+- Validado que no hay solapamiento entre etiquetas
+
+## Capturas
+- Los códigos de barras ahora se visualizan correctamente
+- Las etiquetas respetan el formato 100x50mm
+- Múltiples etiquetas por página sin problemas de diseño
