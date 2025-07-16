@@ -272,3 +272,10 @@ class StockLot(models.Model):
         even_sum = sum([sum(divmod(2 * d, 10)) for d in digits[-2::-2]])
         total = odd_sum + even_sum
         return (10 - (total % 10)) % 10
+    
+    def _ensure_barcode(self):
+        """Ensure all lab samples have a barcode"""
+        for record in self:
+            if record.is_lab_sample and not record.barcode:
+                record.barcode = record._generate_unique_barcode()
+        return True

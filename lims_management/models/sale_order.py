@@ -293,3 +293,19 @@ class SaleOrder(models.Model):
                 _logger.info(f"Cancelled {len(samples_to_cancel)} samples and {len(tests_to_cancel)} tests for order {self.name}")
         
         return res
+    
+    def action_print_sample_labels(self):
+        """Imprimir etiquetas de todas las muestras generadas para esta orden"""
+        self.ensure_one()
+        
+        if not self.generated_sample_ids:
+            raise UserError(_('No hay muestras generadas para esta orden. Por favor, confirme la orden primero.'))
+        
+        # Asegurar que todas las muestras tengan código de barras
+        self.generated_sample_ids._ensure_barcode()
+        
+        # Obtener el reporte
+        report = self.env.ref('lims_management.action_report_sample_label')
+        
+        # Retornar la acción de imprimir el reporte para todas las muestras
+        return report.report_action(self.generated_sample_ids)

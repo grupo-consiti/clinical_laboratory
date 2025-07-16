@@ -23,7 +23,8 @@
       "Bash(find:*)",
       "Bash(true)",
       "Bash(bash:*)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(gh pr merge:*)"
     ],
     "deny": []
   }
