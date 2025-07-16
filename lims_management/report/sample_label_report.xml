@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <!-- Definir el reporte -->
-        <record id="action_report_sample_label" model="ir.actions.report">
-            <field name="name">Etiquetas de Muestras</field>
-            <field name="model">stock.lot</field>
-            <field name="report_type">qweb-pdf</field>
-            <field name="report_name">lims_management.report_sample_label</field>
-            <field name="report_file">lims_management.report_sample_label</field>
-            <field name="print_report_name">'Etiquetas - ' + object.name</field>
-            <field name="binding_type">report</field>
-            <field name="paperformat_id" ref="lims_management.paperformat_sample_label"/>
-        </record>
-
-        <!-- Formato de papel para etiquetas -->
+        <!-- Formato de papel para etiquetas - DEBE IR PRIMERO -->
         <record id="paperformat_sample_label" model="report.paperformat">
             <field name="name">Formato Etiqueta Muestra</field>
             <field name="default" eval="False"/>
@@ -28,6 +16,18 @@
             <field name="header_line" eval="False"/>
             <field name="header_spacing">0</field>
             <field name="dpi">200</field>
+        </record>
+
+        <!-- Definir el reporte - DESPUÉS del paperformat -->
+        <record id="action_report_sample_label" model="ir.actions.report">
+            <field name="name">Etiquetas de Muestras</field>
+            <field name="model">stock.lot</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">lims_management.report_sample_label</field>
+            <field name="report_file">lims_management.report_sample_label</field>
+            <field name="print_report_name">'Etiquetas - ' + object.name</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="lims_management.paperformat_sample_label"/>
         </record>
 
         <!-- Template del reporte -->
