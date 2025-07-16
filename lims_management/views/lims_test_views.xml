@@ -11,23 +11,29 @@
                     <header>
                         <button name="action_start_process" string="Iniciar Proceso" 
                                 type="object" class="oe_highlight" 
-                                invisible="state != 'draft'"/>
+                                invisible="state != 'draft'"
+                                groups="lims_management.group_lims_technician"/>
                         <button name="action_enter_results" string="Marcar Resultados Ingresados" 
                                 type="object" class="oe_highlight" 
-                                invisible="state != 'in_process'"/>
+                                invisible="state != 'in_process'"
+                                groups="lims_management.group_lims_technician"/>
                         <button name="action_validate" string="Validar Resultados" 
                                 type="object" class="oe_highlight" 
-                                invisible="state != 'result_entered' or not require_validation"/>
+                                invisible="state != 'result_entered' or not require_validation"
+                                groups="lims_management.group_lims_admin"/>
                         <button name="action_cancel" string="Cancelar" 
                                 type="object"
-                                invisible="state in ['validated', 'cancelled']"/>
+                                invisible="state in ['validated', 'cancelled']"
+                                groups="lims_management.group_lims_technician"/>
                         <button name="action_draft" string="Volver a Borrador" 
                                 type="object"
-                                invisible="state != 'cancelled'"/>
+                                invisible="state != 'cancelled'"
+                                groups="lims_management.group_lims_admin"/>
                         <button name="action_regenerate_results" string="Regenerar Resultados" 
                                 type="object"
                                 invisible="state not in ['draft', 'in_process']"
-                                confirm="¿Está seguro de regenerar los resultados? Esto eliminará los resultados actuales."/>
+                                confirm="¿Está seguro de regenerar los resultados? Esto eliminará los resultados actuales."
+                                groups="lims_management.group_lims_technician"/>
                         <field name="state" widget="statusbar" 
                                statusbar_visible="draft,in_process,result_entered,validated"/>
                     </header>
@@ -58,7 +64,7 @@
                         <notebook>
                             <page string="Resultados">
                                 <field name="result_ids" 
-                                       readonly="state in ['validated', 'cancelled']"
+                                       readonly="state in ['validated', 'cancelled'] or not env.user.has_group('lims_management.group_lims_technician')"
                                        context="{'default_test_id': id, 'default_patient_id': patient_id, 'default_test_date': create_date}"
                                        mode="list">
                                     <list string="Resultados" editable="bottom" 

@@ -4,7 +4,8 @@ from datetime import datetime
 import random
 
 class StockLot(models.Model):
-    _inherit = 'stock.lot'
+    _name = 'stock.lot'
+    _inherit = ['stock.lot', 'mail.thread', 'mail.activity.mixin']
 
     is_lab_sample = fields.Boolean(string='Es Muestra de Laboratorio')
     
@@ -86,31 +87,73 @@ class StockLot(models.Model):
 
     def action_collect(self):
         """Mark sample as collected"""
+        old_state = self.state
         self.write({'state': 'collected', 'collection_date': fields.Datetime.now()})
+        self.message_post(
+            body='Muestra recolectada por %s' % self.env.user.name,
+            subject='Estado actualizado: Recolectada',
+            message_type='notification'
+        )
 
     def action_receive(self):
         """Mark sample as received in laboratory"""
+        old_state = self.state
         self.write({'state': 'received'})
+        self.message_post(
+            body='Muestra recibida en laboratorio por %s' % self.env.user.name,
+            subject='Estado actualizado: Recibida',
+            message_type='notification'
+        )
 
     def action_start_analysis(self):
         """Start analysis process"""
+        old_state = self.state
         self.write({'state': 'in_process'})
+        self.message_post(
+            body='Análisis iniciado por %s' % self.env.user.name,
+            subject='Estado actualizado: En Proceso',
+            message_type='notification'
+        )
 
     def action_complete_analysis(self):
         """Mark analysis as completed"""
+        old_state = self.state
         self.write({'state': 'analyzed'})
+        self.message_post(
+            body='Análisis completado por %s' % self.env.user.name,
+            subject='Estado actualizado: Analizada',
+            message_type='notification'
+        )
 
     def action_store(self):
         """Store the sample"""
+        old_state = self.state
         self.write({'state': 'stored'})
+        self.message_post(
+            body='Muestra almacenada por %s' % self.env.user.name,
+            subject='Estado actualizado: Almacenada',
+            message_type='notification'
+        )
 
     def action_dispose(self):
         """Dispose of the sample"""
+        old_state = self.state
         self.write({'state': 'disposed'})
+        self.message_post(
+            body='Muestra desechada por %s. Motivo de disposición registrado.' % self.env.user.name,
+            subject='Estado actualizado: Desechada',
+            message_type='notification'
+        )
     
     def action_cancel(self):
         """Cancel the sample"""
+        old_state = self.state
         self.write({'state': 'cancelled'})
+        self.message_post(
+            body='Muestra cancelada por %s' % self.env.user.name,
+            subject='Estado actualizado: Cancelada',
+            message_type='notification'
+        )
     
     @api.onchange('sample_type_product_id')
     def _onchange_sample_type_product_id(self):

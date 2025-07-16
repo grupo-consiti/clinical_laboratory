@@ -45,6 +45,7 @@
         'views/menus.xml',
     ],
     'demo': [
+        'demo/demo_users.xml',
         'demo/z_lims_demo.xml',
         'demo/z_analysis_demo.xml',
         'demo/z_sample_demo.xml',
