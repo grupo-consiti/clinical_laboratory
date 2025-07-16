@@ -58,14 +58,13 @@
                             
                             <!-- Código de barras -->
                             <div style="text-align: center; margin-top: 3mm;">
-                                <t t-if="o.barcode">
-                                    <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s&amp;humanreadable=%s' % ('Code128', o.barcode, 250, 60, 1)"
+                                <t t-set="barcode_value" t-value="o.barcode or o.name"/>
+                                <t t-if="barcode_value">
+                                    <img t-attf-src="/report/barcode/?barcode_type=Code128&amp;value={{barcode_value}}&amp;width=250&amp;height=60&amp;humanreadable=1"
                                          style="width: 250px; height: 60px;"/>
-                                </t>
-                                <t t-else="">
-                                    <!-- Si no hay barcode, usar el name del lote -->
-                                    <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s&amp;humanreadable=%s' % ('Code128', o.name, 250, 60, 1)"
-                                         style="width: 250px; height: 60px;"/>
+                                    <div style="text-align: center; font-size: 10px; margin-top: 2px;">
+                                        <span t-esc="barcode_value"/>
+                                    </div>
                                 </t>
                             </div>
                             
