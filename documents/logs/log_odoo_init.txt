@@ -1,0 +1,1215 @@
+2025-07-15 14:35:57.982 | Esperando a PostgreSQL en db:5432...
+2025-07-15 14:35:58.008 | PostgreSQL no está listo todavía ([Errno 111] Connection refused), esperando...
+2025-07-15 14:36:00.011 | PostgreSQL no está listo todavía ([Errno 111] Connection refused), esperando...
+2025-07-15 14:36:02.013 | PostgreSQL está listo.
+2025-07-15 14:36:02.013 | Creando base de datos 'lims_demo' e instalando módulos...
+2025-07-15 14:38:21.923 | --- Odoo stdout ---
+2025-07-15 14:38:21.924 | 
+2025-07-15 14:38:21.924 | --- Odoo stderr ---
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:03,689 27 INFO ? odoo: Odoo version 18.0-20250710 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:03,690 27 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:03,690 27 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/18.0', '/mnt/extra-addons'] 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:03,690 27 INFO ? odoo: database: odoo@db:5432 
+2025-07-15 14:38:21.924 | Warn: Can't find .pfb for face 'Courier'
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:04,668 27 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:04,797 27 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltoimage binary at /usr/local/bin/wkhtmltoimage 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:05,338 27 INFO lims_demo odoo.modules.loading: init db 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:07,672 27 INFO lims_demo odoo.modules.loading: loading 1 modules... 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:07,673 27 INFO lims_demo odoo.modules.loading: Loading module base (1/1) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:07,702 27 INFO lims_demo odoo.modules.registry: module base: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,658 27 INFO lims_demo odoo.models: Prepare computation of ir.module.module.menus_by_module 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,658 27 INFO lims_demo odoo.models: Prepare computation of ir.module.module.reports_by_module 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,658 27 INFO lims_demo odoo.models: Prepare computation of ir.module.module.views_by_module 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,942 27 INFO lims_demo odoo.models: Prepare computation of res.partner.user_id 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,942 27 INFO lims_demo odoo.models: Prepare computation of res.partner.commercial_partner_id 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,942 27 INFO lims_demo odoo.models: Prepare computation of res.partner.complete_name 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,943 27 INFO lims_demo odoo.models: Prepare computation of res.partner.company_registry 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,943 27 INFO lims_demo odoo.models: Prepare computation of res.partner.commercial_company_name 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:08,943 27 INFO lims_demo odoo.models: Prepare computation of res.partner.partner_share 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:09,005 27 INFO lims_demo odoo.models: Prepare computation of res.currency.decimal_places 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:09,111 27 INFO lims_demo odoo.models: Prepare computation of res.company.uses_default_logo 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:09,111 27 INFO lims_demo odoo.models: Prepare computation of res.company.logo_web 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:09,119 27 INFO lims_demo odoo.models: Computing parent_path for table res_company... 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:09,185 27 INFO lims_demo odoo.models: Prepare computation of res.users.signature 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:09,186 27 INFO lims_demo odoo.models: Prepare computation of res.users.share 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:14,744 27 INFO lims_demo odoo.modules.loading: loading base/data/res_bank.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:14,756 27 INFO lims_demo odoo.modules.loading: loading base/data/res.lang.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:14,821 27 INFO lims_demo odoo.modules.loading: loading base/data/res_lang_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:14,912 27 INFO lims_demo odoo.modules.loading: loading base/data/res_partner_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:15,021 27 INFO lims_demo odoo.modules.loading: loading base/data/res_currency_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:15,776 27 INFO lims_demo odoo.modules.loading: loading base/data/res_company_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:15,787 27 INFO lims_demo odoo.modules.loading: loading base/data/res_users_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:18,117 27 INFO lims_demo odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:18,146 27 INFO lims_demo odoo.modules.loading: loading base/data/res_country_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:19,550 27 INFO lims_demo odoo.modules.loading: loading base/data/ir_demo_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:19,592 27 INFO lims_demo odoo.modules.loading: loading base/security/base_groups.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:21,228 27 INFO lims_demo odoo.modules.loading: loading base/security/base_security.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:21,564 27 INFO lims_demo odoo.modules.loading: loading base/views/base_menus.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:21,661 27 INFO lims_demo odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:21,686 27 INFO lims_demo odoo.modules.loading: loading base/views/res_config_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:21,696 27 INFO lims_demo odoo.modules.loading: loading base/data/res.country.state.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:22,745 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_actions_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:22,912 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_asset_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:22,933 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:22,956 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_cron_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:22,992 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,017 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_filters_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,046 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,076 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_model_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,376 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,401 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_rule_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,424 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,449 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,476 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,529 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_default_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,551 27 INFO lims_demo odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,555 27 INFO lims_demo odoo.modules.loading: loading base/data/ir_cron_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,569 27 INFO lims_demo odoo.modules.loading: loading base/report/ir_model_report.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,574 27 INFO lims_demo odoo.modules.loading: loading base/report/ir_model_templates.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,583 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_logging_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,606 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,624 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_module_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,689 27 INFO lims_demo odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,796 27 INFO lims_demo odoo.modules.loading: loading base/data/ir_module_module.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,867 27 INFO lims_demo odoo.modules.loading: loading base/report/ir_module_reports.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,871 27 INFO lims_demo odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,876 27 INFO lims_demo odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,894 27 INFO lims_demo odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,909 27 INFO lims_demo odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,922 27 INFO lims_demo odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,946 27 INFO lims_demo odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,958 27 INFO lims_demo odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,973 27 INFO lims_demo odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:23,990 27 INFO lims_demo odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,008 27 INFO lims_demo odoo.modules.loading: loading base/views/ir_profile_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,030 27 INFO lims_demo odoo.modules.loading: loading base/views/res_company_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,053 27 INFO lims_demo odoo.modules.loading: loading base/views/res_lang_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,077 27 INFO lims_demo odoo.modules.loading: loading base/views/res_partner_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,201 27 INFO lims_demo odoo.modules.loading: loading base/views/res_bank_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,248 27 INFO lims_demo odoo.modules.loading: loading base/views/res_country_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,305 27 INFO lims_demo odoo.modules.loading: loading base/views/res_currency_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,348 27 INFO lims_demo odoo.modules.loading: loading base/views/res_users_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,474 27 INFO lims_demo odoo.modules.loading: loading base/views/res_device_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,498 27 INFO lims_demo odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,506 27 INFO lims_demo odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,514 27 INFO lims_demo odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,546 27 INFO lims_demo odoo.modules.loading: loading base/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,684 27 INFO lims_demo odoo.modules.loading: Module base: loading demo 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:24,685 27 INFO lims_demo odoo.modules.loading: loading base/data/res_users_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:30,598 27 INFO lims_demo odoo.modules.loading: loading base/data/res_partner_bank_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:30,605 27 INFO lims_demo odoo.modules.loading: loading base/data/res_currency_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:30,610 27 INFO lims_demo odoo.modules.loading: loading base/data/res_currency_rate_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:31,063 27 INFO lims_demo odoo.modules.loading: loading base/data/res_bank_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:31,070 27 INFO lims_demo odoo.modules.loading: loading base/data/res_partner_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:31,402 27 INFO lims_demo odoo.modules.loading: loading base/data/res_partner_image_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:31,617 27 INFO lims_demo odoo.addons.base.models.ir_module: module base: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:31,618 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:33,118 27 INFO lims_demo odoo.modules.loading: Module base loaded in 25.44s, 9283 queries (+9283 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:33,118 27 INFO lims_demo odoo.modules.loading: 1 modules loaded in 25.45s, 9283 queries (+9283 extra) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:33,154 27 INFO lims_demo odoo.addons.base.models.ir_module: module base: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:33,155 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:34,158 27 INFO lims_demo odoo.modules.loading: updating modules list 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:34,158 27 INFO lims_demo odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,142 27 INFO lims_demo odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['Sales', 'Invoicing', 'Inventory', 'Gestión de Laboratorio Clínico (LIMS)'] to user __system__ #1 via n/a 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,354 27 INFO lims_demo odoo.modules.loading: loading 62 modules... 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,354 27 INFO lims_demo odoo.modules.loading: Loading module l10n_us (2/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,373 27 INFO lims_demo odoo.modules.registry: module l10n_us: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,412 27 INFO lims_demo odoo.modules.loading: loading l10n_us/data/res_company_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,419 27 INFO lims_demo odoo.modules.loading: loading l10n_us/views/res_partner_bank_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,442 27 INFO lims_demo odoo.addons.base.models.ir_module: module l10n_us: no translation for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,456 27 INFO lims_demo odoo.modules.loading: Module l10n_us loaded in 0.10s, 60 queries (+60 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,456 27 INFO lims_demo odoo.modules.loading: Loading module uom (3/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,492 27 INFO lims_demo odoo.modules.registry: module uom: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,593 27 INFO lims_demo odoo.modules.loading: loading uom/data/uom_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,698 27 INFO lims_demo odoo.modules.loading: loading uom/security/uom_security.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,724 27 INFO lims_demo odoo.modules.loading: loading uom/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,740 27 INFO lims_demo odoo.modules.loading: loading uom/views/uom_uom_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,801 27 INFO lims_demo odoo.addons.base.models.ir_module: module uom: loading translation file /usr/lib/python3/dist-packages/odoo/addons/uom/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,802 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/uom/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,825 27 INFO lims_demo odoo.modules.loading: Module uom loaded in 0.37s, 307 queries (+307 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,825 27 INFO lims_demo odoo.modules.loading: Loading module web (4/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:35,860 27 INFO lims_demo odoo.modules.registry: module web: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,637 27 INFO lims_demo odoo.modules.loading: loading web/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,647 27 INFO lims_demo odoo.modules.loading: loading web/views/webclient_templates.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,710 27 INFO lims_demo odoo.modules.loading: loading web/views/report_templates.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,804 27 INFO lims_demo odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,822 27 INFO lims_demo odoo.modules.loading: loading web/views/partner_view.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,827 27 INFO lims_demo odoo.modules.loading: loading web/views/speedscope_template.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,833 27 INFO lims_demo odoo.modules.loading: loading web/views/neutralize_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,840 27 INFO lims_demo odoo.modules.loading: loading web/data/ir_attachment.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,846 27 INFO lims_demo odoo.modules.loading: loading web/data/report_layout.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,892 27 INFO lims_demo odoo.addons.base.models.ir_module: module web: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:36,892 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,088 27 INFO lims_demo odoo.modules.loading: Module web loaded in 1.26s, 1128 queries (+1128 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,088 27 INFO lims_demo odoo.modules.loading: Loading module auth_totp (5/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,123 27 INFO lims_demo odoo.modules.registry: module auth_totp: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,270 27 INFO lims_demo odoo.modules.loading: loading auth_totp/security/security.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,306 27 INFO lims_demo odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,324 27 INFO lims_demo odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,333 27 INFO lims_demo odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,374 27 INFO lims_demo odoo.modules.loading: loading auth_totp/views/templates.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,379 27 INFO lims_demo odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,395 27 INFO lims_demo odoo.addons.base.models.ir_module: module auth_totp: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,395 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,417 27 INFO lims_demo odoo.modules.loading: Module auth_totp loaded in 0.33s, 193 queries (+193 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,417 27 INFO lims_demo odoo.modules.loading: Loading module barcodes (6/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,445 27 INFO lims_demo odoo.modules.registry: module barcodes: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,546 27 INFO lims_demo odoo.modules.loading: loading barcodes/data/barcodes_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,556 27 INFO lims_demo odoo.modules.loading: loading barcodes/views/barcodes_view.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,585 27 INFO lims_demo odoo.modules.loading: loading barcodes/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,603 27 INFO lims_demo odoo.addons.base.models.ir_module: module barcodes: loading translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,603 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,630 27 INFO lims_demo odoo.modules.loading: Module barcodes loaded in 0.21s, 158 queries (+158 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,630 27 INFO lims_demo odoo.modules.loading: Loading module base_import (7/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:37,847 27 INFO lims_demo odoo.modules.registry: module base_import: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,803 27 INFO lims_demo odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,824 27 INFO lims_demo odoo.addons.base.models.ir_module: module base_import: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,824 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_import/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,843 27 INFO lims_demo odoo.modules.loading: Module base_import loaded in 1.21s, 916 queries (+916 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,843 27 INFO lims_demo odoo.modules.loading: Loading module base_import_module (8/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,870 27 INFO lims_demo odoo.modules.registry: module base_import_module: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,965 27 INFO lims_demo odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:38,978 27 INFO lims_demo odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,002 27 INFO lims_demo odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,044 27 INFO lims_demo odoo.addons.base.models.ir_module: module base_import_module: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import_module/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,045 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_import_module/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,065 27 INFO lims_demo odoo.modules.loading: Module base_import_module loaded in 0.22s, 172 queries (+172 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,065 27 INFO lims_demo odoo.modules.loading: Loading module base_setup (9/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,084 27 INFO lims_demo odoo.modules.registry: module base_setup: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,141 27 INFO lims_demo odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,151 27 INFO lims_demo odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,213 27 INFO lims_demo odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,228 27 INFO lims_demo odoo.addons.base.models.ir_module: module base_setup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,228 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,259 27 INFO lims_demo odoo.modules.loading: Module base_setup loaded in 0.19s, 157 queries (+157 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,259 27 INFO lims_demo odoo.modules.loading: Loading module bus (10/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,308 27 INFO lims_demo odoo.modules.registry: module bus: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,482 27 INFO lims_demo odoo.modules.loading: loading bus/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,509 27 INFO lims_demo odoo.addons.base.models.ir_module: module bus: loading translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,510 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,540 27 INFO lims_demo odoo.modules.loading: Module bus loaded in 0.28s, 168 queries (+168 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,541 27 INFO lims_demo odoo.modules.loading: Loading module http_routing (11/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,640 27 INFO lims_demo odoo.modules.registry: module http_routing: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,734 27 INFO lims_demo odoo.modules.loading: loading http_routing/views/http_routing_template.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,861 27 INFO lims_demo odoo.modules.loading: loading http_routing/views/res_lang_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,926 27 INFO lims_demo odoo.addons.base.models.ir_module: module http_routing: loading translation file /usr/lib/python3/dist-packages/odoo/addons/http_routing/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,926 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/http_routing/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,976 27 INFO lims_demo odoo.modules.loading: Module http_routing loaded in 0.44s, 103 queries (+103 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:39,976 27 INFO lims_demo odoo.modules.loading: Loading module onboarding (12/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,083 27 INFO lims_demo odoo.modules.registry: module onboarding: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,500 27 INFO lims_demo odoo.modules.loading: loading onboarding/views/onboarding_templates.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,560 27 INFO lims_demo odoo.modules.loading: loading onboarding/views/onboarding_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,655 27 INFO lims_demo odoo.modules.loading: loading onboarding/views/onboarding_menus.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,688 27 INFO lims_demo odoo.modules.loading: loading onboarding/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,777 27 INFO lims_demo odoo.addons.base.models.ir_module: module onboarding: loading translation file /usr/lib/python3/dist-packages/odoo/addons/onboarding/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,778 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/onboarding/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,876 27 INFO lims_demo odoo.modules.loading: Module onboarding loaded in 0.90s, 234 queries (+234 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:40,876 27 INFO lims_demo odoo.modules.loading: Loading module resource (13/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:41,040 27 INFO lims_demo odoo.modules.registry: module resource: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:41,681 27 INFO lims_demo odoo.modules.loading: loading resource/data/resource_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:41,820 27 INFO lims_demo odoo.modules.loading: loading resource/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:41,870 27 INFO lims_demo odoo.modules.loading: loading resource/security/resource_security.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:41,956 27 INFO lims_demo odoo.modules.loading: loading resource/views/resource_resource_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,063 27 INFO lims_demo odoo.modules.loading: loading resource/views/resource_calendar_leaves_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,172 27 INFO lims_demo odoo.modules.loading: loading resource/views/resource_calendar_attendance_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,212 27 INFO lims_demo odoo.modules.loading: loading resource/views/resource_calendar_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,280 27 INFO lims_demo odoo.modules.loading: loading resource/views/menuitems.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,325 27 INFO lims_demo odoo.modules.loading: Module resource: loading demo 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,330 27 INFO lims_demo odoo.modules.loading: loading resource/data/resource_demo.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,432 27 INFO lims_demo odoo.addons.base.models.ir_module: module resource: loading translation file /usr/lib/python3/dist-packages/odoo/addons/resource/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,432 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/resource/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,547 27 INFO lims_demo odoo.modules.loading: Module resource loaded in 1.67s, 436 queries (+436 other) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,547 27 INFO lims_demo odoo.modules.loading: Loading module utm (14/62) 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,580 27 INFO lims_demo odoo.modules.registry: module utm: creating or updating database tables 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,857 27 INFO lims_demo odoo.modules.loading: loading utm/data/utm_medium_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:42,933 27 INFO lims_demo odoo.modules.loading: loading utm/data/utm_source_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,006 27 INFO lims_demo odoo.modules.loading: loading utm/data/utm_stage_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,021 27 INFO lims_demo odoo.modules.loading: loading utm/data/utm_tag_data.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,029 27 INFO lims_demo odoo.modules.loading: loading utm/views/utm_campaign_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,169 27 INFO lims_demo odoo.modules.loading: loading utm/views/utm_medium_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,191 27 INFO lims_demo odoo.modules.loading: loading utm/views/utm_source_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,218 27 INFO lims_demo odoo.modules.loading: loading utm/views/utm_stage_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,247 27 INFO lims_demo odoo.modules.loading: loading utm/views/utm_tag_views.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,261 27 INFO lims_demo odoo.modules.loading: loading utm/views/utm_menus.xml 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,293 27 INFO lims_demo odoo.modules.loading: loading utm/security/ir.model.access.csv 
+2025-07-15 14:38:21.924 | 2025-07-15 20:36:43,316 27 INFO lims_demo odoo.modules.loading: Module utm: loading demo 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,317 27 INFO lims_demo odoo.modules.loading: loading utm/data/utm_campaign_demo.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,336 27 INFO lims_demo odoo.modules.loading: loading utm/data/utm_stage_demo.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,348 27 INFO lims_demo odoo.addons.base.models.ir_module: module utm: loading translation file /usr/lib/python3/dist-packages/odoo/addons/utm/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,348 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/utm/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,385 27 INFO lims_demo odoo.modules.loading: Module utm loaded in 0.84s, 454 queries (+454 other) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,385 27 INFO lims_demo odoo.modules.loading: Loading module web_tour (15/62) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,412 27 INFO lims_demo odoo.modules.registry: module web_tour: creating or updating database tables 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,419 27 INFO lims_demo odoo.models: Prepare computation of res.users.tour_enabled 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,548 27 INFO lims_demo odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,564 27 INFO lims_demo odoo.modules.loading: loading web_tour/views/tour_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,602 27 INFO lims_demo odoo.modules.loading: loading web_tour/views/res_users_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,627 27 INFO lims_demo odoo.addons.base.models.ir_module: module web_tour: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_tour/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,628 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_tour/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,707 27 INFO lims_demo odoo.modules.loading: Module web_tour loaded in 0.32s, 196 queries (+196 other) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,707 27 INFO lims_demo odoo.modules.loading: Loading module barcodes_gs1_nomenclature (16/62) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,761 27 INFO lims_demo odoo.modules.registry: module barcodes_gs1_nomenclature: creating or updating database tables 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:43,891 27 INFO lims_demo odoo.modules.loading: loading barcodes_gs1_nomenclature/data/barcodes_gs1_rules.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,013 27 INFO lims_demo odoo.modules.loading: loading barcodes_gs1_nomenclature/views/barcodes_view.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,074 27 INFO lims_demo odoo.addons.base.models.ir_module: module barcodes_gs1_nomenclature: loading translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes_gs1_nomenclature/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,074 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes_gs1_nomenclature/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,099 27 INFO lims_demo odoo.modules.loading: Module barcodes_gs1_nomenclature loaded in 0.39s, 199 queries (+199 other) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,099 27 INFO lims_demo odoo.modules.loading: Loading module html_editor (17/62) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,344 27 INFO lims_demo odoo.modules.registry: module html_editor: creating or updating database tables 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,411 27 INFO lims_demo odoo.addons.base.models.ir_module: module html_editor: loading translation file /usr/lib/python3/dist-packages/odoo/addons/html_editor/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,411 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/html_editor/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,433 27 INFO lims_demo odoo.modules.loading: Module html_editor loaded in 0.33s, 44 queries (+44 other) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,433 27 INFO lims_demo odoo.modules.loading: Loading module iap (18/62) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,463 27 INFO lims_demo odoo.modules.registry: module iap: creating or updating database tables 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,594 27 INFO lims_demo odoo.modules.loading: loading iap/data/services.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,601 27 INFO lims_demo odoo.modules.loading: loading iap/security/ir.model.access.csv 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,617 27 INFO lims_demo odoo.modules.loading: loading iap/security/ir_rule.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,631 27 INFO lims_demo odoo.modules.loading: loading iap/views/iap_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,671 27 INFO lims_demo odoo.modules.loading: loading iap/views/res_config_settings.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,693 27 INFO lims_demo odoo.addons.base.models.ir_module: module iap: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,693 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,719 27 INFO lims_demo odoo.modules.loading: Module iap loaded in 0.29s, 194 queries (+194 other) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,720 27 INFO lims_demo odoo.modules.loading: Loading module mail (19/62) 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:44,783 27 INFO lims_demo odoo.modules.registry: module mail: creating or updating database tables 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,358 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.partner_ids 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,359 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.template_id 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,359 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_type_id 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,359 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,359 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_user_id 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,359 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.mail_post_method 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,359 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_summary 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,360 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range_type 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,360 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_user_type 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,360 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_user_field_name 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,360 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.activity_note 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,360 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.mail_post_autofollow 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,433 27 INFO lims_demo odoo.models: Prepare computation of res.company.email_primary_color 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,433 27 INFO lims_demo odoo.models: Prepare computation of res.company.email_secondary_color 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,450 27 INFO lims_demo odoo.models: Prepare computation of res.users.notification_type 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:45,581 27 INFO lims_demo odoo.models: Prepare computation of res.partner.email_normalized 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,507 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_groups.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,657 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,673 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,683 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,712 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_resend_message_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,745 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_resend_partner_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,779 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,803 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_wizard_invite_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,829 27 INFO lims_demo odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,862 27 INFO lims_demo odoo.modules.loading: loading mail/views/fetchmail_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,931 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:49,992 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_tracking_value_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,041 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,089 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_message_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,197 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,260 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,359 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,405 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,444 27 INFO lims_demo odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,494 27 INFO lims_demo odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,563 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_link_preview_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,602 27 INFO lims_demo odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,648 27 INFO lims_demo odoo.modules.loading: loading mail/views/discuss_channel_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,751 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_canned_response_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:50,827 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+2025-07-15 14:38:21.925 | 2025-07-15 20:36:51,725 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,118 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,173 27 INFO lims_demo odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,258 27 INFO lims_demo odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,278 27 INFO lims_demo odoo.modules.loading: loading mail/data/res_partner_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,538 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,571 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_templates_chatter.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,621 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,697 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,741 27 INFO lims_demo odoo.modules.loading: loading mail/data/discuss_channel_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,871 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_activity_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,890 27 INFO lims_demo odoo.modules.loading: loading mail/data/security_notifications_templates.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,897 27 INFO lims_demo odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,959 27 INFO lims_demo odoo.modules.loading: loading mail/data/ir_actions_client.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:52,967 27 INFO lims_demo odoo.modules.loading: loading mail/security/mail_security.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,233 27 INFO lims_demo odoo.modules.loading: loading mail/security/ir.model.access.csv 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,403 27 INFO lims_demo odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,411 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,441 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,476 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,490 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,506 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,519 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_templates_public.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,528 27 INFO lims_demo odoo.modules.loading: loading mail/views/res_users_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,551 27 INFO lims_demo odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,568 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_template_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,597 27 INFO lims_demo odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,617 27 INFO lims_demo odoo.modules.loading: loading mail/views/ir_model_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,722 27 INFO lims_demo odoo.modules.loading: loading mail/views/res_partner_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,842 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:53,879 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_menus.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,132 27 INFO lims_demo odoo.modules.loading: loading mail/views/res_company_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,156 27 INFO lims_demo odoo.modules.loading: loading mail/views/mail_scheduled_message_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,172 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_canned_response_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,180 27 INFO lims_demo odoo.modules.loading: loading mail/data/mail_templates_invite.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,192 27 INFO lims_demo odoo.modules.loading: loading mail/data/web_tour_tour.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,200 27 INFO lims_demo odoo.modules.loading: Module mail: loading demo 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,201 27 INFO lims_demo odoo.modules.loading: loading mail/demo/discuss_channel_demo.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,483 27 INFO lims_demo odoo.modules.loading: loading mail/demo/mail_canned_response_demo.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,497 27 INFO lims_demo odoo.addons.base.models.ir_module: module mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,497 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,884 27 INFO lims_demo odoo.modules.loading: Module mail loaded in 10.16s, 4785 queries (+4786 other) 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:54,884 27 INFO lims_demo odoo.modules.loading: Loading module web_editor (20/62) 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:55,061 27 INFO lims_demo odoo.modules.registry: module web_editor: creating or updating database tables 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,453 27 INFO lims_demo odoo.modules.loading: loading web_editor/security/ir.model.access.csv 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,472 27 INFO lims_demo odoo.modules.loading: loading web_editor/data/editor_assets.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,479 27 INFO lims_demo odoo.modules.loading: loading web_editor/views/editor.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,500 27 INFO lims_demo odoo.modules.loading: loading web_editor/views/snippets.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,555 27 INFO lims_demo odoo.addons.base.models.ir_module: module web_editor: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_editor/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,555 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_editor/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,622 27 INFO lims_demo odoo.modules.loading: Module web_editor loaded in 2.74s, 1529 queries (+1529 other) 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,622 27 INFO lims_demo odoo.modules.loading: Loading module analytic (21/62) 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,691 27 INFO lims_demo odoo.modules.registry: module analytic: creating or updating database tables 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:57,967 27 INFO lims_demo odoo.modules.loading: loading analytic/security/analytic_security.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,032 27 INFO lims_demo odoo.modules.loading: loading analytic/security/ir.model.access.csv 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,077 27 INFO lims_demo odoo.modules.loading: loading analytic/views/analytic_line_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,160 27 INFO lims_demo odoo.modules.loading: loading analytic/views/analytic_account_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,245 27 INFO lims_demo odoo.modules.loading: loading analytic/views/analytic_plan_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,278 27 INFO lims_demo odoo.modules.loading: loading analytic/views/analytic_distribution_model_views.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,303 27 INFO lims_demo odoo.modules.loading: loading analytic/data/analytic_data.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,417 27 INFO lims_demo odoo.modules.loading: Module analytic: loading demo 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:58,418 27 INFO lims_demo odoo.modules.loading: loading analytic/data/analytic_account_demo.xml 
+2025-07-15 14:38:21.928 | 2025-07-15 20:36:59,623 27 INFO lims_demo odoo.addons.base.models.ir_module: module analytic: loading translation file /usr/lib/python3/dist-packages/odoo/addons/analytic/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:36:59,623 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/analytic/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:36:59,720 27 INFO lims_demo odoo.modules.loading: Module analytic loaded in 2.10s, 679 queries (+679 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:36:59,720 27 INFO lims_demo odoo.modules.loading: Loading module auth_signup (22/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:36:59,787 27 INFO lims_demo odoo.modules.registry: module auth_signup: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:36:59,946 27 INFO lims_demo odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:36:59,956 27 INFO lims_demo odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:36:59,971 27 INFO lims_demo odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,023 27 INFO lims_demo odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,062 27 INFO lims_demo odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,110 27 INFO lims_demo odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,141 27 INFO lims_demo odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,161 27 INFO lims_demo odoo.modules.loading: loading auth_signup/views/webclient_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,176 27 INFO lims_demo odoo.addons.base.models.ir_module: module auth_signup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_signup/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,176 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_signup/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,233 27 INFO lims_demo odoo.modules.loading: Module auth_signup loaded in 0.51s, 217 queries (+217 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,233 27 INFO lims_demo odoo.modules.loading: Loading module auth_totp_mail (23/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,291 27 INFO lims_demo odoo.modules.registry: module auth_totp_mail: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,363 27 INFO lims_demo odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,401 27 INFO lims_demo odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,416 27 INFO lims_demo odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,434 27 INFO lims_demo odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,491 27 INFO lims_demo odoo.addons.base.models.ir_module: module auth_totp_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,492 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,528 27 INFO lims_demo odoo.modules.loading: Module auth_totp_mail loaded in 0.29s, 128 queries (+128 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,528 27 INFO lims_demo odoo.modules.loading: Loading module base_install_request (24/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,674 27 INFO lims_demo odoo.modules.registry: module base_install_request: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,867 27 INFO lims_demo odoo.modules.loading: loading base_install_request/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,898 27 INFO lims_demo odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,969 27 INFO lims_demo odoo.modules.loading: loading base_install_request/data/mail_template_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:00,988 27 INFO lims_demo odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,001 27 INFO lims_demo odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,068 27 INFO lims_demo odoo.addons.base.models.ir_module: module base_install_request: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_install_request/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,069 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_install_request/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,139 27 INFO lims_demo odoo.modules.loading: Module base_install_request loaded in 0.61s, 161 queries (+161 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,139 27 INFO lims_demo odoo.modules.loading: Loading module google_gmail (25/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,246 27 INFO lims_demo odoo.modules.registry: module google_gmail: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,361 27 INFO lims_demo odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,387 27 INFO lims_demo odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,403 27 INFO lims_demo odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,448 27 INFO lims_demo odoo.addons.base.models.ir_module: module google_gmail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/google_gmail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,448 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/google_gmail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,478 27 INFO lims_demo odoo.modules.loading: Module google_gmail loaded in 0.34s, 130 queries (+130 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,478 27 INFO lims_demo odoo.modules.loading: Loading module iap_mail (26/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,579 27 INFO lims_demo odoo.modules.registry: module iap_mail: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,659 27 INFO lims_demo odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,677 27 INFO lims_demo odoo.modules.loading: loading iap_mail/views/iap_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,706 27 INFO lims_demo odoo.addons.base.models.ir_module: module iap_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap_mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,706 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/iap_mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,733 27 INFO lims_demo odoo.modules.loading: Module iap_mail loaded in 0.25s, 71 queries (+71 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,733 27 INFO lims_demo odoo.modules.loading: Loading module mail_bot (27/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:01,927 27 INFO lims_demo odoo.modules.registry: module mail_bot: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:02,049 27 INFO lims_demo odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:02,096 27 INFO lims_demo odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:02,111 27 INFO lims_demo odoo.addons.base.models.ir_module: module mail_bot: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:02,111 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:02,129 27 INFO lims_demo odoo.modules.loading: Module mail_bot loaded in 0.40s, 134 queries (+134 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:02,129 27 INFO lims_demo odoo.modules.loading: Loading module phone_validation (28/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:02,404 27 INFO lims_demo odoo.modules.registry: module phone_validation: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:04,833 27 INFO lims_demo odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:04,892 27 INFO lims_demo odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:04,980 27 INFO lims_demo odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,014 27 INFO lims_demo odoo.addons.base.models.ir_module: module phone_validation: loading translation file /usr/lib/python3/dist-packages/odoo/addons/phone_validation/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,014 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/phone_validation/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,083 27 INFO lims_demo odoo.modules.loading: Module phone_validation loaded in 2.95s, 1610 queries (+1610 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,083 27 INFO lims_demo odoo.modules.loading: Loading module privacy_lookup (29/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,262 27 INFO lims_demo odoo.modules.registry: module privacy_lookup: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,601 27 INFO lims_demo odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,703 27 INFO lims_demo odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,778 27 INFO lims_demo odoo.modules.loading: loading privacy_lookup/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,818 27 INFO lims_demo odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,853 27 INFO lims_demo odoo.addons.base.models.ir_module: module privacy_lookup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/privacy_lookup/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,853 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/privacy_lookup/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,917 27 INFO lims_demo odoo.modules.loading: Module privacy_lookup loaded in 0.83s, 254 queries (+254 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:05,917 27 INFO lims_demo odoo.modules.loading: Loading module product (30/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:06,172 27 INFO lims_demo odoo.modules.registry: module product: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:08,340 27 INFO lims_demo odoo.modules.loading: loading product/data/product_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:08,386 27 INFO lims_demo odoo.modules.loading: loading product/security/product_security.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:08,684 27 INFO lims_demo odoo.modules.loading: loading product/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:08,752 27 INFO lims_demo odoo.modules.loading: loading product/wizard/product_label_layout_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:08,782 27 INFO lims_demo odoo.modules.loading: loading product/wizard/update_product_attribute_value_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:08,796 27 INFO lims_demo odoo.modules.loading: loading product/views/product_tag_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:08,823 27 INFO lims_demo odoo.modules.loading: loading product/views/product_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,012 27 INFO lims_demo odoo.modules.loading: loading product/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,054 27 INFO lims_demo odoo.modules.loading: loading product/views/product_attribute_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,136 27 INFO lims_demo odoo.modules.loading: loading product/views/product_attribute_value_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,144 27 INFO lims_demo odoo.modules.loading: loading product/views/product_category_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,172 27 INFO lims_demo odoo.modules.loading: loading product/views/product_combo_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,197 27 INFO lims_demo odoo.modules.loading: loading product/views/product_document_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,227 27 INFO lims_demo odoo.modules.loading: loading product/views/product_packaging_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,278 27 INFO lims_demo odoo.modules.loading: loading product/views/product_pricelist_item_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,313 27 INFO lims_demo odoo.modules.loading: loading product/views/product_pricelist_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,347 27 INFO lims_demo odoo.modules.loading: loading product/views/product_supplierinfo_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,379 27 INFO lims_demo odoo.modules.loading: loading product/views/product_template_attribute_line_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,388 27 INFO lims_demo odoo.modules.loading: loading product/views/product_template_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,436 27 INFO lims_demo odoo.modules.loading: loading product/views/res_country_group_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,446 27 INFO lims_demo odoo.modules.loading: loading product/views/res_partner_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,460 27 INFO lims_demo odoo.modules.loading: loading product/report/product_reports.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,495 27 INFO lims_demo odoo.modules.loading: loading product/report/product_product_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,544 27 INFO lims_demo odoo.modules.loading: loading product/report/product_template_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,564 27 INFO lims_demo odoo.modules.loading: loading product/report/product_packaging.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,572 27 INFO lims_demo odoo.modules.loading: loading product/report/product_pricelist_report_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,582 27 INFO lims_demo odoo.modules.loading: Module product: loading demo 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,583 27 INFO lims_demo odoo.modules.loading: loading product/data/product_attribute_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,638 27 INFO lims_demo odoo.modules.loading: loading product/data/product_category_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:09,713 27 INFO lims_demo odoo.modules.loading: loading product/data/product_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:10,321 27 INFO lims_demo odoo.models.unlink: User #1 deleted mail.message records with IDs: [66] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:10,327 27 INFO lims_demo odoo.models.unlink: User #1 deleted product.product records with IDs: [9] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:10,406 27 INFO lims_demo odoo.models.unlink: User #1 deleted mail.message records with IDs: [68, 67] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:10,409 27 INFO lims_demo odoo.models.unlink: User #1 deleted product.product records with IDs: [10, 11] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:11,196 27 INFO lims_demo odoo.models.unlink: User #1 deleted mail.message records with IDs: [86] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:11,202 27 INFO lims_demo odoo.models.unlink: User #1 deleted product.product records with IDs: [22] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:11,380 27 INFO lims_demo odoo.models.unlink: User #1 deleted mail.message records with IDs: [72] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:11,396 27 INFO lims_demo odoo.models.unlink: User #1 deleted product.product records with IDs: [15] 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:12,944 27 INFO lims_demo odoo.modules.loading: loading product/data/product_document_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:12,970 27 INFO lims_demo odoo.modules.loading: loading product/data/product_supplierinfo_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,058 27 INFO lims_demo odoo.addons.base.models.ir_module: module product: loading translation file /usr/lib/python3/dist-packages/odoo/addons/product/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,058 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/product/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,522 27 INFO lims_demo odoo.modules.loading: Module product loaded in 7.60s, 3834 queries (+3834 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,522 27 INFO lims_demo odoo.modules.loading: Loading module resource_mail (31/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,576 27 INFO lims_demo odoo.modules.registry: module resource_mail: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,626 27 INFO lims_demo odoo.addons.base.models.ir_module: module resource_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/resource_mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,626 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/resource_mail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,636 27 INFO lims_demo odoo.modules.loading: Module resource_mail loaded in 0.11s, 37 queries (+37 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,636 27 INFO lims_demo odoo.modules.loading: Loading module sales_team (32/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,698 27 INFO lims_demo odoo.modules.registry: module sales_team: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,742 27 INFO lims_demo odoo.models: Prepare computation of res.users.sale_team_id 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:13,892 27 INFO lims_demo odoo.modules.loading: loading sales_team/security/sales_team_security.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,087 27 INFO lims_demo odoo.modules.loading: loading sales_team/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,104 27 INFO lims_demo odoo.modules.loading: loading sales_team/data/crm_team_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,156 27 INFO lims_demo odoo.modules.loading: loading sales_team/views/crm_tag_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,174 27 INFO lims_demo odoo.modules.loading: loading sales_team/views/crm_team_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,210 27 INFO lims_demo odoo.modules.loading: loading sales_team/views/crm_team_member_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,270 27 INFO lims_demo odoo.modules.loading: loading sales_team/views/mail_activity_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,278 27 INFO lims_demo odoo.modules.loading: Module sales_team: loading demo 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,278 27 INFO lims_demo odoo.modules.loading: loading sales_team/data/crm_team_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,343 27 INFO lims_demo odoo.modules.loading: loading sales_team/data/crm_tag_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,363 27 INFO lims_demo odoo.addons.base.models.ir_module: module sales_team: loading translation file /usr/lib/python3/dist-packages/odoo/addons/sales_team/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,363 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/sales_team/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,412 27 INFO lims_demo odoo.modules.loading: Module sales_team loaded in 0.78s, 666 queries (+666 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,412 27 INFO lims_demo odoo.modules.loading: Loading module web_unsplash (33/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,463 27 INFO lims_demo odoo.modules.registry: module web_unsplash: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,572 27 INFO lims_demo odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,610 27 INFO lims_demo odoo.addons.base.models.ir_module: module web_unsplash: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,611 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,622 27 INFO lims_demo odoo.modules.loading: Module web_unsplash loaded in 0.21s, 115 queries (+115 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,622 27 INFO lims_demo odoo.modules.loading: Loading module partner_autocomplete (34/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,687 27 INFO lims_demo odoo.modules.registry: module partner_autocomplete: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,847 27 INFO lims_demo odoo.modules.loading: loading partner_autocomplete/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,864 27 INFO lims_demo odoo.modules.loading: loading partner_autocomplete/views/res_partner_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,903 27 INFO lims_demo odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,918 27 INFO lims_demo odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,936 27 INFO lims_demo odoo.modules.loading: loading partner_autocomplete/data/cron.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,947 27 INFO lims_demo odoo.modules.loading: loading partner_autocomplete/data/iap_service_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,958 27 INFO lims_demo odoo.addons.base.models.ir_module: module partner_autocomplete: loading translation file /usr/lib/python3/dist-packages/odoo/addons/partner_autocomplete/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,958 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/partner_autocomplete/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,980 27 INFO lims_demo odoo.modules.loading: Module partner_autocomplete loaded in 0.36s, 212 queries (+212 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:14,980 27 INFO lims_demo odoo.modules.loading: Loading module portal (35/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,053 27 INFO lims_demo odoo.modules.registry: module portal: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,533 27 INFO lims_demo odoo.modules.loading: loading portal/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,550 27 INFO lims_demo odoo.modules.loading: loading portal/data/mail_template_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,564 27 INFO lims_demo odoo.modules.loading: loading portal/data/mail_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,573 27 INFO lims_demo odoo.modules.loading: loading portal/views/mail_templates_public.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,582 27 INFO lims_demo odoo.modules.loading: loading portal/views/portal_templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,731 27 INFO lims_demo odoo.modules.loading: loading portal/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,752 27 INFO lims_demo odoo.modules.loading: loading portal/wizard/portal_share_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,765 27 INFO lims_demo odoo.modules.loading: loading portal/wizard/portal_wizard_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,794 27 INFO lims_demo odoo.addons.base.models.ir_module: module portal: loading translation file /usr/lib/python3/dist-packages/odoo/addons/portal/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,794 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/portal/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,923 27 INFO lims_demo odoo.modules.loading: Module portal loaded in 0.94s, 549 queries (+549 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:15,923 27 INFO lims_demo odoo.modules.loading: Loading module sms (36/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:16,018 27 INFO lims_demo odoo.modules.registry: module sms: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:16,030 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.sms_template_id 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:16,030 27 INFO lims_demo odoo.models: Prepare computation of ir.actions.server.sms_method 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:16,059 27 INFO lims_demo odoo.models: Prepare computation of res.partner.phone_sanitized 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,417 27 INFO lims_demo odoo.modules.loading: loading sms/data/iap_service_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,425 27 INFO lims_demo odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,436 27 INFO lims_demo odoo.modules.loading: loading sms/wizard/sms_account_code_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,447 27 INFO lims_demo odoo.modules.loading: loading sms/wizard/sms_account_phone_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,455 27 INFO lims_demo odoo.modules.loading: loading sms/wizard/sms_account_sender_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,461 27 INFO lims_demo odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,475 27 INFO lims_demo odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,488 27 INFO lims_demo odoo.modules.loading: loading sms/wizard/sms_resend_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,503 27 INFO lims_demo odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,512 27 INFO lims_demo odoo.modules.loading: loading sms/views/ir_actions_server_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,528 27 INFO lims_demo odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,547 27 INFO lims_demo odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,565 27 INFO lims_demo odoo.modules.loading: loading sms/views/res_partner_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,599 27 INFO lims_demo odoo.modules.loading: loading sms/views/iap_account_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,611 27 INFO lims_demo odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,640 27 INFO lims_demo odoo.modules.loading: loading sms/views/sms_template_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,666 27 INFO lims_demo odoo.modules.loading: loading sms/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,699 27 INFO lims_demo odoo.modules.loading: loading sms/security/sms_security.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,706 27 INFO lims_demo odoo.modules.loading: Module sms: loading demo 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,706 27 INFO lims_demo odoo.modules.loading: loading sms/data/sms_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,711 27 INFO lims_demo odoo.modules.loading: loading sms/data/mail_demo.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,766 27 INFO lims_demo odoo.addons.base.models.ir_module: module sms: loading translation file /usr/lib/python3/dist-packages/odoo/addons/sms/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,767 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/sms/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,830 27 INFO lims_demo odoo.modules.loading: Module sms loaded in 4.91s, 2374 queries (+2374 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,830 27 INFO lims_demo odoo.modules.loading: Loading module snailmail (37/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:20,905 27 INFO lims_demo odoo.modules.registry: module snailmail: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,458 27 INFO lims_demo odoo.modules.loading: loading snailmail/data/iap_service_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,466 27 INFO lims_demo odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,475 27 INFO lims_demo odoo.modules.loading: loading snailmail/views/report_assets.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,488 27 INFO lims_demo odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,511 27 INFO lims_demo odoo.modules.loading: loading snailmail/wizard/snailmail_letter_format_error_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,522 27 INFO lims_demo odoo.modules.loading: loading snailmail/wizard/snailmail_letter_missing_required_fields_views.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,534 27 INFO lims_demo odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,556 27 INFO lims_demo odoo.addons.base.models.ir_module: module snailmail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,556 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,587 27 INFO lims_demo odoo.modules.loading: Module snailmail loaded in 0.76s, 493 queries (+493 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,587 27 INFO lims_demo odoo.modules.loading: Loading module auth_totp_portal (38/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,641 27 INFO lims_demo odoo.modules.registry: module auth_totp_portal: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,691 27 INFO lims_demo odoo.modules.loading: loading auth_totp_portal/security/security.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,707 27 INFO lims_demo odoo.modules.loading: loading auth_totp_portal/views/templates.xml 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,724 27 INFO lims_demo odoo.addons.base.models.ir_module: module auth_totp_portal: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_portal/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,724 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_portal/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,737 27 INFO lims_demo odoo.modules.loading: Module auth_totp_portal loaded in 0.15s, 69 queries (+69 other) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,737 27 INFO lims_demo odoo.modules.loading: Loading module digest (39/62) 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,807 27 INFO lims_demo odoo.modules.registry: module digest: creating or updating database tables 
+2025-07-15 14:38:21.929 | 2025-07-15 20:37:21,969 27 INFO lims_demo odoo.modules.loading: loading digest/security/ir.model.access.csv 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,057 27 INFO lims_demo odoo.modules.loading: loading digest/data/digest_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,080 27 INFO lims_demo odoo.modules.loading: loading digest/data/digest_tips_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,096 27 INFO lims_demo odoo.modules.loading: loading digest/data/ir_cron_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,106 27 INFO lims_demo odoo.modules.loading: loading digest/data/res_config_settings_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,111 27 INFO lims_demo odoo.modules.loading: loading digest/views/digest_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,180 27 INFO lims_demo odoo.modules.loading: loading digest/views/digest_templates.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,186 27 INFO lims_demo odoo.modules.loading: loading digest/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,207 27 INFO lims_demo odoo.addons.base.models.ir_module: module digest: loading translation file /usr/lib/python3/dist-packages/odoo/addons/digest/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,207 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/digest/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,259 27 INFO lims_demo odoo.modules.loading: Module digest loaded in 0.52s, 318 queries (+318 other) 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,260 27 INFO lims_demo odoo.modules.loading: Loading module payment (40/62) 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,364 27 INFO lims_demo odoo.modules.registry: module payment: creating or updating database tables 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,819 27 INFO lims_demo odoo.modules.loading: loading payment/data/ir_actions_server_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,826 27 INFO lims_demo odoo.modules.loading: loading payment/data/onboarding_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:22,832 27 INFO lims_demo odoo.modules.loading: loading payment/data/payment_method_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:24,843 27 INFO lims_demo odoo.modules.loading: loading payment/data/payment_provider_data.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,022 27 INFO lims_demo odoo.modules.loading: loading payment/data/payment_cron.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,031 27 INFO lims_demo odoo.modules.loading: loading payment/views/express_checkout_templates.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,037 27 INFO lims_demo odoo.modules.loading: loading payment/views/payment_form_templates.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,077 27 INFO lims_demo odoo.modules.loading: loading payment/views/portal_templates.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,119 27 INFO lims_demo odoo.modules.loading: loading payment/views/payment_provider_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,167 27 INFO lims_demo odoo.modules.loading: loading payment/views/payment_method_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,213 27 INFO lims_demo odoo.modules.loading: loading payment/views/payment_transaction_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,272 27 INFO lims_demo odoo.modules.loading: loading payment/views/payment_token_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,311 27 INFO lims_demo odoo.modules.loading: loading payment/views/res_partner_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:25,337 27 INFO lims_demo odoo.modules.loading: loading payment/security/ir.model.access.csv 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,078 27 INFO lims_demo odoo.modules.loading: loading payment/security/payment_security.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,120 27 INFO lims_demo odoo.modules.loading: loading payment/wizards/payment_capture_wizard_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,133 27 INFO lims_demo odoo.modules.loading: loading payment/wizards/payment_link_wizard_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,151 27 INFO lims_demo odoo.modules.loading: loading payment/wizards/payment_onboarding_views.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,177 27 INFO lims_demo odoo.addons.base.models.ir_module: module payment: loading translation file /usr/lib/python3/dist-packages/odoo/addons/payment/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,177 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/payment/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,357 27 INFO lims_demo odoo.modules.loading: Module payment loaded in 5.10s, 2368 queries (+2368 other) 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,357 27 INFO lims_demo odoo.modules.loading: Loading module spreadsheet (41/62) 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,466 27 INFO lims_demo odoo.modules.registry: module spreadsheet: creating or updating database tables 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,572 27 INFO lims_demo odoo.modules.loading: loading spreadsheet/views/public_readonly_spreadsheet_templates.xml 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,592 27 INFO lims_demo odoo.addons.base.models.ir_module: module spreadsheet: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,592 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.930 | 2025-07-15 20:37:27,703 27 INFO lims_demo odoo.modules.loading: Module spreadsheet loaded in 0.35s, 90 queries (+90 other) 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:27,703 27 INFO lims_demo odoo.modules.loading: Loading module account (42/62) 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:28,007 27 INFO lims_demo odoo.modules.registry: module account: creating or updating database tables 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:28,172 27 INFO lims_demo odoo.models: Prepare computation of res.partner.bank.has_iban_warning 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:28,172 27 INFO lims_demo odoo.models: Prepare computation of res.partner.bank.has_money_transfer_warning 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:28,584 27 INFO lims_demo odoo.models: Prepare computation of res.company.account_fiscal_country_id 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:28,584 27 INFO lims_demo odoo.models: Prepare computation of res.company.invoice_terms_html 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:34,863 27 INFO lims_demo odoo.modules.loading: loading account/security/account_security.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,572 27 INFO lims_demo odoo.modules.loading: loading account/security/ir.model.access.csv 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,736 27 INFO lims_demo odoo.modules.loading: loading account/data/account_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,856 27 INFO lims_demo odoo.modules.loading: loading account/data/digest_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,869 27 INFO lims_demo odoo.modules.loading: loading account/views/account_report.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,898 27 INFO lims_demo odoo.modules.loading: loading account/data/mail_template_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,924 27 INFO lims_demo odoo.modules.loading: loading account/data/onboarding_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,964 27 INFO lims_demo odoo.modules.loading: loading account/data/account_tour.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,970 27 INFO lims_demo odoo.modules.loading: loading account/data/ir_sequence.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:35,974 27 INFO lims_demo odoo.modules.loading: loading account/views/account_payment_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,068 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_automatic_entry_wizard_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,087 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_autopost_bills_wizard.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,099 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_unreconcile_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,107 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_move_reversal_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,123 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_resequence_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,135 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_payment_register_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,155 27 INFO lims_demo odoo.modules.loading: loading account/views/account_move_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,818 27 INFO lims_demo odoo.modules.loading: loading account/wizard/setup_wizards_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,844 27 INFO lims_demo odoo.modules.loading: loading account/views/account_account_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,886 27 INFO lims_demo odoo.modules.loading: loading account/views/account_group_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,900 27 INFO lims_demo odoo.modules.loading: loading account/views/account_journal_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,960 27 INFO lims_demo odoo.modules.loading: loading account/views/account_account_tag_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:36,974 27 INFO lims_demo odoo.modules.loading: loading account/views/account_bank_statement_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,006 27 INFO lims_demo odoo.modules.loading: loading account/views/account_reconcile_model_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,042 27 INFO lims_demo odoo.modules.loading: loading account/views/account_tax_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,109 27 INFO lims_demo odoo.modules.loading: loading account/views/account_full_reconcile_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,117 27 INFO lims_demo odoo.modules.loading: loading account/views/account_payment_term_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,147 27 INFO lims_demo odoo.modules.loading: loading account/views/account_payment_method.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,164 27 INFO lims_demo odoo.modules.loading: loading account/views/res_partner_bank_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,196 27 INFO lims_demo odoo.modules.loading: loading account/views/report_statement.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,212 27 INFO lims_demo odoo.modules.loading: loading account/views/terms_template.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,226 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_validate_move_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,244 27 INFO lims_demo odoo.modules.loading: loading account/views/res_company_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,283 27 INFO lims_demo odoo.modules.loading: loading account/views/product_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,331 27 INFO lims_demo odoo.modules.loading: loading account/views/account_analytic_plan_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,341 27 INFO lims_demo odoo.modules.loading: loading account/views/account_analytic_account_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,358 27 INFO lims_demo odoo.modules.loading: loading account/views/account_analytic_distribution_model_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,383 27 INFO lims_demo odoo.modules.loading: loading account/views/account_analytic_line_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,424 27 INFO lims_demo odoo.modules.loading: loading account/views/report_invoice.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,471 27 INFO lims_demo odoo.modules.loading: loading account/report/account_invoice_report_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,519 27 INFO lims_demo odoo.modules.loading: loading account/views/account_cash_rounding_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,537 27 INFO lims_demo odoo.modules.loading: loading account/views/ir_actions_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,551 27 INFO lims_demo odoo.modules.loading: loading account/views/ir_module_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,572 27 INFO lims_demo odoo.modules.loading: loading account/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,630 27 INFO lims_demo odoo.modules.loading: loading account/views/partner_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,791 27 INFO lims_demo odoo.modules.loading: loading account/views/account_journal_dashboard_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,823 27 INFO lims_demo odoo.modules.loading: loading account/views/account_portal_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,892 27 INFO lims_demo odoo.modules.loading: loading account/views/report_payment_receipt_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,905 27 INFO lims_demo odoo.modules.loading: loading account/data/service_cron.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,927 27 INFO lims_demo odoo.modules.loading: loading account/views/account_incoterms_view.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,956 27 INFO lims_demo odoo.modules.loading: loading account/data/account_incoterms_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,981 27 INFO lims_demo odoo.modules.loading: loading account/views/digest_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:37,997 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_move_send_wizard.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,008 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_move_send_batch_wizard.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,015 27 INFO lims_demo odoo.modules.loading: loading account/report/account_hash_integrity_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,025 27 INFO lims_demo odoo.modules.loading: loading account/views/res_currency.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,042 27 INFO lims_demo odoo.modules.loading: loading account/views/account_menuitem.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,469 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_secure_entries_wizard.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,517 27 INFO lims_demo odoo.modules.loading: loading account/views/mail_message_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,565 27 INFO lims_demo odoo.modules.loading: loading account/wizard/accrued_orders.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,585 27 INFO lims_demo odoo.modules.loading: loading account/views/bill_preview_template.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,603 27 INFO lims_demo odoo.modules.loading: loading account/data/account_reports_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,642 27 INFO lims_demo odoo.modules.loading: loading account/views/uom_uom_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,661 27 INFO lims_demo odoo.modules.loading: loading account/views/product_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,687 27 INFO lims_demo odoo.modules.loading: loading account/views/tests_shared_js_python.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,696 27 INFO lims_demo odoo.modules.loading: loading account/views/base_document_layout_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,721 27 INFO lims_demo odoo.modules.loading: loading account/views/account_lock_exception_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,743 27 INFO lims_demo odoo.modules.loading: loading account/views/report_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,766 27 INFO lims_demo odoo.modules.loading: loading account/wizard/account_merge_wizard_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,788 27 INFO lims_demo odoo.modules.loading: Module account: loading demo 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:38,789 27 INFO lims_demo odoo.modules.loading: loading account/demo/account_demo.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:44,884 27 INFO lims_demo odoo.addons.base.models.ir_module: module account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:44,884 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:45,474 27 INFO lims_demo odoo.modules.loading: Module account loaded in 17.77s, 8152 queries (+8153 other) 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:45,475 27 INFO lims_demo odoo.modules.loading: Loading module spreadsheet_dashboard (43/62) 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:45,681 27 INFO lims_demo odoo.modules.registry: module spreadsheet_dashboard: creating or updating database tables 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:45,850 27 INFO lims_demo odoo.modules.loading: loading spreadsheet_dashboard/security/security.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:45,987 27 INFO lims_demo odoo.modules.loading: loading spreadsheet_dashboard/security/ir.model.access.csv 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,007 27 INFO lims_demo odoo.modules.loading: loading spreadsheet_dashboard/views/spreadsheet_dashboard_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,042 27 INFO lims_demo odoo.modules.loading: loading spreadsheet_dashboard/views/menu_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,083 27 INFO lims_demo odoo.modules.loading: loading spreadsheet_dashboard/data/dashboard.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,119 27 INFO lims_demo odoo.addons.base.models.ir_module: module spreadsheet_dashboard: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,119 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,160 27 INFO lims_demo odoo.modules.loading: Module spreadsheet_dashboard loaded in 0.69s, 344 queries (+344 other) 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,161 27 INFO lims_demo odoo.modules.loading: Loading module stock (44/62) 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:46,552 27 INFO lims_demo odoo.modules.registry: module stock: creating or updating database tables 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:47,035 27 INFO lims_demo odoo.models: Prepare computation of product.template.tracking 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:47,036 27 INFO lims_demo odoo.models: Prepare computation of product.template.is_storable 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:50,348 27 INFO lims_demo odoo.modules.loading: loading stock/security/stock_security.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:51,116 27 INFO lims_demo odoo.modules.loading: loading stock/security/ir.model.access.csv 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:51,480 27 INFO lims_demo odoo.modules.loading: loading stock/data/digest_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:51,498 27 INFO lims_demo odoo.modules.loading: loading stock/data/mail_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:51,511 27 INFO lims_demo odoo.modules.loading: loading stock/data/default_barcode_patterns.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:51,527 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,038 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_sequence_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,069 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_traceability_report_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,075 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_stock_quantity.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,091 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_stock_reception.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,125 27 INFO lims_demo odoo.modules.loading: loading stock/report/stock_report_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,204 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_package_barcode.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,245 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_lot_barcode.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,265 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_location_barcode.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,288 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_stockpicking_operations.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,325 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_deliveryslip.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,392 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_stockinventory.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,403 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_stock_rule.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,441 27 INFO lims_demo odoo.modules.loading: loading stock/report/stock_lot_customer.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,476 27 INFO lims_demo odoo.modules.loading: loading stock/report/package_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,484 27 INFO lims_demo odoo.modules.loading: loading stock/report/picking_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,505 27 INFO lims_demo odoo.modules.loading: loading stock/report/product_templates.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,520 27 INFO lims_demo odoo.modules.loading: loading stock/report/product_packaging.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,529 27 INFO lims_demo odoo.modules.loading: loading stock/report/report_return_slip.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,548 27 INFO lims_demo odoo.modules.loading: loading stock/data/mail_template_data.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,574 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_menu_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,721 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_change_product_qty_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,739 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_picking_return_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,761 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_inventory_conflict.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,781 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_backorder_confirmation_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,804 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_quantity_history.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,814 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_request_count.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,830 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_replenishment_info.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,869 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_rules_report_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,884 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_warn_insufficient_qty_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,907 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/product_replenish_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,927 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/product_label_layout_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,941 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_track_confirmation_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,955 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_orderpoint_snooze_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,973 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_package_destination_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:52,990 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_inventory_adjustment_name.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,005 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_inventory_warning.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,021 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_label_type.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,032 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_lot_label_layout.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,043 27 INFO lims_demo odoo.modules.loading: loading stock/wizard/stock_quant_relocate.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,057 27 INFO lims_demo odoo.modules.loading: loading stock/views/res_partner_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,111 27 INFO lims_demo odoo.modules.loading: loading stock/views/product_strategy_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,241 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_lot_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,372 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_scrap_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:53,522 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_quant_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:54,328 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_warehouse_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:54,432 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_move_line_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:54,641 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_move_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:55,057 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_picking_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:55,652 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_picking_type_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:55,860 27 INFO lims_demo odoo.modules.loading: loading stock/views/product_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:56,639 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_location_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:56,912 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_orderpoint_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:57,123 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_storage_category_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:57,271 27 INFO lims_demo odoo.modules.loading: loading stock/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:57,419 27 INFO lims_demo odoo.modules.loading: loading stock/views/report_stock_traceability.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:57,453 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_template.xml 
+2025-07-15 14:38:21.931 | 2025-07-15 20:37:57,479 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_rule_views.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:37:57,664 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_package_level_views.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:37:57,755 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_package_type_view.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:37:57,846 27 INFO lims_demo odoo.modules.loading: loading stock/views/stock_forecasted.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:37:57,859 27 INFO lims_demo odoo.modules.loading: Module stock: loading demo 
+2025-07-15 14:38:21.932 | 2025-07-15 20:37:57,860 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_demo_pre.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:37:58,631 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_demo.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:00,579 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_demo2.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:01,369 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_orderpoint_demo.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:01,396 27 INFO lims_demo odoo.modules.loading: loading stock/data/stock_storage_category_demo.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:01,422 27 INFO lims_demo odoo.addons.base.models.ir_module: module stock: loading translation file /usr/lib/python3/dist-packages/odoo/addons/stock/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:01,423 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/stock/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:01,973 27 INFO lims_demo odoo.modules.loading: Module stock loaded in 15.81s, 6984 queries (+6984 other) 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:01,973 27 INFO lims_demo odoo.modules.loading: Loading module account_edi_ubl_cii (45/62) 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,105 27 INFO lims_demo odoo.modules.registry: module account_edi_ubl_cii: creating or updating database tables 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,152 27 INFO lims_demo odoo.models: Prepare computation of res.partner.peppol_endpoint 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,152 27 INFO lims_demo odoo.models: Prepare computation of res.partner.peppol_eas 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,586 27 INFO lims_demo odoo.modules.loading: loading account_edi_ubl_cii/data/cii_22_templates.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,647 27 INFO lims_demo odoo.modules.loading: loading account_edi_ubl_cii/data/ubl_20_templates.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,800 27 INFO lims_demo odoo.modules.loading: loading account_edi_ubl_cii/data/ubl_21_templates.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,877 27 INFO lims_demo odoo.modules.loading: loading account_edi_ubl_cii/views/res_partner_views.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,935 27 INFO lims_demo odoo.addons.base.models.ir_module: module account_edi_ubl_cii: loading translation file /usr/lib/python3/dist-packages/odoo/addons/account_edi_ubl_cii/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:02,936 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/account_edi_ubl_cii/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,022 27 INFO lims_demo odoo.modules.loading: Module account_edi_ubl_cii loaded in 1.05s, 398 queries (+398 other) 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,022 27 INFO lims_demo odoo.modules.loading: Loading module account_payment (46/62) 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,192 27 INFO lims_demo odoo.modules.registry: module account_payment: creating or updating database tables 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,250 27 INFO lims_demo odoo.models: Prepare computation of account.payment.method.line.payment_provider_id 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,565 27 INFO lims_demo odoo.modules.loading: loading account_payment/data/ir_config_parameter.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,573 27 INFO lims_demo odoo.modules.loading: loading account_payment/data/onboarding_data.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,586 27 INFO lims_demo odoo.modules.loading: loading account_payment/security/ir.model.access.csv 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,606 27 INFO lims_demo odoo.modules.loading: loading account_payment/security/ir_rules.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,621 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/account_payment_menus.xml 
+2025-07-15 14:38:21.932 | 2025-07-15 20:38:03,656 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/account_portal_templates.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,733 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/account_move_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,760 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/account_journal_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,783 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/account_payment_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,794 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/payment_form_templates.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,804 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/payment_provider_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,817 27 INFO lims_demo odoo.modules.loading: loading account_payment/views/payment_transaction_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,827 27 INFO lims_demo odoo.modules.loading: loading account_payment/wizards/account_payment_register_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,842 27 INFO lims_demo odoo.modules.loading: loading account_payment/wizards/payment_link_wizard_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,864 27 INFO lims_demo odoo.modules.loading: loading account_payment/wizards/payment_refund_wizard_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,876 27 INFO lims_demo odoo.modules.loading: loading account_payment/wizards/res_config_settings_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,926 27 INFO lims_demo odoo.addons.base.models.ir_module: module account_payment: loading translation file /usr/lib/python3/dist-packages/odoo/addons/account_payment/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,926 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/account_payment/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,992 27 INFO lims_demo odoo.modules.loading: Module account_payment loaded in 0.97s, 551 queries (+551 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:03,992 27 INFO lims_demo odoo.modules.loading: Loading module l10n_us_account (47/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,129 27 INFO lims_demo odoo.addons.base.models.ir_module: module l10n_us_account: no translation for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,161 27 INFO lims_demo odoo.modules.loading: Module l10n_us_account loaded in 0.17s, 14 queries (+14 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,161 27 INFO lims_demo odoo.modules.loading: Loading module snailmail_account (48/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,305 27 INFO lims_demo odoo.modules.registry: module snailmail_account: creating or updating database tables 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,472 27 INFO lims_demo odoo.modules.loading: loading snailmail_account/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,506 27 INFO lims_demo odoo.addons.base.models.ir_module: module snailmail_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,506 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,521 27 INFO lims_demo odoo.modules.loading: Module snailmail_account loaded in 0.36s, 124 queries (+124 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,521 27 INFO lims_demo odoo.modules.loading: Loading module spreadsheet_account (49/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,849 27 INFO lims_demo odoo.modules.registry: module spreadsheet_account: creating or updating database tables 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,956 27 INFO lims_demo odoo.addons.base.models.ir_module: module spreadsheet_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:04,956 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,011 27 INFO lims_demo odoo.modules.loading: Module spreadsheet_account loaded in 0.49s, 58 queries (+58 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,011 27 INFO lims_demo odoo.modules.loading: Loading module spreadsheet_dashboard_account (50/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,159 27 INFO lims_demo odoo.modules.loading: loading spreadsheet_dashboard_account/data/dashboards.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,233 27 INFO lims_demo odoo.addons.base.models.ir_module: module spreadsheet_dashboard_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,233 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,245 27 INFO lims_demo odoo.modules.loading: Module spreadsheet_dashboard_account loaded in 0.23s, 30 queries (+30 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,245 27 INFO lims_demo odoo.modules.loading: Loading module stock_account (51/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,417 27 INFO lims_demo odoo.modules.registry: module stock_account: creating or updating database tables 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:05,471 27 INFO lims_demo odoo.models: Prepare computation of product.template.lot_valuated 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,106 27 INFO lims_demo odoo.modules.loading: loading stock_account/security/stock_account_security.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,178 27 INFO lims_demo odoo.modules.loading: loading stock_account/security/ir.model.access.csv 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,202 27 INFO lims_demo odoo.modules.loading: loading stock_account/data/stock_account_data.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,212 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/stock_account_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,422 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,471 27 INFO lims_demo odoo.modules.loading: loading stock_account/data/product_data.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,494 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/report_invoice.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,515 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/stock_valuation_layer_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,725 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/stock_quant_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,783 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/product_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,914 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/stock_lot_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,951 27 INFO lims_demo odoo.modules.loading: loading stock_account/views/stock_picking_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:06,995 27 INFO lims_demo odoo.modules.loading: loading stock_account/wizard/stock_request_count.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,022 27 INFO lims_demo odoo.modules.loading: loading stock_account/wizard/stock_valuation_layer_revaluation_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,059 27 INFO lims_demo odoo.modules.loading: loading stock_account/wizard/stock_quantity_history.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,082 27 INFO lims_demo odoo.modules.loading: loading stock_account/report/account_invoice_report_view.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,104 27 INFO lims_demo odoo.modules.loading: Module stock_account: loading demo 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,105 27 INFO lims_demo odoo.modules.loading: loading stock_account/data/stock_account_demo.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,156 27 INFO lims_demo odoo.addons.base.models.ir_module: module stock_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/stock_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,157 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/stock_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,848 27 INFO lims_demo odoo.modules.loading: Module stock_account loaded in 2.60s, 1451 queries (+1451 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:07,848 27 INFO lims_demo odoo.modules.loading: Loading module stock_sms (52/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,091 27 INFO lims_demo odoo.modules.registry: module stock_sms: creating or updating database tables 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,306 27 INFO lims_demo odoo.modules.loading: loading stock_sms/data/sms_data.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,321 27 INFO lims_demo odoo.modules.loading: loading stock_sms/views/res_config_settings_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,406 27 INFO lims_demo odoo.modules.loading: loading stock_sms/wizard/confirm_stock_sms_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,417 27 INFO lims_demo odoo.modules.loading: loading stock_sms/security/ir.model.access.csv 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,440 27 INFO lims_demo odoo.modules.loading: loading stock_sms/security/sms_security.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,457 27 INFO lims_demo odoo.addons.base.models.ir_module: module stock_sms: loading translation file /usr/lib/python3/dist-packages/odoo/addons/stock_sms/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,457 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/stock_sms/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,499 27 INFO lims_demo odoo.modules.loading: Module stock_sms loaded in 0.65s, 195 queries (+195 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,499 27 INFO lims_demo odoo.modules.loading: Loading module sale (53/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,672 27 INFO lims_demo odoo.modules.registry: module sale: creating or updating database tables 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,682 27 INFO lims_demo odoo.models: Prepare computation of account.move.team_id 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,841 27 INFO lims_demo odoo.models: Prepare computation of product.template.service_type 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,841 27 INFO lims_demo odoo.models: Prepare computation of product.template.expense_policy 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:08,841 27 INFO lims_demo odoo.models: Prepare computation of product.template.invoice_policy 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:12,096 27 INFO lims_demo odoo.modules.loading: loading sale/security/ir.model.access.csv 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:12,583 27 INFO lims_demo odoo.modules.loading: loading sale/security/res_groups.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:12,790 27 INFO lims_demo odoo.modules.loading: loading sale/security/ir_rules.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,004 27 INFO lims_demo odoo.modules.loading: loading sale/report/account_invoice_report_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,038 27 INFO lims_demo odoo.modules.loading: loading sale/report/ir_actions_report_templates.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,080 27 INFO lims_demo odoo.modules.loading: loading sale/report/ir_actions_report.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,101 27 INFO lims_demo odoo.modules.loading: loading sale/report/sale_report_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,196 27 INFO lims_demo odoo.modules.loading: loading sale/data/ir_cron.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,212 27 INFO lims_demo odoo.modules.loading: loading sale/data/ir_sequence_data.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,226 27 INFO lims_demo odoo.modules.loading: loading sale/data/mail_activity_type_data.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,242 27 INFO lims_demo odoo.modules.loading: loading sale/data/mail_message_subtype_data.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,288 27 INFO lims_demo odoo.modules.loading: loading sale/data/mail_template_data.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,384 27 INFO lims_demo odoo.modules.loading: loading sale/data/sale_tour.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,395 27 INFO lims_demo odoo.modules.loading: loading sale/data/ir_config_parameter.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,411 27 INFO lims_demo odoo.modules.loading: loading sale/wizard/account_accrued_orders_wizard_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,461 27 INFO lims_demo odoo.modules.loading: loading sale/wizard/mass_cancel_orders_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,527 27 INFO lims_demo odoo.modules.loading: loading sale/wizard/payment_link_wizard_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,590 27 INFO lims_demo odoo.modules.loading: loading sale/wizard/res_config_settings_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,671 27 INFO lims_demo odoo.modules.loading: loading sale/wizard/sale_make_invoice_advance_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,692 27 INFO lims_demo odoo.modules.loading: loading sale/wizard/sale_order_cancel_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,708 27 INFO lims_demo odoo.modules.loading: loading sale/wizard/sale_order_discount_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,722 27 INFO lims_demo odoo.modules.loading: loading sale/views/sale_order_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:13,950 27 INFO lims_demo odoo.modules.loading: loading sale/views/account_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,015 27 INFO lims_demo odoo.modules.loading: loading sale/views/crm_team_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,053 27 INFO lims_demo odoo.modules.loading: loading sale/views/mail_activity_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,057 27 INFO lims_demo odoo.modules.loading: loading sale/views/mail_activity_plan_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,065 27 INFO lims_demo odoo.modules.loading: loading sale/views/payment_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,094 27 INFO lims_demo odoo.modules.loading: loading sale/views/product_document_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,122 27 INFO lims_demo odoo.modules.loading: loading sale/views/product_packaging_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,142 27 INFO lims_demo odoo.modules.loading: loading sale/views/product_template_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,159 27 INFO lims_demo odoo.modules.loading: loading sale/views/product_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,247 27 INFO lims_demo odoo.modules.loading: loading sale/views/res_partner_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,340 27 INFO lims_demo odoo.modules.loading: loading sale/views/sale_order_line_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,368 27 INFO lims_demo odoo.modules.loading: loading sale/views/sale_portal_templates.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,424 27 INFO lims_demo odoo.modules.loading: loading sale/views/utm_campaign_views.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,442 27 INFO lims_demo odoo.modules.loading: loading sale/views/sale_menus.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,664 27 INFO lims_demo odoo.modules.loading: Module sale: loading demo 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:14,664 27 INFO lims_demo odoo.modules.loading: loading sale/data/product_demo.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:15,227 27 INFO lims_demo odoo.modules.loading: loading sale/data/sale_demo.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:17,189 27 INFO lims_demo odoo.addons.base.models.ir_module: module sale: loading translation file /usr/lib/python3/dist-packages/odoo/addons/sale/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:17,190 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/sale/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:17,955 27 INFO lims_demo odoo.modules.loading: Module sale loaded in 9.46s, 4729 queries (+4730 other) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:17,955 27 INFO lims_demo odoo.modules.loading: Loading module spreadsheet_dashboard_stock_account (54/62) 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:18,158 27 INFO lims_demo odoo.modules.loading: loading spreadsheet_dashboard_stock_account/data/dashboards.xml 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:18,256 27 INFO lims_demo odoo.addons.base.models.ir_module: module spreadsheet_dashboard_stock_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_stock_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.934 | 2025-07-15 20:38:18,257 27 INFO lims_demo odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_stock_account/i18n/es.po for language es_ES 
+2025-07-15 14:38:21.935 | 2025-07-15 20:38:18,281 27 INFO lims_demo odoo.modules.loading: Module spreadsheet_dashboard_stock_account loaded in 0.33s, 29 queries (+29 other) 
+2025-07-15 14:38:21.935 | 2025-07-15 20:38:18,281 27 INFO lims_demo odoo.modules.loading: Loading module lims_management (55/62) 
+2025-07-15 14:38:21.935 | 2025-07-15 20:38:18,374 27 WARNING lims_demo py.warnings: /usr/lib/python3/dist-packages/odoo/api.py:482: DeprecationWarning: The model odoo.addons.lims_management.models.analysis_parameter is not overriding the create method in batch
+2025-07-15 14:38:21.936 |   File "/usr/bin/odoo", line 8, in <module>
+2025-07-15 14:38:21.936 |     odoo.cli.main()
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 66, in main
+2025-07-15 14:38:21.936 |     o.run(args)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 182, in run
+2025-07-15 14:38:21.936 |     main(args)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 175, in main
+2025-07-15 14:38:21.936 |     rc = odoo.service.server.start(preload=preload, stop=stop)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1457, in start
+2025-07-15 14:38:21.936 |     rc = server.run(preload, stop)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 622, in run
+2025-07-15 14:38:21.936 |     rc = preload_registries(preload)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1361, in preload_registries
+2025-07-15 14:38:21.936 |     registry = Registry.new(dbname, update_module=update_module)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/decorator.py", line 232, in fun
+2025-07-15 14:38:21.936 |     return caller(func, *(extras + args), **kw)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 97, in locked
+2025-07-15 14:38:21.936 |     return func(inst, *args, **kwargs)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/modules/registry.py", line 129, in new
+2025-07-15 14:38:21.936 |     odoo.modules.load_modules(registry, force_demo, status, update_module)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 484, in load_modules
+2025-07-15 14:38:21.936 |     processed_modules += load_marked_modules(env, graph,
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 365, in load_marked_modules
+2025-07-15 14:38:21.936 |     loaded, processed = load_module_graph(
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 186, in load_module_graph
+2025-07-15 14:38:21.936 |     load_openerp_module(package.name)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/modules/module.py", line 384, in load_openerp_module
+2025-07-15 14:38:21.936 |     __import__(qualname)
+2025-07-15 14:38:21.936 |   File "/mnt/extra-addons/lims_management/__init__.py", line 3, in <module>
+2025-07-15 14:38:21.936 |     from . import models
+2025-07-15 14:38:21.936 |   File "/mnt/extra-addons/lims_management/models/__init__.py", line 2, in <module>
+2025-07-15 14:38:21.936 |     from . import analysis_parameter
+2025-07-15 14:38:21.936 |   File "/mnt/extra-addons/lims_management/models/analysis_parameter.py", line 6, in <module>
+2025-07-15 14:38:21.936 |     class LimsAnalysisParameter(models.Model):
+2025-07-15 14:38:21.936 |   File "/mnt/extra-addons/lims_management/models/analysis_parameter.py", line 117, in LimsAnalysisParameter
+2025-07-15 14:38:21.936 |     @api.model
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/api.py", line 429, in model
+2025-07-15 14:38:21.936 |     return model_create_single(method)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/api.py", line 482, in model_create_single
+2025-07-15 14:38:21.936 |     warnings.warn(
+2025-07-15 14:38:21.936 |  
+2025-07-15 14:38:21.936 | 2025-07-15 20:38:18,399 27 WARNING lims_demo py.warnings: /usr/lib/python3/dist-packages/odoo/api.py:482: DeprecationWarning: The model odoo.addons.lims_management.models.product_template_parameter is not overriding the create method in batch
+2025-07-15 14:38:21.936 |   File "/usr/bin/odoo", line 8, in <module>
+2025-07-15 14:38:21.936 |     odoo.cli.main()
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 66, in main
+2025-07-15 14:38:21.936 |     o.run(args)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 182, in run
+2025-07-15 14:38:21.936 |     main(args)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 175, in main
+2025-07-15 14:38:21.936 |     rc = odoo.service.server.start(preload=preload, stop=stop)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1457, in start
+2025-07-15 14:38:21.936 |     rc = server.run(preload, stop)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 622, in run
+2025-07-15 14:38:21.936 |     rc = preload_registries(preload)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1361, in preload_registries
+2025-07-15 14:38:21.936 |     registry = Registry.new(dbname, update_module=update_module)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/decorator.py", line 232, in fun
+2025-07-15 14:38:21.936 |     return caller(func, *(extras + args), **kw)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 97, in locked
+2025-07-15 14:38:21.936 |     return func(inst, *args, **kwargs)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/modules/registry.py", line 129, in new
+2025-07-15 14:38:21.936 |     odoo.modules.load_modules(registry, force_demo, status, update_module)
+2025-07-15 14:38:21.936 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 484, in load_modules
+2025-07-15 14:38:21.936 |     processed_modules += load_marked_modules(env, graph,
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 365, in load_marked_modules
+2025-07-15 14:38:21.937 |     loaded, processed = load_module_graph(
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 186, in load_module_graph
+2025-07-15 14:38:21.937 |     load_openerp_module(package.name)
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/modules/module.py", line 384, in load_openerp_module
+2025-07-15 14:38:21.937 |     __import__(qualname)
+2025-07-15 14:38:21.937 |   File "/mnt/extra-addons/lims_management/__init__.py", line 3, in <module>
+2025-07-15 14:38:21.937 |     from . import models
+2025-07-15 14:38:21.937 |   File "/mnt/extra-addons/lims_management/models/__init__.py", line 3, in <module>
+2025-07-15 14:38:21.937 |     from . import product_template_parameter
+2025-07-15 14:38:21.937 |   File "/mnt/extra-addons/lims_management/models/product_template_parameter.py", line 6, in <module>
+2025-07-15 14:38:21.937 |     class ProductTemplateParameter(models.Model):
+2025-07-15 14:38:21.937 |   File "/mnt/extra-addons/lims_management/models/product_template_parameter.py", line 95, in ProductTemplateParameter
+2025-07-15 14:38:21.937 |     @api.model
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/api.py", line 429, in model
+2025-07-15 14:38:21.937 |     return model_create_single(method)
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/api.py", line 482, in model_create_single
+2025-07-15 14:38:21.937 |     warnings.warn(
+2025-07-15 14:38:21.937 |  
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:18,708 27 INFO lims_demo odoo.modules.registry: module lims_management: creating or updating database tables 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:18,842 27 INFO lims_demo odoo.models: Prepare computation of stock.lot.barcode 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:19,546 27 INFO lims_demo odoo.modules.loading: loading lims_management/security/lims_security.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:19,675 27 INFO lims_demo odoo.modules.loading: loading lims_management/security/ir.model.access.csv 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:19,715 27 INFO lims_demo odoo.modules.loading: loading lims_management/data/ir_sequence.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:19,729 27 INFO lims_demo odoo.modules.loading: loading lims_management/data/product_category.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:19,761 27 INFO lims_demo odoo.modules.loading: loading lims_management/data/sample_types.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:20,783 27 INFO lims_demo odoo.modules.loading: loading lims_management/data/lims_sequence.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:20,798 27 INFO lims_demo odoo.modules.loading: loading lims_management/views/partner_views.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:20,842 27 INFO lims_demo odoo.modules.loading: loading lims_management/views/analysis_views.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:21,000 27 INFO lims_demo odoo.modules.loading: loading lims_management/views/sale_order_views.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:21,040 27 INFO lims_demo odoo.modules.loading: loading lims_management/views/stock_lot_views.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:21,059 27 INFO lims_demo odoo.modules.loading: loading lims_management/views/menus.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:21,194 27 INFO lims_demo odoo.modules.loading: loading lims_management/views/lims_test_views.xml 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:21,221 27 WARNING lims_demo odoo.modules.loading: Transient module states were reset 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:21,223 27 ERROR lims_demo odoo.modules.registry: Failed to load registry 
+2025-07-15 14:38:21.937 | 2025-07-15 20:38:21,223 27 CRITICAL lims_demo odoo.service.server: Failed to initialize database `lims_demo`. 
+2025-07-15 14:38:21.937 | Traceback (most recent call last):
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 103, in lookup
+2025-07-15 14:38:21.937 |     r = d[key]
+2025-07-15 14:38:21.937 |         ~^^^^^
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/decorator.py", line 232, in fun
+2025-07-15 14:38:21.937 |     return caller(func, *(extras + args), **kw)
+2025-07-15 14:38:21.937 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 97, in locked
+2025-07-15 14:38:21.937 |     return func(inst, *args, **kwargs)
+2025-07-15 14:38:21.937 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.937 |   File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 33, in __getitem__
+2025-07-15 14:38:21.937 |     a = self.d[obj]
+2025-07-15 14:38:21.937 |         ~~~~~~^^^^^
+2025-07-15 14:38:21.937 | KeyError: ('ir.model.data', <function IrModelData._xmlid_lookup at 0x7a5b2062a700>, 'lims_management.action_report_test_result')
+2025-07-15 14:38:21.937 | 
+2025-07-15 14:38:21.937 | During handling of the above exception, another exception occurred:
+2025-07-15 14:38:21.938 | 
+2025-07-15 14:38:21.938 | Traceback (most recent call last):
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 544, in _tag_root
+2025-07-15 14:38:21.938 |     f(rec)
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 412, in _tag_record
+2025-07-15 14:38:21.938 |     f_val = _eval_xml(self, field, env)
+2025-07-15 14:38:21.938 |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 127, in _eval_xml
+2025-07-15 14:38:21.938 |     +_process("".join(etree.tostring(n, encoding='unicode') for n in node))
+2025-07-15 14:38:21.938 |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 116, in _process
+2025-07-15 14:38:21.938 |     self.idref[id] = self.id_get(id)
+2025-07-15 14:38:21.938 |                      ^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 526, in id_get
+2025-07-15 14:38:21.938 |     res = self.model_id_get(id_str, raise_if_not_found)
+2025-07-15 14:38:21.938 |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 532, in model_id_get
+2025-07-15 14:38:21.938 |     return self.env['ir.model.data']._xmlid_to_res_model_res_id(id_str, raise_if_not_found=raise_if_not_found)
+2025-07-15 14:38:21.938 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_model.py", line 2253, in _xmlid_to_res_model_res_id
+2025-07-15 14:38:21.938 |     return self._xmlid_lookup(xmlid)
+2025-07-15 14:38:21.938 |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/decorator.py", line 232, in fun
+2025-07-15 14:38:21.938 |     return caller(func, *(extras + args), **kw)
+2025-07-15 14:38:21.938 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 110, in lookup
+2025-07-15 14:38:21.938 |     value = d[key] = self.method(*args, **kwargs)
+2025-07-15 14:38:21.938 |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_model.py", line 2246, in _xmlid_lookup
+2025-07-15 14:38:21.938 |     raise ValueError('External ID not found in the system: %s' % xmlid)
+2025-07-15 14:38:21.938 | ValueError: External ID not found in the system: lims_management.action_report_test_result
+2025-07-15 14:38:21.938 | 
+2025-07-15 14:38:21.938 | The above exception was the direct cause of the following exception:
+2025-07-15 14:38:21.938 | 
+2025-07-15 14:38:21.938 | Traceback (most recent call last):
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1361, in preload_registries
+2025-07-15 14:38:21.938 |     registry = Registry.new(dbname, update_module=update_module)
+2025-07-15 14:38:21.938 |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/decorator.py", line 232, in fun
+2025-07-15 14:38:21.938 |     return caller(func, *(extras + args), **kw)
+2025-07-15 14:38:21.938 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 97, in locked
+2025-07-15 14:38:21.938 |     return func(inst, *args, **kwargs)
+2025-07-15 14:38:21.938 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/modules/registry.py", line 129, in new
+2025-07-15 14:38:21.938 |     odoo.modules.load_modules(registry, force_demo, status, update_module)
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 484, in load_modules
+2025-07-15 14:38:21.938 |     processed_modules += load_marked_modules(env, graph,
+2025-07-15 14:38:21.938 |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 365, in load_marked_modules
+2025-07-15 14:38:21.938 |     loaded, processed = load_module_graph(
+2025-07-15 14:38:21.938 |                         ^^^^^^^^^^^^^^^^^^
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 228, in load_module_graph
+2025-07-15 14:38:21.938 |     load_data(env, idref, mode, kind='data', package=package)
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 72, in load_data
+2025-07-15 14:38:21.938 |     tools.convert_file(env, package.name, filename, idref, mode, noupdate, kind)
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 615, in convert_file
+2025-07-15 14:38:21.938 |     convert_xml_import(env, module, fp, idref, mode, noupdate)
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 686, in convert_xml_import
+2025-07-15 14:38:21.938 |     obj.parse(doc.getroot())
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 601, in parse
+2025-07-15 14:38:21.938 |     self._tag_root(de)
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 544, in _tag_root
+2025-07-15 14:38:21.938 |     f(rec)
+2025-07-15 14:38:21.938 |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 557, in _tag_root
+2025-07-15 14:38:21.938 |     raise ParseError('while parsing %s:%s, somewhere inside\n%s' % (
+2025-07-15 14:38:21.938 | odoo.tools.convert.ParseError: while parsing /mnt/extra-addons/lims_management/views/lims_test_views.xml:6, somewhere inside
+2025-07-15 14:38:21.938 | <record id="view_lims_test_form" model="ir.ui.view">
+2025-07-15 14:38:21.938 |             <field name="name">lims.test.form</field>
+2025-07-15 14:38:21.938 |             <field name="model">lims.test</field>
+2025-07-15 14:38:21.938 |             <field name="arch" type="xml">
+2025-07-15 14:38:21.938 |                 <form string="Prueba de Laboratorio">
+2025-07-15 14:38:21.938 |                     <header>
+2025-07-15 14:38:21.938 |                         <button name="action_start_process" string="Iniciar Proceso" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+2025-07-15 14:38:21.938 |                         <button name="action_enter_results" string="Marcar Resultados Ingresados" type="object" class="oe_highlight" invisible="state != 'in_process'"/>
+2025-07-15 14:38:21.938 |                         <button name="action_validate" string="Validar Resultados" type="object" class="oe_highlight" invisible="state != 'result_entered' or not require_validation"/>
+2025-07-15 14:38:21.938 |                         <button name="action_cancel" string="Cancelar" type="object" invisible="state in ['validated', 'cancelled']"/>
+2025-07-15 14:38:21.938 |                         <button name="action_draft" string="Volver a Borrador" type="object" invisible="state != 'cancelled'"/>
+2025-07-15 14:38:21.938 |                         <button name="action_regenerate_results" string="Regenerar Resultados" type="object" invisible="state not in ['draft', 'in_process']" confirm="¿Está seguro de regenerar los resultados? Esto eliminará los resultados actuales."/>
+2025-07-15 14:38:21.938 |                         <!-- Report not implemented yet
+2025-07-15 14:38:21.938 |                         <button name="%(lims_management.action_report_test_result)d" 
+2025-07-15 14:38:21.938 |                                 string="Imprimir Resultados" 
+2025-07-15 14:38:21.938 |                                 type="action" 
+2025-07-15 14:38:21.938 |                                 class="btn-primary"
+2025-07-15 14:38:21.938 |                                 invisible="state not in ['result_entered', 'validated']"/>
+2025-07-15 14:38:21.938 |                         -->
+2025-07-15 14:38:21.938 |                         <field name="state" widget="statusbar" statusbar_visible="draft,in_process,result_entered,validated"/>
+2025-07-15 14:38:21.938 |                     </header>
+2025-07-15 14:38:21.938 |                     <sheet>
+2025-07-15 14:38:21.938 |                         <div class="oe_title">
+2025-07-15 14:38:21.938 |                             <h1>
+2025-07-15 14:38:21.938 |                                 <field name="name" readonly="1"/>
+2025-07-15 14:38:21.938 |                             </h1>
+2025-07-15 14:38:21.938 |                         </div>
+2025-07-15 14:38:21.938 |                         <group>
+2025-07-15 14:38:21.938 |                             <group>
+2025-07-15 14:38:21.938 |                                 <field name="sale_order_line_id" invisible="1"/>
+2025-07-15 14:38:21.938 |                                 <field name="patient_id"/>
+2025-07-15 14:38:21.938 |                                 <field name="product_id"/>
+2025-07-15 14:38:21.938 |                                 <field name="sample_id" options="{'no_create': True}" domain="[('is_lab_sample', '=', True), ('patient_id', '=', patient_id)]"/>
+2025-07-15 14:38:21.938 |                             </group>
+2025-07-15 14:38:21.938 |                             <group>
+2025-07-15 14:38:21.938 |                                 <field name="technician_id" readonly="state != 'draft'"/>
+2025-07-15 14:38:21.938 |                                 <field name="require_validation" invisible="1"/>
+2025-07-15 14:38:21.938 |                                 <field name="validator_id" readonly="1" invisible="not validator_id"/>
+2025-07-15 14:38:21.938 |                                 <field name="validation_date" readonly="1" invisible="not validation_date"/>
+2025-07-15 14:38:21.938 |                                 <field name="company_id" groups="base.group_multi_company"/>
+2025-07-15 14:38:21.938 |                             </group>
+2025-07-15 14:38:21.938 |                         </group>
+2025-07-15 14:38:21.938 |                         
+2025-07-15 14:38:21.938 |                         <notebook>
+2025-07-15 14:38:21.938 |                             <page string="Resultados">
+2025-07-15 14:38:21.938 |                                 <field name="result_ids" readonly="state in ['validated', 'cancelled']" context="{'default_test_id': id, 'default_patient_id': patient_id, 'default_test_date': create_date}" mode="tree">
+2025-07-15 14:38:21.938 |                                     <list string="Resultados" editable="bottom" decoration-danger="is_out_of_range and not is_critical" decoration-warning="is_critical" decoration-success="not is_out_of_range and not is_critical and parameter_value_type == 'numeric'">
+2025-07-15 14:38:21.938 |                                         <field name="sequence" widget="handle" optional="show"/>
+2025-07-15 14:38:21.938 |                                         <field name="parameter_id" options="{'no_create': True, 'no_open': True}" readonly="1"/>
+2025-07-15 14:38:21.938 |                                         <field name="parameter_code" optional="show" readonly="1"/>
+2025-07-15 14:38:21.938 |                                         <field name="parameter_value_type" invisible="1"/>
+2025-07-15 14:38:21.938 |                                         <!-- Campos de valor con mejores widgets -->
+2025-07-15 14:38:21.938 |                                         <field name="value_numeric" invisible="parameter_value_type != 'numeric'" widget="float" options="{'digits': [16, 4]}" class="oe_edit_only"/>
+2025-07-15 14:38:21.938 |                                         <field name="value_text" invisible="parameter_value_type != 'text'" class="oe_edit_only"/>
+2025-07-15 14:38:21.938 |                                         <field name="value_selection" invisible="parameter_value_type != 'selection'" widget="selection" class="oe_edit_only"/>
+2025-07-15 14:38:21.938 |                                         <field name="value_boolean" invisible="parameter_value_type != 'boolean'" widget="boolean_toggle" class="oe_edit_only"/>
+2025-07-15 14:38:21.938 |                                         <!-- Unidad y rangos -->
+2025-07-15 14:38:21.938 |                                         <field name="parameter_unit" invisible="parameter_value_type != 'numeric'" optional="show" readonly="1"/>
+2025-07-15 14:38:21.938 |                                         <field name="applicable_range_id" optional="hide" readonly="1"/>
+2025-07-15 14:38:21.938 |                                         <!-- Indicadores de estado -->
+2025-07-15 14:38:21.938 |                                         <field name="is_out_of_range" invisible="1"/>
+2025-07-15 14:38:21.938 |                                         <field name="is_critical" invisible="1"/>
+2025-07-15 14:38:21.938 |                                         <!-- Campo de estado visual -->
+2025-07-15 14:38:21.938 |                                         <field name="result_status" widget="badge" optional="show" decoration-success="result_status == 'normal'" decoration-warning="result_status == 'abnormal'" decoration-danger="result_status == 'critical'"/>
+2025-07-15 14:38:21.938 |                                         <field name="notes" optional="show"/>
+2025-07-15 14:38:21.938 |                                     </list>
+2025-07-15 14:38:21.938 |                                 </field>
+2025-07-15 14:38:21.938 |                             </page>
+2025-07-15 14:38:21.938 |                             <page string="Observaciones">
+2025-07-15 14:38:21.938 |                                 <field name="notes" placeholder="Agregar observaciones generales de la prueba..."/>
+2025-07-15 14:38:21.938 |                             </page>
+2025-07-15 14:38:21.938 |                         </notebook>
+2025-07-15 14:38:21.938 |                     </sheet>
+2025-07-15 14:38:21.938 |                     <div class="oe_chatter">
+2025-07-15 14:38:21.938 |                         <field name="message_follower_ids"/>
+2025-07-15 14:38:21.938 |                         <field name="activity_ids"/>
+2025-07-15 14:38:21.938 |                         <field name="message_ids"/>
+2025-07-15 14:38:21.938 |                     </div>
+2025-07-15 14:38:21.938 |                 </form>
+2025-07-15 14:38:21.938 |             </field>
+2025-07-15 14:38:21.938 |         </record>
+2025-07-15 14:38:21.938 | 2025-07-15 20:38:21,232 27 INFO lims_demo odoo.service.server: Initiating shutdown 
+2025-07-15 14:38:21.938 | 2025-07-15 20:38:21,232 27 INFO lims_demo odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-07-15 14:38:21.938 | 2025-07-15 20:38:21,233 27 INFO lims_demo odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  
+2025-07-15 14:38:21.938 | 
+2025-07-15 14:38:21.947 | Odoo falló con código de salida 255

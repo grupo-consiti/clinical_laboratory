@@ -36,6 +36,7 @@ odoo_command = [
     "-d", DB_NAME,
     "-i", MODULES_TO_INSTALL,
     "--load-language", "es_ES",
+    "--without-demo=",  # Forzar carga de datos demo
     "--stop-after-init"
 ]
 
@@ -99,34 +100,62 @@ EOF
         print("\nCreando datos de demostración de pruebas de laboratorio...")
         sys.stdout.flush()
         
-        if os.path.exists("/app/test/create_test_demo_data.py"):
-            with open("/app/test/create_test_demo_data.py", "r") as f:
-                test_script_content = f.read()
+        # Usar el nuevo script consolidado de datos demo
+        demo_script_path = "/app/test/create_demo_data.py"
+        if os.path.exists(demo_script_path):
+            with open(demo_script_path, "r") as f:
+                demo_script_content = f.read()
             
-            create_tests_command = f"""
+            create_demo_command = f"""
                 odoo shell -c {ODOO_CONF} -d {DB_NAME} <<'EOF'
-{test_script_content}
+{demo_script_content}
 EOF
             """
             
             result = subprocess.run(
-                create_tests_command,
+                create_demo_command,
                 shell=True,
                 capture_output=True,
                 text=True,
                 check=False
             )
             
-            print("--- Create Test Demo Data stdout ---")
+            print("--- Create Demo Data stdout ---")
             print(result.stdout)
-            print("--- Create Test Demo Data stderr ---")
+            print("--- Create Demo Data stderr ---")
             print(result.stderr)
             sys.stdout.flush()
             
             if result.returncode == 0:
-                print("Datos de demostración de pruebas creados exitosamente.")
+                print("Datos de demostración creados exitosamente.")
             else:
-                print(f"Advertencia: Fallo al crear datos de demostración de pruebas (código {result.returncode})")
+                print(f"Advertencia: Fallo al crear datos de demostración (código {result.returncode})")
+        else:
+            # Fallback al script anterior si existe
+            old_script_path = "/app/test/create_test_demo_data.py"
+            if os.path.exists(old_script_path):
+                print("Usando script de demostración anterior...")
+                with open(old_script_path, "r") as f:
+                    test_script_content = f.read()
+                
+                create_tests_command = f"""
+                    odoo shell -c {ODOO_CONF} -d {DB_NAME} <<'EOF'
+{test_script_content}
+EOF
+                """
+                
+                result = subprocess.run(
+                    create_tests_command,
+                    shell=True,
+                    capture_output=True,
+                    text=True,
+                    check=False
+                )
+                
+                if result.returncode == 0:
+                    print("Datos de demostración de pruebas creados exitosamente.")
+                else:
+                    print(f"Advertencia: Fallo al crear datos de demostración de pruebas (código {result.returncode})")
         
         # --- Actualizar logo de la empresa ---
         print("\nActualizando logo de la empresa...")

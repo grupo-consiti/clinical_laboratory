@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_product_template_parameter_form" model="ir.ui.view">
+        <field name="name">product.template.parameter.form</field>
+        <field name="model">product.template.parameter</field>
+        <field name="arch" type="xml">
+            <form string="Parámetro del Análisis">
+                <sheet>
+                    <group>
+                        <group string="Información General">
+                            <field name="product_tmpl_id" readonly="1"/>
+                            <field name="parameter_id" 
+                                   options="{'no_create': True}"
+                                   context="{'form_view_ref': 'lims_management.view_lims_analysis_parameter_form'}"/>
+                            <field name="sequence"/>
+                            <field name="required"/>
+                        </group>
+                        <group string="Detalles del Parámetro">
+                            <field name="parameter_code"/>
+                            <field name="parameter_value_type"/>
+                            <field name="parameter_unit"/>
+                        </group>
+                    </group>
+                    <group string="Instrucciones Específicas">
+                        <field name="instructions" nolabel="1" placeholder="Ingrese instrucciones especiales para este parámetro en este análisis..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_product_template_parameter_list" model="ir.ui.view">
+        <field name="name">product.template.parameter.list</field>
+        <field name="model">product.template.parameter</field>
+        <field name="arch" type="xml">
+            <list string="Parámetros por Análisis" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="parameter_id" 
+                       options="{'no_create': True}"
+                       domain="[('active', '=', True)]"/>
+                <field name="parameter_code"/>
+                <field name="parameter_value_type"/>
+                <field name="parameter_unit"/>
+                <field name="required"/>
+                <field name="instructions" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_product_template_parameter_search" model="ir.ui.view">
+        <field name="name">product.template.parameter.search</field>
+        <field name="model">product.template.parameter</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Parámetros">
+                <field name="product_tmpl_id"/>
+                <field name="parameter_id"/>
+                <field name="parameter_name"/>
+                <field name="parameter_code"/>
+                <filter string="Obligatorios" name="required" domain="[('required', '=', True)]"/>
+                <filter string="Opcionales" name="optional" domain="[('required', '=', False)]"/>
+                <separator/>
+                <filter string="Numéricos" name="numeric" domain="[('parameter_value_type', '=', 'numeric')]"/>
+                <filter string="Texto" name="text" domain="[('parameter_value_type', '=', 'text')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Análisis" name="group_product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Parámetro" name="group_parameter" context="{'group_by': 'parameter_id'}"/>
+                    <filter string="Tipo de Valor" name="group_value_type" context="{'group_by': 'parameter_value_type'}"/>
+                    <filter string="Obligatorio" name="group_required" context="{'group_by': 'required'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_product_template_parameter" model="ir.actions.act_window">
+        <field name="name">Parámetros por Análisis</field>
+        <field name="res_model">product.template.parameter</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_product_template_parameter_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configurar parámetros para análisis
+            </p>
+            <p>
+                Aquí puede ver y configurar qué parámetros se miden en cada análisis,
+                su orden de aparición y si son obligatorios u opcionales.
+            </p>
+        </field>
+    </record>
+</odoo>
