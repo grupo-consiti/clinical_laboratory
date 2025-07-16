@@ -10,3 +10,4 @@ from . import rejection_reason
 from . import lims_test
 from . import lims_result
 from . import res_config_settings
+from . import lims_config

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from odoo import models, fields, api
+from odoo import models, fields, api, _
+from odoo.exceptions import UserError
 from datetime import datetime
 import random
 
@@ -104,6 +105,31 @@ class StockLot(models.Model):
     rejection_date = fields.Datetime(
         string='Fecha de Rechazo',
         readonly=True
+    )
+    
+    # Re-sampling fields
+    parent_sample_id = fields.Many2one(
+        'stock.lot',
+        string='Muestra Original',
+        help='Muestra original de la cual esta es un re-muestreo',
+        domain="[('is_lab_sample', '=', True)]"
+    )
+    child_sample_ids = fields.One2many(
+        'stock.lot',
+        'parent_sample_id',
+        string='Re-muestras',
+        help='Muestras generadas como re-muestreo de esta'
+    )
+    resample_count = fields.Integer(
+        string='Número de Re-muestreo',
+        help='Indica cuántas veces se ha re-muestreado esta muestra',
+        compute='_compute_resample_count',
+        store=True
+    )
+    is_resample = fields.Boolean(
+        string='Es Re-muestra',
+        compute='_compute_is_resample',
+        store=True
     )
 
     def action_collect(self):
@@ -223,6 +249,27 @@ class StockLot(models.Model):
                 subject='Muestra Rechazada',
                 message_type='notification'
             )
+        
+        # Check if automatic resample is enabled
+        IrConfig = self.env['ir.config_parameter'].sudo()
+        auto_resample = IrConfig.get_param('lims_management.auto_resample_on_rejection', 'True') == 'True'
+        
+        if auto_resample:
+            try:
+                # Create resample automatically
+                resample_action = self.action_create_resample()
+                self.message_post(
+                    body=_('Re-muestra generada automáticamente debido al rechazo'),
+                    subject='Re-muestreo Automático',
+                    message_type='notification'
+                )
+            except UserError as e:
+                # If resample creation fails (e.g., max attempts reached), log it
+                self.message_post(
+                    body=_('No se pudo generar re-muestra automática: %s') % str(e),
+                    subject='Error en Re-muestreo',
+                    message_type='notification'
+                )
     
     @api.onchange('sample_type_product_id')
     def _onchange_sample_type_product_id(self):
@@ -348,3 +395,110 @@ class StockLot(models.Model):
             if record.is_lab_sample and not record.barcode:
                 record.barcode = record._generate_unique_barcode()
         return True
+    
+    @api.depends('parent_sample_id')
+    def _compute_is_resample(self):
+        """Compute if this sample is a resample"""
+        for record in self:
+            record.is_resample = bool(record.parent_sample_id)
+    
+    @api.depends('child_sample_ids')
+    def _compute_resample_count(self):
+        """Compute the number of times this sample has been resampled"""
+        for record in self:
+            record.resample_count = len(record.child_sample_ids)
+    
+    def action_create_resample(self):
+        """Create a new sample as a resample of the current one"""
+        self.ensure_one()
+        
+        # Get configuration
+        IrConfig = self.env['ir.config_parameter'].sudo()
+        auto_resample = IrConfig.get_param('lims_management.auto_resample_on_rejection', 'True') == 'True'
+        initial_state = IrConfig.get_param('lims_management.resample_state', 'pending_collection')
+        prefix = IrConfig.get_param('lims_management.resample_prefix', 'RE-')
+        max_attempts = int(IrConfig.get_param('lims_management.max_resample_attempts', '3'))
+        
+        # Check maximum resample attempts
+        if max_attempts > 0 and self.resample_count >= max_attempts:
+            raise UserError(_('Se ha alcanzado el número máximo de re-muestreos (%d) para esta muestra.') % max_attempts)
+        
+        # Calculate resample number for naming
+        resample_number = self.resample_count + 1
+        
+        # Prepare values for new sample
+        vals = {
+            'name': f"{prefix}{self.name}-{resample_number}",
+            'product_id': self.product_id.id,
+            'patient_id': self.patient_id.id,
+            'doctor_id': self.doctor_id.id,
+            'origin': self.origin,
+            'sample_type_product_id': self.sample_type_product_id.id,
+            'volume_ml': self.volume_ml,
+            'is_lab_sample': True,
+            'state': initial_state,
+            'analysis_names': self.analysis_names,
+            'parent_sample_id': self.id,
+            'request_id': self.request_id.id if self.request_id else False,
+        }
+        
+        # Create the resample
+        resample = self.create(vals)
+        
+        # Post message in both samples
+        self.message_post(
+            body=_('Re-muestra creada: %s') % resample.name,
+            subject='Re-muestreo',
+            message_type='notification'
+        )
+        
+        resample.message_post(
+            body=_('Esta es una re-muestra de: %s<br/>Motivo: %s') % 
+                 (self.name, self.rejection_reason_id.name if self.rejection_reason_id else 'No especificado'),
+            subject='Re-muestra creada',
+            message_type='notification'
+        )
+        
+        # Notify receptionist if configured
+        auto_notify = IrConfig.get_param('lims_management.auto_notify_resample', 'True') == 'True'
+        if auto_notify:
+            self._notify_resample_created(resample)
+        
+        # If there's a related order, update it
+        if self.request_id:
+            self.request_id.message_post(
+                body=_('Se ha creado una re-muestra (%s) para la muestra rechazada %s') % (resample.name, self.name),
+                subject='Re-muestra creada',
+                message_type='notification'
+            )
+            # Add the new sample to the order's generated samples
+            self.request_id.generated_sample_ids = [(4, resample.id)]
+        
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Re-muestra Creada',
+            'res_model': 'stock.lot',
+            'res_id': resample.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
+    
+    def _notify_resample_created(self, resample):
+        """Notify receptionist users about the created resample"""
+        # Find receptionist users
+        receptionist_group = self.env.ref('lims_management.group_lims_receptionist', raise_if_not_found=False)
+        if receptionist_group:
+            receptionist_users = receptionist_group.users
+            
+            # Create activities for receptionists
+            for user in receptionist_users:
+                self.env['mail.activity'].create({
+                    'res_model': 'stock.lot',
+                    'res_id': resample.id,
+                    'activity_type_id': self.env.ref('mail.mail_activity_data_todo').id,
+                    'summary': _('Nueva re-muestra pendiente de recolección'),
+                    'note': _('Se ha generado una re-muestra (%s) que requiere recolección. Muestra original: %s') % 
+                           (resample.name, self.name),
+                    'user_id': user.id,
+                    'date_deadline': fields.Date.today(),
+                })
