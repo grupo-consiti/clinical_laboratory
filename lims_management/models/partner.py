@@ -29,6 +29,17 @@ class ResPartner(models.Model):
         help="Edad calculada en años basada en la fecha de nacimiento"
     )
     
+    age_range = fields.Selection([
+        ('0-10', '0-10 años'),
+        ('11-20', '11-20 años'),
+        ('21-30', '21-30 años'),
+        ('31-40', '31-40 años'),
+        ('41-50', '41-50 años'),
+        ('51-60', '51-60 años'),
+        ('61-70', '61-70 años'),
+        ('71+', 'Más de 70 años')
+    ], string="Rango de Edad", compute='_compute_age_range', store=True)
+    
     is_pregnant = fields.Boolean(
         string="Embarazada",
         help="Marcar si la paciente está embarazada (solo aplica para género femenino)"
@@ -53,6 +64,34 @@ class ResPartner(models.Model):
                 partner.age = delta.years
             else:
                 partner.age = 0
+    
+    @api.depends('birthdate_date')
+    def _compute_age_range(self):
+        """Calcula el rango de edad basado en la edad"""
+        for partner in self:
+            if partner.birthdate_date:
+                today = date.today()
+                delta = relativedelta(today, partner.birthdate_date)
+                age = delta.years
+                
+                if age <= 10:
+                    partner.age_range = '0-10'
+                elif age <= 20:
+                    partner.age_range = '11-20'
+                elif age <= 30:
+                    partner.age_range = '21-30'
+                elif age <= 40:
+                    partner.age_range = '31-40'
+                elif age <= 50:
+                    partner.age_range = '41-50'
+                elif age <= 60:
+                    partner.age_range = '51-60'
+                elif age <= 70:
+                    partner.age_range = '61-70'
+                else:
+                    partner.age_range = '71+'
+            else:
+                partner.age_range = False
     
     @api.constrains('is_pregnant', 'gender')
     def _check_pregnant_gender(self):
