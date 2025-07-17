@@ -284,7 +284,7 @@ class LimsTest(models.Model):
         
         # Verificar que todos los resultados tengan valores ingresados
         empty_results = self.result_ids.filtered(
-            lambda r: not r.value_text and not r.value_numeric and not r.value_boolean and r.parameter_id.value_type != 'boolean'
+            lambda r: not r.value_text and not r.value_numeric and not r.value_selection and not r.value_boolean and r.parameter_id.value_type != 'boolean'
         )
         if empty_results:
             params = ', '.join(empty_results.mapped('parameter_id.name'))
