@@ -64,7 +64,7 @@
                         </group>
                         
                         <notebook>
-                            <page string="Resultados">
+                            <page string="Resultados" name="results">
                                 <field name="result_ids" 
                                        readonly="state in ['validated', 'cancelled']"
                                        context="{'default_test_id': id, 'default_patient_id': patient_id, 'default_test_date': create_date}"
@@ -118,16 +118,19 @@
                                     </list>
                                 </field>
                             </page>
-                            <page string="Observaciones">
-                                <field name="notes" placeholder="Agregar observaciones generales de la prueba..."/>
+                            <page string="Observaciones" name="observations">
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Agregar observaciones generales de la prueba..."/>
+                                </group>
+                            </page>
+                            <page string="Actividades" name="activities">
+                                <field name="activity_ids"/>
+                            </page>
+                            <page string="Historial" name="history">
+                                <field name="message_ids" options="{'no_create': True}"/>
                             </page>
                         </notebook>
                     </sheet>
-                    <div class="oe_chatter">
-                        <field name="message_follower_ids"/>
-                        <field name="activity_ids"/>
-                        <field name="message_ids"/>
-                    </div>
                 </form>
             </field>
         </record>

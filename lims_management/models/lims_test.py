@@ -28,6 +28,14 @@ class LimsTest(models.Model):
         ondelete='restrict'
     )
     
+    sale_order_id = fields.Many2one(
+        'sale.order',
+        string='Orden de Venta',
+        related='sale_order_line_id.order_id',
+        store=True,
+        readonly=True
+    )
+    
     patient_id = fields.Many2one(
         'res.partner',
         string='Paciente',

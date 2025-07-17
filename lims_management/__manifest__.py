@@ -48,6 +48,8 @@
         'views/menus.xml',
         'views/lims_config_views.xml',
         'report/sample_label_report.xml',
+        'reports/lab_results_report_data.xml',
+        'reports/lab_results_report.xml',
     ],
     'demo': [
         'demo/demo_users.xml',

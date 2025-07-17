@@ -339,3 +339,56 @@ class SaleOrder(models.Model):
         
         # Retornar la acción de imprimir el reporte para las muestras activas
         return report.report_action(active_samples)
+    
+    # Fields for lab results report
+    can_print_results = fields.Boolean(
+        string="Puede Imprimir Resultados",
+        compute='_compute_can_print_results',
+        help="Indica si todas las pruebas están validadas y se puede imprimir el informe"
+    )
+    
+    lab_test_ids = fields.One2many(
+        'lims.test',
+        'sale_order_id',
+        string="Pruebas de Laboratorio",
+        readonly=True,
+        help="Todas las pruebas de laboratorio asociadas a esta orden"
+    )
+    
+    referring_doctor_id = fields.Many2one(
+        'res.partner',
+        string="Médico Solicitante",
+        related='doctor_id',
+        readonly=True,
+        help="Médico que solicitó los análisis"
+    )
+    
+    lab_notes = fields.Text(
+        string="Observaciones del Laboratorio",
+        help="Observaciones generales sobre la orden o los resultados"
+    )
+    
+    @api.depends('lab_test_ids.state')
+    def _compute_can_print_results(self):
+        """Compute if results can be printed (all tests validated)"""
+        for order in self:
+            tests = order.lab_test_ids
+            order.can_print_results = (
+                tests and 
+                all(test.state == 'validated' for test in tests)
+            )
+    
+    def action_print_lab_results(self):
+        """Generate and print lab results report"""
+        self.ensure_one()
+        
+        # Verify all tests are validated
+        if not self.can_print_results:
+            raise UserError(_("No se puede imprimir el informe: hay pruebas sin validar"))
+        
+        # Ensure this is a lab request
+        if not self.is_lab_request:
+            raise UserError(_("Esta no es una orden de laboratorio"))
+        
+        # Generate the report
+        return self.env.ref('lims_management.action_report_lab_results').report_action(self)
