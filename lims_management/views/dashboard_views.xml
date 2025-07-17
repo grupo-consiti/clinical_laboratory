@@ -34,8 +34,9 @@
         <field name="view_mode">graph,pivot,tree,form</field>
         <field name="domain">[('is_lab_request', '=', True)]</field>
         <field name="context">{'search_default_group_by_state': 1}</field>
-        <field name="graph_view_id" ref="view_lab_order_dashboard_graph"/>
-        <field name="pivot_view_id" ref="view_lab_order_dashboard_pivot"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_lab_order_dashboard_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_lab_order_dashboard_pivot')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 No hay &#243;rdenes de laboratorio registradas
@@ -80,8 +81,9 @@
         <field name="res_model">lims.test</field>
         <field name="view_mode">graph,pivot,tree,form</field>
         <field name="context">{'search_default_group_by_technician': 1, 'search_default_this_month': 1}</field>
-        <field name="graph_view_id" ref="view_test_technician_productivity_graph"/>
-        <field name="pivot_view_id" ref="view_test_technician_productivity_pivot"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_test_technician_productivity_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_test_technician_productivity_pivot')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 No hay pruebas registradas
@@ -126,8 +128,9 @@
         <field name="view_mode">graph,pivot,tree,form</field>
         <field name="domain">[('is_lab_sample', '=', True)]</field>
         <field name="context">{'search_default_group_by_state': 1}</field>
-        <field name="graph_view_id" ref="view_sample_status_graph"/>
-        <field name="pivot_view_id" ref="view_sample_type_pivot"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_sample_status_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_sample_type_pivot')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 No hay muestras registradas
@@ -174,8 +177,9 @@
         <field name="view_mode">graph,pivot,tree,form</field>
         <field name="domain">[('test_id.state', '=', 'validated')]</field>
         <field name="context">{'search_default_out_of_range': 1}</field>
-        <field name="graph_view_id" ref="view_result_out_of_range_graph"/>
-        <field name="pivot_view_id" ref="view_result_critical_pivot"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_result_out_of_range_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_result_critical_pivot')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 No hay resultados fuera de rango
@@ -222,8 +226,9 @@
         <field name="view_mode">graph,pivot,tree</field>
         <field name="domain">[('order_id.is_lab_request', '=', True), ('product_id.is_analysis', '=', True)]</field>
         <field name="context">{'search_default_group_by_product': 1}</field>
-        <field name="graph_view_id" ref="view_top_analysis_graph"/>
-        <field name="pivot_view_id" ref="view_analysis_period_pivot"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_top_analysis_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_analysis_period_pivot')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 No hay an&#225;lisis registrados
@@ -268,8 +273,9 @@
         <field name="view_mode">graph,pivot,tree</field>
         <field name="domain">[('state', '=', 'validated')]</field>
         <field name="context">{'search_default_this_year': 1}</field>
-        <field name="graph_view_id" ref="view_test_gender_distribution_graph"/>
-        <field name="pivot_view_id" ref="view_test_demographics_pivot"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_test_gender_distribution_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_test_demographics_pivot')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 No hay tests validados
