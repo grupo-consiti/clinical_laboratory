@@ -16,6 +16,12 @@
                             class="btn-primary"
                             invisible="not is_lab_request or state != 'sale' or not all_sample_ids"
                             icon="fa-print"/>
+                    <button name="action_print_lab_results" 
+                            string="Imprimir Informe de Resultados" 
+                            type="object" 
+                            class="btn-success"
+                            invisible="not can_print_results or not is_lab_request"
+                            icon="fa-file-pdf-o"/>
                 </xpath>
                 <xpath expr="//field[@name='partner_id']" position="after">
                     <field name="doctor_id" invisible="not is_lab_request"/>
@@ -67,6 +73,11 @@
                                     <p>Las re-muestras se generan cuando una muestra es rechazada.</p>
                                 </div>
                             </group>
+                        </group>
+                    </page>
+                    <page string="Observaciones Lab" name="lab_notes" invisible="not is_lab_request">
+                        <group>
+                            <field name="lab_notes" nolabel="1" placeholder="Ingrese observaciones generales sobre la orden o los resultados..."/>
                         </group>
                     </page>
                 </xpath>

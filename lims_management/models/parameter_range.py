@@ -102,6 +102,26 @@ class LimsParameterRange(models.Model):
         readonly=True
     )
     
+    reference_text = fields.Char(
+        string='Texto de Referencia',
+        compute='_compute_reference_text',
+        store=False,
+        help='Texto formateado del rango de referencia'
+    )
+    
+    @api.depends('normal_min', 'normal_max', 'parameter_unit')
+    def _compute_reference_text(self):
+        """Computa el texto de referencia basado en los valores min/max y unidad"""
+        for record in self:
+            if record.normal_min is not False and record.normal_max is not False:
+                unit = record.parameter_unit or ''
+                # Formatear los números para evitar decimales innecesarios
+                min_val = f"{record.normal_min:.2f}".rstrip('0').rstrip('.')
+                max_val = f"{record.normal_max:.2f}".rstrip('0').rstrip('.')
+                record.reference_text = f"{min_val} - {max_val} {unit}".strip()
+            else:
+                record.reference_text = "N/A"
+    
     @api.depends('parameter_id', 'gender', 'age_min', 'age_max', 'pregnant')
     def _compute_name(self):
         for record in self:
