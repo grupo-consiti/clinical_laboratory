@@ -90,7 +90,7 @@
                                                class="oe_edit_only"/>
                                         <field name="value_selection" 
                                                invisible="parameter_value_type != 'selection'"
-                                               widget="selection"
+                                               placeholder="Ingrese valor o iniciales"
                                                class="oe_edit_only"/>
                                         <field name="value_boolean" 
                                                invisible="parameter_value_type != 'boolean'"

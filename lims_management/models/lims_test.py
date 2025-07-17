@@ -183,11 +183,40 @@ class LimsTest(models.Model):
             
             # Crear una línea de resultado por cada parámetro
             for param_config in template_parameters:
+                # Preparar las notas/instrucciones
+                notes = param_config.instructions or ''
+                
+                # Si es un parámetro de tipo selection, agregar instrucciones de autocompletado
+                if param_config.parameter_value_type == 'selection':
+                    selection_values = param_config.parameter_id.selection_values
+                    if selection_values:
+                        options = [v.strip() for v in selection_values.split(',')]
+                        if options:
+                            # Generar instrucciones automáticas
+                            auto_instructions = "Opciones: " + ", ".join(options) + ". "
+                            auto_instructions += "Puede escribir las iniciales o parte del texto. "
+                            
+                            # Agregar ejemplos específicos
+                            examples = []
+                            for opt in options[:3]:  # Mostrar ejemplos para las primeras 3 opciones
+                                if opt:
+                                    initial = opt[0].upper()
+                                    examples.append(f"{initial}={opt}")
+                            
+                            if examples:
+                                auto_instructions += "Ej: " + ", ".join(examples)
+                            
+                            # Combinar con instrucciones existentes
+                            if notes:
+                                notes = auto_instructions + "\n" + notes
+                            else:
+                                notes = auto_instructions
+                
                 result_vals = {
                     'test_id': test.id,
                     'parameter_id': param_config.parameter_id.id,
                     'sequence': param_config.sequence,
-                    'notes': param_config.instructions or ''
+                    'notes': notes
                 }
                 
                 # Inicializar valores según el tipo
@@ -255,7 +284,7 @@ class LimsTest(models.Model):
         
         # Verificar que todos los resultados tengan valores ingresados
         empty_results = self.result_ids.filtered(
-            lambda r: not r.value_text and not r.value_numeric and not r.value_boolean and r.parameter_id.value_type != 'boolean'
+            lambda r: not r.value_text and not r.value_numeric and not r.value_selection and not r.value_boolean and r.parameter_id.value_type != 'boolean'
         )
         if empty_results:
             params = ', '.join(empty_results.mapped('parameter_id.name'))
