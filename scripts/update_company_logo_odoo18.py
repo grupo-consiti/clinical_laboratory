@@ -63,28 +63,21 @@ try:
             env.cr.rollback()
             continue
     
-    # Verificación final con consulta directa a la BD
+    # Verificación final usando el ORM
     print("\n" + "="*60)
-    print("VERIFICACIÓN FINAL (consulta directa):")
+    print("VERIFICACIÓN FINAL:")
     print("="*60)
     
-    env.cr.execute("""
-        SELECT id, name, 
-               CASE WHEN logo IS NOT NULL THEN 'SI' ELSE 'NO' END as tiene_logo,
-               CASE WHEN logo IS NOT NULL THEN length(logo) ELSE 0 END as logo_size
-        FROM res_company
-        ORDER BY id
-    """)
-    
-    for row in env.cr.fetchall():
-        print(f"\nEmpresa ID {row[0]}:")
-        print(f"  - Nombre: {row[1]}")
-        print(f"  - Logo presente: {row[2]}")
-        if row[2] == 'SI':
-            print(f"  - Tamaño del logo (base64): {row[3]:,} caracteres")
+    # Verificar a través del ORM que es más seguro
+    for company in env['res.company'].search([], order='id'):
+        print(f"\nEmpresa ID {company.id}:")
+        print(f"  - Nombre: {company.name}")
+        print(f"  - Logo presente: {'SI' if company.logo else 'NO'}")
+        if company.logo:
+            print(f"  - Tamaño del logo (base64): {len(company.logo):,} caracteres")
     
     # Forzar actualización de caché
-    env['res.company'].invalidate_cache()
+    env['res.company']._invalidate_cache()
     
     print("\nLogo de la empresa actualizado exitosamente.")
     print("NOTA: Si el logo no aparece en la interfaz, puede ser necesario:")

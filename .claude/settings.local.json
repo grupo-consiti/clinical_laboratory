@@ -27,7 +27,8 @@
       "Bash(gh pr merge:*)",
       "Bash(git cherry-pick:*)",
       "Bash(del comment_issue_15.txt)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(powershell.exe:*)"
     ],
     "deny": []
   }

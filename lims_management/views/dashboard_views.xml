@@ -31,7 +31,7 @@
     <record id="action_lab_order_dashboard" model="ir.actions.act_window">
         <field name="name">Estado de &#211;rdenes</field>
         <field name="res_model">sale.order</field>
-        <field name="view_mode">graph,pivot,tree,form</field>
+        <field name="view_mode">graph,pivot,list,form</field>
         <field name="domain">[('is_lab_request', '=', True)]</field>
         <field name="context">{'search_default_group_by_state': 1}</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -79,7 +79,7 @@
     <record id="action_technician_productivity_dashboard" model="ir.actions.act_window">
         <field name="name">Productividad de T&#233;cnicos</field>
         <field name="res_model">lims.test</field>
-        <field name="view_mode">graph,pivot,tree,form</field>
+        <field name="view_mode">graph,pivot,list,form</field>
         <field name="context">{'search_default_group_by_technician': 1, 'search_default_this_month': 1}</field>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'graph', 'view_id': ref('view_test_technician_productivity_graph')}),
@@ -125,7 +125,7 @@
     <record id="action_sample_dashboard" model="ir.actions.act_window">
         <field name="name">Dashboard de Muestras</field>
         <field name="res_model">stock.lot</field>
-        <field name="view_mode">graph,pivot,tree,form</field>
+        <field name="view_mode">graph,pivot,list,form</field>
         <field name="domain">[('is_lab_sample', '=', True)]</field>
         <field name="context">{'search_default_group_by_state': 1}</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -152,7 +152,6 @@
         <field name="arch" type="xml">
             <graph string="Par&#225;metros Fuera de Rango" type="bar">
                 <field name="parameter_id"/>
-                <field name="is_out_of_range" type="measure"/>
             </graph>
         </field>
     </record>
@@ -174,7 +173,7 @@
     <record id="action_out_of_range_dashboard" model="ir.actions.act_window">
         <field name="name">Par&#225;metros Fuera de Rango</field>
         <field name="res_model">lims.result</field>
-        <field name="view_mode">graph,pivot,tree,form</field>
+        <field name="view_mode">graph,pivot,list,form</field>
         <field name="domain">[('test_id.state', '=', 'validated')]</field>
         <field name="context">{'search_default_out_of_range': 1}</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -223,7 +222,7 @@
     <record id="action_top_analysis_dashboard" model="ir.actions.act_window">
         <field name="name">An&#225;lisis M&#225;s Solicitados</field>
         <field name="res_model">sale.order.line</field>
-        <field name="view_mode">graph,pivot,tree</field>
+        <field name="view_mode">graph,pivot,list</field>
         <field name="domain">[('order_id.is_lab_request', '=', True), ('product_id.is_analysis', '=', True)]</field>
         <field name="context">{'search_default_group_by_product': 1}</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -270,7 +269,7 @@
     <record id="action_test_demographics_dashboard" model="ir.actions.act_window">
         <field name="name">Distribuci&#243;n Demogr&#225;fica de Tests</field>
         <field name="res_model">lims.test</field>
-        <field name="view_mode">graph,pivot,tree</field>
+        <field name="view_mode">graph,pivot,list</field>
         <field name="domain">[('state', '=', 'validated')]</field>
         <field name="context">{'search_default_this_year': 1}</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -301,10 +300,10 @@
                 <filter string="Validados" name="validated" domain="[('state', '=', 'validated')]"/>
                 
                 <!-- Filtros de Tiempo -->
-                <filter string="Hoy" name="today" domain="[('create_date', '&gt;=', datetime.datetime.now().replace(hour=0, minute=0, second=0))]"/>
-                <filter string="Esta Semana" name="this_week" domain="[('create_date', '&gt;=', (datetime.datetime.now() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
-                <filter string="Este Mes" name="this_month" domain="[('create_date', '&gt;=', datetime.datetime.now().replace(day=1).strftime('%Y-%m-%d'))]"/>
-                <filter string="Este A&#241;o" name="this_year" domain="[('create_date', '&gt;=', datetime.datetime.now().replace(month=1, day=1).strftime('%Y-%m-%d'))]"/>
+                <filter string="Hoy" name="today" domain="[('create_date', '&gt;=', context_today())]"/>
+                <filter string="Esta Semana" name="this_week" domain="[('create_date', '&gt;=', (context_today() + relativedelta(days=-7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Este Mes" name="this_month" domain="[('create_date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Este A&#241;o" name="this_year" domain="[('create_date', '&gt;=', (context_today() + relativedelta(month=1, day=1)).strftime('%Y-%m-%d'))]"/>
                 
                 <!-- Agrupaciones -->
                 <group expand="0" string="Agrupar Por">
