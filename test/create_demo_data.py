@@ -216,12 +216,13 @@ def create_demo_lab_data(cr):
         # Procesar cada muestra
         for sample in order.generated_sample_ids:
             # Marcar como recolectada
-            if sample.sample_state == 'pending_collection':
+            if sample.state == 'pending_collection':
                 sample.action_collect()
                 print(f"  ✓ Muestra {sample.name} recolectada")
             
             # Procesar pruebas de esta muestra
-            for test in sample.test_ids:
+            tests = env['lims.test'].search([('sample_id', '=', sample.id)])
+            for test in tests:
                 print(f"    - Procesando prueba: {test.product_id.name}")
                 
                 # Iniciar proceso si está en borrador
@@ -241,7 +242,7 @@ def create_demo_lab_data(cr):
                         print(f"      ✓ Resultados ingresados")
                     
                     # Validar las primeras 2 órdenes completas y algunas pruebas de la tercera
-                    should_validate = (idx < 2) or (idx == 2 and test == sample.test_ids[0])
+                    should_validate = (idx < 2) or (idx == 2 and test == tests[0])
                     
                     if should_validate and test.state == 'result_entered':
                         test.action_validate()

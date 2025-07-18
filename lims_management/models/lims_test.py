@@ -116,6 +116,21 @@ class LimsTest(models.Model):
         default=lambda self: self.env.company
     )
     
+    # Campos para dashboards demográficos
+    patient_gender = fields.Selection(
+        related='patient_id.gender',
+        string='Género del Paciente',
+        store=True,
+        readonly=True
+    )
+    
+    patient_age_range = fields.Selection(
+        related='patient_id.age_range',
+        string='Rango de Edad',
+        store=True,
+        readonly=True
+    )
+    
     @api.depends('company_id')
     def _compute_require_validation(self):
         """Calcula si la prueba requiere validación basado en configuración."""

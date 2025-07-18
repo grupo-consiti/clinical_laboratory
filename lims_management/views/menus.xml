@@ -155,6 +155,51 @@
                   action="action_lims_result"
                   sequence="30"/>
                   
+        <!-- Submenú de Dashboards -->
+        <menuitem
+            id="menu_lims_dashboards"
+            name="Dashboards"
+            parent="lims_menu_root"
+            sequence="85"
+            groups="lims_management.group_lims_admin"/>
+            
+        <!-- Dashboards individuales -->
+        <menuitem id="menu_lab_order_dashboard" 
+                  name="Estado de &#211;rdenes" 
+                  parent="menu_lims_dashboards"
+                  action="action_lab_order_dashboard"
+                  sequence="10"/>
+        
+        <menuitem id="menu_technician_productivity_dashboard" 
+                  name="Productividad de T&#233;cnicos" 
+                  parent="menu_lims_dashboards"
+                  action="action_technician_productivity_dashboard"
+                  sequence="20"/>
+        
+        <menuitem id="menu_sample_dashboard" 
+                  name="Dashboard de Muestras" 
+                  parent="menu_lims_dashboards"
+                  action="action_sample_dashboard"
+                  sequence="30"/>
+        
+        <menuitem id="menu_out_of_range_dashboard" 
+                  name="Par&#225;metros Fuera de Rango" 
+                  parent="menu_lims_dashboards"
+                  action="action_out_of_range_dashboard"
+                  sequence="40"/>
+        
+        <menuitem id="menu_top_analysis_dashboard" 
+                  name="An&#225;lisis M&#225;s Solicitados" 
+                  parent="menu_lims_dashboards"
+                  action="action_top_analysis_dashboard"
+                  sequence="50"/>
+        
+        <menuitem id="menu_test_demographics_dashboard" 
+                  name="Distribuci&#243;n Demogr&#225;fica" 
+                  parent="menu_lims_dashboards"
+                  action="action_test_demographics_dashboard"
+                  sequence="60"/>
+                  
         <!-- Submenú de Reportes -->
         <menuitem
             id="lims_menu_reports"

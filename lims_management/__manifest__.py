@@ -45,6 +45,7 @@
         'views/analysis_parameter_views.xml',
         'views/product_template_parameter_config_views.xml',
         'views/parameter_dashboard_views.xml',
+        'views/dashboard_views.xml',
         'views/menus.xml',
         'views/lims_config_views.xml',
         'report/sample_label_report.xml',
