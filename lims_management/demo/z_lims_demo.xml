@@ -10,8 +10,9 @@
             <field name="origin">Carga Inicial</field>
             <field name="birthdate_date">1985-05-15</field>
             <field name="gender">female</field>
-            <field name="phone">+1-202-555-0174</field>
+            <field name="phone">+503 7234-5678</field>
             <field name="email">ana.torres@example.com</field>
+            <field name="vat">03245678-9</field>
         </record>
 
         <record id="demo_patient_2" model="res.partner">
@@ -21,8 +22,9 @@
             <field name="origin">Carga Inicial</field>
             <field name="birthdate_date">1992-11-20</field>
             <field name="gender">male</field>
-            <field name="phone">+1-202-555-0192</field>
+            <field name="phone">+503 7892-3456</field>
             <field name="email">carlos.ruiz@example.com</field>
+            <field name="vat">04567890-1</field>
         </record>
 
         <record id="demo_patient_3" model="res.partner">
@@ -32,8 +34,9 @@
             <field name="origin">Carga Inicial</field>
             <field name="birthdate_date">1978-03-10</field>
             <field name="gender">female</field>
-            <field name="phone">+1-202-555-0201</field>
+            <field name="phone">+503 7345-6789</field>
             <field name="email">maria.gonzalez@example.com</field>
+            <field name="vat">01234567-8</field>
         </record>
 
         <!-- Datos de Demostración para Médicos -->
@@ -41,7 +44,7 @@
             <field name="name">Dr. Luis Herrera</field>
             <field name="is_doctor" eval="True"/>
             <field name="doctor_license">L-98765</field>
-            <field name="phone">+1-202-555-0145</field>
+            <field name="phone">+503 2234-5678</field>
             <field name="email">luis.herrera@hospital.com</field>
         </record>
 
@@ -49,14 +52,14 @@
             <field name="name">Dra. Sofia Vargas</field>
             <field name="is_doctor" eval="True"/>
             <field name="doctor_license">L-54321</field>
-            <field name="phone">+1-202-555-0133</field>
+            <field name="phone">+503 2345-6789</field>
             <field name="email">sofia.vargas@clinic.com</field>
         </record>
 
         <!-- Datos de Demostración para Tutor y Paciente Menor de Edad -->
         <record id="demo_tutor_1" model="res.partner">
             <field name="name">Laura Mendoza</field>
-            <field name="phone">+1-202-555-0188</field>
+            <field name="phone">+503 7456-7890</field>
             <field name="email">laura.mendoza@example.com</field>
         </record>
 
@@ -68,6 +71,563 @@
             <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=5)).strftime('%Y-%m-%d')"/>
             <field name="gender">male</field>
             <field name="parent_id" ref="demo_tutor_1"/>
+        </record>
+
+        <!-- Pacientes adicionales - Niños (0-12 años) -->
+        <record id="demo_patient_4" model="res.partner">
+            <field name="name">Sofía Jiménez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-S45F04</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=8)).strftime('%Y-%m-%d')"/>
+            <field name="gender">female</field>
+            <field name="phone">+503 7567-8901</field>
+        </record>
+
+        <record id="demo_patient_5" model="res.partner">
+            <field name="name">Diego Morales</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-D78M05</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=3)).strftime('%Y-%m-%d')"/>
+            <field name="gender">male</field>
+            <field name="phone">+503 7678-9012</field>
+        </record>
+
+        <record id="demo_patient_6" model="res.partner">
+            <field name="name">Valentina Castro</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-V23F06</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=10)).strftime('%Y-%m-%d')"/>
+            <field name="gender">female</field>
+            <field name="phone">+503 7789-0123</field>
+        </record>
+
+        <!-- Adolescentes (13-17 años) -->
+        <record id="demo_patient_7" model="res.partner">
+            <field name="name">Santiago Pérez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-S90M07</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=15)).strftime('%Y-%m-%d')"/>
+            <field name="gender">male</field>
+            <field name="phone">+503 7890-1234</field>
+        </record>
+
+        <record id="demo_patient_8" model="res.partner">
+            <field name="name">Isabella Rodríguez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-I34F08</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=16)).strftime('%Y-%m-%d')"/>
+            <field name="gender">female</field>
+            <field name="phone">+503 7901-2345</field>
+        </record>
+
+        <!-- Adultos jóvenes (18-35 años) - Incluye embarazadas -->
+        <record id="demo_patient_9" model="res.partner">
+            <field name="name">Camila Fernández</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-C67F09</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1995-07-22</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7012-3456</field>
+            <field name="email">camila.fernandez@example.com</field>
+            <field name="vat">05678901-2</field>
+        </record>
+
+        <record id="demo_patient_10" model="res.partner">
+            <field name="name">Alejandro Gutiérrez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-A12M10</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1990-02-14</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7123-4567</field>
+            <field name="email">alejandro.gutierrez@example.com</field>
+            <field name="vat">06789012-3</field>
+        </record>
+
+        <record id="demo_patient_11" model="res.partner">
+            <field name="name">Lucía Mendoza</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-L89F11</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1992-09-30</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7234-5678</field>
+            <field name="vat">07890123-4</field>
+        </record>
+
+        <record id="demo_patient_12" model="res.partner">
+            <field name="name">Miguel Ángel Silva</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-M45M12</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1988-11-05</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7345-6789</field>
+            <field name="vat">08901234-5</field>
+        </record>
+
+        <record id="demo_patient_13" model="res.partner">
+            <field name="name">Natalia Vargas</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-N78F13</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1996-04-18</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7456-7890</field>
+            <field name="vat">09012345-6</field>
+        </record>
+
+        <!-- Adultos (36-55 años) -->
+        <record id="demo_patient_14" model="res.partner">
+            <field name="name">Roberto Martínez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-R23M14</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1975-06-12</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7567-8901</field>
+            <field name="vat">00123456-7</field>
+        </record>
+
+        <record id="demo_patient_15" model="res.partner">
+            <field name="name">Patricia López</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-P56F15</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1972-12-25</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7678-9012</field>
+            <field name="vat">01234567-8</field>
+        </record>
+
+        <record id="demo_patient_16" model="res.partner">
+            <field name="name">Fernando Díaz</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-F90M16</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1980-03-08</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7789-0123</field>
+            <field name="vat">02345678-9</field>
+        </record>
+
+        <record id="demo_patient_17" model="res.partner">
+            <field name="name">Andrea Herrera</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-A34F17</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1978-08-17</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7890-1234</field>
+            <field name="vat">03456789-0</field>
+        </record>
+
+        <!-- Adultos mayores (56-75 años) -->
+        <record id="demo_patient_18" model="res.partner">
+            <field name="name">José Luis Ramírez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-J67M18</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1965-01-20</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7901-2345</field>
+            <field name="vat">04567890-1</field>
+        </record>
+
+        <record id="demo_patient_19" model="res.partner">
+            <field name="name">Carmen Sánchez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-C12F19</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1958-10-15</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7012-3456</field>
+            <field name="vat">05678901-2</field>
+        </record>
+
+        <record id="demo_patient_20" model="res.partner">
+            <field name="name">Ricardo Flores</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-R89M20</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1960-05-28</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7123-4567</field>
+            <field name="vat">06789012-3</field>
+        </record>
+
+        <!-- Ancianos (76+ años) -->
+        <record id="demo_patient_21" model="res.partner">
+            <field name="name">Esperanza Romero</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-E45F21</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1945-12-03</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7234-5678</field>
+            <field name="vat">07890123-4</field>
+        </record>
+
+        <record id="demo_patient_22" model="res.partner">
+            <field name="name">Francisco Aguilar</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-F78M22</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1943-07-19</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7345-6789</field>
+            <field name="vat">08901234-5</field>
+        </record>
+
+        <!-- Más pacientes diversos -->
+        <record id="demo_patient_23" model="res.partner">
+            <field name="name">Daniela Cortés</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-D23F23</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1998-02-11</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7456-7890</field>
+            <field name="vat">09012345-6</field>
+        </record>
+
+        <record id="demo_patient_24" model="res.partner">
+            <field name="name">Gabriel Moreno</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-G56M24</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=6)).strftime('%Y-%m-%d')"/>
+            <field name="gender">male</field>
+            <field name="phone">+503 7567-8901</field>
+        </record>
+
+        <record id="demo_patient_25" model="res.partner">
+            <field name="name">Valeria Ruiz</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-V90F25</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1987-09-24</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7678-9012</field>
+            <field name="vat">00123456-7</field>
+        </record>
+
+        <record id="demo_patient_26" model="res.partner">
+            <field name="name">Eduardo Navarro</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-E34M26</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1970-11-30</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7789-0123</field>
+            <field name="vat">01234568-8</field>
+        </record>
+
+        <record id="demo_patient_27" model="res.partner">
+            <field name="name">Mariana Delgado</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-M67F27</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1999-06-07</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7890-1234</field>
+            <field name="vat">02345679-9</field>
+        </record>
+
+        <record id="demo_patient_28" model="res.partner">
+            <field name="name">Andrés Jiménez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-A12M28</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1955-08-21</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7901-2345</field>
+            <field name="vat">03456780-0</field>
+        </record>
+
+        <record id="demo_patient_29" model="res.partner">
+            <field name="name">Paola Méndez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-P89F29</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1991-03-16</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7012-3456</field>
+            <field name="vat">04567891-1</field>
+        </record>
+
+        <record id="demo_patient_30" model="res.partner">
+            <field name="name">Sebastián Vega</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-S45M30</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=14)).strftime('%Y-%m-%d')"/>
+            <field name="gender">male</field>
+            <field name="phone">+503 7123-4567</field>
+        </record>
+
+        <record id="demo_patient_31" model="res.partner">
+            <field name="name">Claudia Paredes</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-C78F31</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1982-10-09</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7234-5678</field>
+            <field name="vat">05678902-2</field>
+        </record>
+
+        <record id="demo_patient_32" model="res.partner">
+            <field name="name">Raúl Castro</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-R23M32</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1948-04-27</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7345-6789</field>
+            <field name="vat">06789013-3</field>
+        </record>
+
+        <record id="demo_patient_33" model="res.partner">
+            <field name="name">Adriana Guerrero</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-A56F33</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1994-12-13</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7456-7890</field>
+            <field name="vat">07890124-4</field>
+        </record>
+
+        <record id="demo_patient_34" model="res.partner">
+            <field name="name">Javier Molina</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-J90M34</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=9)).strftime('%Y-%m-%d')"/>
+            <field name="gender">male</field>
+            <field name="phone">+503 7567-8901</field>
+        </record>
+
+        <record id="demo_patient_35" model="res.partner">
+            <field name="name">Rosa María Ochoa</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-R34F35</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1962-01-05</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7678-9012</field>
+            <field name="vat">08901235-5</field>
+        </record>
+
+        <record id="demo_patient_36" model="res.partner">
+            <field name="name">Manuel Reyes</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-M67M36</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1976-07-31</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7789-0123</field>
+            <field name="vat">09012346-6</field>
+        </record>
+
+        <record id="demo_patient_37" model="res.partner">
+            <field name="name">Teresa Campos</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-T12F37</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1940-09-18</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7890-1234</field>
+            <field name="vat">00123457-7</field>
+        </record>
+
+        <record id="demo_patient_38" model="res.partner">
+            <field name="name">Pablo Espinoza</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-P89M38</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1989-05-03</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7901-2345</field>
+            <field name="vat">01234569-8</field>
+        </record>
+
+        <record id="demo_patient_39" model="res.partner">
+            <field name="name">Mónica Villanueva</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-M45F39</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1985-11-26</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7012-3456</field>
+            <field name="vat">02345670-9</field>
+        </record>
+
+        <record id="demo_patient_40" model="res.partner">
+            <field name="name">Diego Alejandro Luna</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-D78M40</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=2)).strftime('%Y-%m-%d')"/>
+            <field name="gender">male</field>
+            <field name="phone">+503 7123-4567</field>
+        </record>
+
+        <record id="demo_patient_41" model="res.partner">
+            <field name="name">Beatriz Salazar</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-B23F41</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1968-02-14</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7234-5678</field>
+            <field name="vat">03456781-0</field>
+        </record>
+
+        <record id="demo_patient_42" model="res.partner">
+            <field name="name">Héctor Valdés</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-H56M42</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1973-06-29</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7345-6789</field>
+            <field name="vat">04567892-1</field>
+        </record>
+
+        <record id="demo_patient_43" model="res.partner">
+            <field name="name">Silvia Peña</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-S90F43</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1997-08-11</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7456-7890</field>
+            <field name="vat">05678903-2</field>
+        </record>
+
+        <record id="demo_patient_44" model="res.partner">
+            <field name="name">Arturo Domínguez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-A34M44</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1951-12-07</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7567-8901</field>
+            <field name="vat">06789014-3</field>
+        </record>
+
+        <record id="demo_patient_45" model="res.partner">
+            <field name="name">Gloria Ríos</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-G67F45</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1983-04-22</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7678-9012</field>
+            <field name="vat">07890125-4</field>
+        </record>
+
+        <record id="demo_patient_46" model="res.partner">
+            <field name="name">Emilio Núñez</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-E12M46</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=11)).strftime('%Y-%m-%d')"/>
+            <field name="gender">male</field>
+            <field name="phone">+503 7789-0123</field>
+        </record>
+
+        <record id="demo_patient_47" model="res.partner">
+            <field name="name">Laura Patricia Ibarra</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-L89F47</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1979-10-16</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7890-1234</field>
+            <field name="vat">08901236-5</field>
+        </record>
+
+        <record id="demo_patient_48" model="res.partner">
+            <field name="name">Óscar Medina</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-O45M48</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1966-03-25</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7901-2345</field>
+            <field name="vat">09012347-6</field>
+        </record>
+
+        <record id="demo_patient_49" model="res.partner">
+            <field name="name">Verónica Soto</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-V78F49</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1993-07-08</field>
+            <field name="gender">female</field>
+            <field name="is_pregnant" eval="True"/>
+            <field name="phone">+503 7012-3456</field>
+            <field name="vat">00123458-7</field>
+        </record>
+
+        <record id="demo_patient_50" model="res.partner">
+            <field name="name">Rubén Contreras</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-R23M50</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1937-11-14</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7123-4567</field>
+            <field name="vat">01234560-8</field>
+        </record>
+
+        <record id="demo_patient_51" model="res.partner">
+            <field name="name">Alejandra Fuentes</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-A56F51</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date" eval="(datetime.now() - relativedelta(years=7)).strftime('%Y-%m-%d')"/>
+            <field name="gender">female</field>
+            <field name="phone">+503 7234-5678</field>
+        </record>
+
+        <record id="demo_patient_52" model="res.partner">
+            <field name="name">Nicolás Ramos</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-N90M52</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">1986-01-19</field>
+            <field name="gender">male</field>
+            <field name="phone">+503 7345-6789</field>
+            <field name="vat">02345671-9</field>
+        </record>
+
+        <record id="demo_patient_53" model="res.partner">
+            <field name="name">Fernanda Acosta</field>
+            <field name="is_patient" eval="True"/>
+            <field name="patient_identifier">P-F34F53</field>
+            <field name="origin">Carga Inicial</field>
+            <field name="birthdate_date">2000-05-12</field>
+            <field name="gender">female</field>
+            <field name="phone">+503 7456-7890</field>
+            <field name="vat">03456782-0</field>
         </record>
 
     </data>

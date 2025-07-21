@@ -11,5 +11,14 @@
             <field name="company_id" eval="False"/>
         </record>
         
+        <!-- Secuencia para muestras de laboratorio -->
+        <record id="seq_stock_lot_serial" model="ir.sequence">
+            <field name="name">Secuencia de Muestras de Laboratorio</field>
+            <field name="code">stock.lot.serial</field>
+            <field name="prefix">M-%(year)s%(month)s%(day)s-</field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
     </data>
 </odoo>
