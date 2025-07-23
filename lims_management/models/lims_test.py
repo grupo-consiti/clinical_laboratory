@@ -169,17 +169,6 @@ class LimsTest(models.Model):
                         }
                     }
     
-    @api.model_create_multi
-    def create(self, vals_list):
-        """Genera código único al crear."""
-        for vals in vals_list:
-            if vals.get('name', 'Nuevo') == 'Nuevo':
-                vals['name'] = self.env['ir.sequence'].next_by_code('lims.test') or 'Nuevo'
-        
-        tests = super().create(vals_list)
-        # Generar resultados automáticamente
-        tests._generate_test_results()
-        return tests
     
     def _generate_test_results(self):
         """Genera automáticamente las líneas de resultado basadas en los parámetros configurados del análisis."""
@@ -505,13 +494,20 @@ class LimsTest(models.Model):
     
     @api.model
     def create(self, vals):
-        """Override create para validaciones adicionales"""
+        """Override create para validaciones adicionales y generación de secuencia"""
+        # Generar código único si no se proporciona
+        if vals.get('name', 'Nuevo') == 'Nuevo':
+            vals['name'] = self.env['ir.sequence'].next_by_code('lims.test') or 'Nuevo'
+        
         # Si se está creando con un estado diferente a draft, verificar permisos
         if vals.get('state') and vals['state'] != 'draft':
             if not self.env.user.has_group('lims_management.group_lims_admin'):
                 raise UserError(_('Solo administradores pueden crear pruebas en estado diferente a borrador'))
         
-        return super().create(vals)
+        test = super().create(vals)
+        # Generar resultados automáticamente
+        test._generate_test_results()
+        return test
     
     def write(self, vals):
         """Override write para auditoría adicional"""
