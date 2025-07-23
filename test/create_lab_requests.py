@@ -190,8 +190,8 @@ def process_order_tests(env, order):
             
             # Evaluar resultados críticos y agregar notas
             for result in test.result_ids:
-                # Leer el registro para actualizar campos computados
-                result.read(['is_critical'])
+                # Leer el registro para actualizar campos computados con contexto especial
+                result.with_context(skip_value_validation=True).read(['is_critical'])
                 
                 # Si el resultado es crítico, agregar nota
                 if result.is_critical and result.parameter_id.value_type == 'numeric':

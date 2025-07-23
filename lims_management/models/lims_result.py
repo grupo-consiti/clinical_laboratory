@@ -258,6 +258,10 @@ class LimsResult(models.Model):
     @api.constrains('value_numeric', 'value_text', 'value_selection', 'value_boolean', 'parameter_value_type')
     def _check_value_type(self):
         """Asegura que el valor ingresado corresponda al tipo de parámetro."""
+        # Skip validation if we're in initialization context
+        if self.env.context.get('skip_value_validation'):
+            return
+            
         for record in self:
             if not record.parameter_id:
                 continue
@@ -301,8 +305,8 @@ class LimsResult(models.Model):
                         _('Para parámetros Sí/No solo se debe marcar el checkbox.')
                     )
             
-            # Solo requerir valor si la prueba no está en borrador
-            if not has_value and record.parameter_id and record.test_id.state != 'draft':
+            # Solo requerir valor si la prueba existe y no está en borrador
+            if not has_value and record.parameter_id and record.test_id and record.test_id.state != 'draft':
                 raise ValidationError(
                     _('Debe ingresar un valor para el resultado del parámetro %s.') % record.parameter_name
                 )
