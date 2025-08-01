@@ -222,33 +222,41 @@ class LimsResult(models.Model):
             
             record.applicable_range_id = ranges[0] if ranges else False
     
-    @api.depends('value_numeric', 'applicable_range_id', 'parameter_value_type')
+    @api.depends('value_numeric', 'value_selection', 'applicable_range_id', 'parameter_value_type', 'parameter_id')
     def _compute_is_out_of_range(self):
         """Determina si el valor está fuera del rango normal y si es crítico."""
         for record in self:
             record.is_out_of_range = False
             record.is_critical = False
             
-            # Solo aplica para valores numéricos
-            if record.parameter_value_type != 'numeric' or record.value_numeric is False:
-                continue
+            # Para valores numéricos
+            if record.parameter_value_type == 'numeric' and record.value_numeric is not False:
+                if record.applicable_range_id:
+                    range_obj = record.applicable_range_id
+                    status = range_obj.get_value_status(record.value_numeric)
+                    
+                    record.is_out_of_range = (status != 'normal')
+                    record.is_critical = (status == 'critical')
             
-            if not record.applicable_range_id:
-                continue
-            
-            range_obj = record.applicable_range_id
-            status = range_obj.get_value_status(record.value_numeric)
-            
-            record.is_out_of_range = (status != 'normal')
-            record.is_critical = (status == 'critical')
+            # Para valores de selección
+            elif record.parameter_value_type == 'selection' and record.value_selection:
+                if record.parameter_id:
+                    # Buscar la configuración del valor seleccionado
+                    selection_config = self.env['lims.parameter.selection.value'].search([
+                        ('parameter_id', '=', record.parameter_id.id),
+                        ('value', '=ilike', record.value_selection),
+                        ('active', '=', True)
+                    ], limit=1)
+                    
+                    if selection_config:
+                        record.is_out_of_range = not selection_config.is_normal
+                        record.is_critical = selection_config.is_critical
     
-    @api.depends('parameter_id', 'value_numeric', 'is_out_of_range', 'is_critical', 'parameter_value_type')
+    @api.depends('parameter_id', 'value_numeric', 'value_selection', 'is_out_of_range', 'is_critical', 'parameter_value_type')
     def _compute_result_status(self):
         """Calcula el estado visual del resultado."""
         for record in self:
-            if record.parameter_value_type != 'numeric':
-                record.result_status = 'normal'
-            elif record.is_critical:
+            if record.is_critical:
                 record.result_status = 'critical'
             elif record.is_out_of_range:
                 record.result_status = 'abnormal'
@@ -369,7 +377,7 @@ class LimsResult(models.Model):
                     if len(matches) == 1:
                         self.value_selection = matches[0]
     
-    @api.onchange('value_numeric', 'is_critical')
+    @api.onchange('value_numeric', 'value_selection', 'is_critical')
     def _onchange_critical_value(self):
         """Autocompleta las notas cuando el valor es crítico."""
         if self.is_critical and self.parameter_value_type == 'numeric' and self.value_numeric:
@@ -430,6 +438,22 @@ class LimsResult(models.Model):
                 note = self._get_critical_note(CRITICAL_NOTES)
                 if note:
                     self.notes = note
+        
+        # Para valores de selección críticos
+        elif self.is_critical and self.parameter_value_type == 'selection' and self.value_selection:
+            if not self.notes or self.notes.strip() == '':
+                # Buscar la configuración del valor seleccionado
+                selection_config = self.env['lims.parameter.selection.value'].search([
+                    ('parameter_id', '=', self.parameter_id.id),
+                    ('value', '=ilike', self.value_selection),
+                    ('active', '=', True)
+                ], limit=1)
+                
+                if selection_config and selection_config.notes_template:
+                    self.notes = selection_config.notes_template
+                else:
+                    # Nota genérica para valores críticos de selección
+                    self.notes = f'Resultado {self.value_selection} requiere evaluación médica inmediata.'
     
     def _get_critical_note(self, critical_notes_dict):
         """Obtiene la nota apropiada para un resultado crítico."""

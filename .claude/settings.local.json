@@ -29,7 +29,9 @@
       "Bash(del comment_issue_15.txt)",
       "Bash(cat:*)",
       "Bash(powershell.exe:*)",
-      "Bash(gh pr create:*)"
+      "Bash(gh pr create:*)",
+      "Bash(del pr_description.txt)",
+      "Bash(git fetch:*)"
     ],
     "deny": []
   }

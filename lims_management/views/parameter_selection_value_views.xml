@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Formulario embebido para valores de selección -->
+    <record id="view_lims_parameter_selection_value_form_inline" model="ir.ui.view">
+        <field name="name">lims.parameter.selection.value.form.inline</field>
+        <field name="model">lims.parameter.selection.value</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="value" placeholder="Ej: Positivo"/>
+                    <field name="sequence"/>
+                    <field name="is_normal"/>
+                    <field name="is_critical"/>
+                    <field name="notes_template" placeholder="Nota que se agregará automáticamente cuando este valor sea seleccionado"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de lista para valores de selección -->
+    <record id="view_lims_parameter_selection_value_list" model="ir.ui.view">
+        <field name="name">lims.parameter.selection.value.list</field>
+        <field name="model">lims.parameter.selection.value</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="value"/>
+                <field name="is_normal"/>
+                <field name="is_critical"/>
+                <field name="status_display" widget="badge" 
+                       decoration-success="status_display == 'Normal'"
+                       decoration-warning="status_display == 'Anormal'"
+                       decoration-danger="status_display == 'Crítico'"/>
+                <field name="notes_template" optional="show"/>
+            </list>
+        </field>
+    </record>
+</odoo>

@@ -46,7 +46,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Rangos de Referencia" name="ranges">
+                        <page string="Rangos de Referencia" name="ranges" invisible="value_type != 'numeric'">
                             <field name="range_ids" context="{'default_parameter_id': id}">
                                 <list editable="bottom">
                                     <field name="name"/>
@@ -60,6 +60,28 @@
                                     <field name="critical_max" optional="show"/>
                                 </list>
                             </field>
+                        </page>
+                        <page string="Configuración de Valores" name="selection_values" invisible="value_type != 'selection'">
+                            <field name="selection_value_ids" context="{'default_parameter_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="value"/>
+                                    <field name="is_normal"/>
+                                    <field name="is_critical"/>
+                                    <field name="status_display" widget="badge" 
+                                           decoration-success="status_display == 'Normal'"
+                                           decoration-warning="status_display == 'Anormal'"
+                                           decoration-danger="status_display == 'Crítico'"/>
+                                    <field name="notes_template" optional="show"/>
+                                </list>
+                            </field>
+                            <group>
+                                <button name="sync_selection_values" 
+                                        type="object" 
+                                        string="Sincronizar desde valores de texto" 
+                                        class="btn-secondary"
+                                        help="Crear registros de configuración para los valores definidos en el campo de texto"/>
+                            </group>
                         </page>
                         <page string="Análisis Configurados" name="analysis">
                             <field name="template_parameter_ids">

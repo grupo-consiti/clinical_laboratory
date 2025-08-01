@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from . import analysis_parameter
+from . import parameter_selection_value
 from . import product_template_parameter
 from . import parameter_range
 from . import product

@@ -43,6 +43,14 @@ class LimsAnalysisParameter(models.Model):
         help='Para tipo "Selección", ingrese los valores posibles separados por comas'
     )
     
+    # Nuevo campo para la configuración detallada de valores de selección
+    selection_value_ids = fields.One2many(
+        'lims.parameter.selection.value',
+        'parameter_id',
+        string='Configuración de Valores',
+        help='Configuración detallada de cada valor de selección'
+    )
+    
     description = fields.Text(
         string='Descripción',
         help='Descripción detallada del parámetro y su significado clínico'
@@ -142,3 +150,69 @@ class LimsAnalysisParameter(models.Model):
         if name:
             args = ['|', ('code', operator, name), ('name', operator, name)] + args
         return self._search(args, limit=limit, access_rights_uid=name_get_uid)
+    
+    @api.onchange('selection_values')
+    def _onchange_selection_values(self):
+        """Actualiza los valores de selección cuando se modifica el campo de texto."""
+        if self.value_type == 'selection' and self.selection_values:
+            # Obtener valores actuales
+            current_values = self.get_selection_list()
+            
+            # Obtener valores existentes en selection_value_ids
+            existing_values = {sv.value.lower(): sv for sv in self.selection_value_ids}
+            
+            # Preparar lista de comandos para actualizar One2many
+            commands = []
+            sequence = 10
+            
+            for value in current_values:
+                value_lower = value.lower()
+                if value_lower in existing_values:
+                    # Mantener el registro existente
+                    sv = existing_values[value_lower]
+                    commands.append((4, sv.id))
+                    del existing_values[value_lower]
+                else:
+                    # Crear nuevo registro
+                    commands.append((0, 0, {
+                        'value': value,
+                        'sequence': sequence,
+                        'is_normal': True,
+                        'is_critical': False
+                    }))
+                sequence += 10
+            
+            # Eliminar valores que ya no están en la lista
+            for sv in existing_values.values():
+                commands.append((2, sv.id))
+            
+            self.selection_value_ids = commands
+    
+    def sync_selection_values(self):
+        """Sincroniza los valores de selección desde el campo de texto a los registros detallados."""
+        for record in self:
+            if record.value_type == 'selection' and record.selection_values:
+                current_values = record.get_selection_list()
+                
+                # Obtener valores existentes
+                existing_values = {sv.value.lower(): sv for sv in record.selection_value_ids}
+                
+                sequence = 10
+                for value in current_values:
+                    value_lower = value.lower()
+                    if value_lower not in existing_values:
+                        # Crear nuevo registro
+                        self.env['lims.parameter.selection.value'].create({
+                            'parameter_id': record.id,
+                            'value': value,
+                            'sequence': sequence,
+                            'is_normal': True,
+                            'is_critical': False
+                        })
+                    sequence += 10
+                
+                # Eliminar valores obsoletos
+                current_values_lower = [v.lower() for v in current_values]
+                for sv in record.selection_value_ids:
+                    if sv.value.lower() not in current_values_lower:
+                        sv.unlink()

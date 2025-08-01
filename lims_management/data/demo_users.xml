@@ -35,27 +35,5 @@
             <field name="company_id" ref="base.main_company"/>
         </record>
         
-        <!-- Partner (empleado) para cada usuario -->
-        <record id="demo_user_receptionist_partner" model="res.partner">
-            <field name="name">Recepcionista Demo</field>
-            <field name="email">recepcionista@example.com</field>
-            <field name="user_id" ref="demo_user_receptionist"/>
-            <field name="is_company" eval="False"/>
-        </record>
-        
-        <record id="demo_user_technician_partner" model="res.partner">
-            <field name="name">Técnico Demo</field>
-            <field name="email">tecnico@example.com</field>
-            <field name="user_id" ref="demo_user_technician"/>
-            <field name="is_company" eval="False"/>
-        </record>
-        
-        <record id="demo_user_lab_admin_partner" model="res.partner">
-            <field name="name">Administrador Lab Demo</field>
-            <field name="email">administrador@example.com</field>
-            <field name="user_id" ref="demo_user_lab_admin"/>
-            <field name="is_company" eval="False"/>
-        </record>
-        
     </data>
 </odoo>

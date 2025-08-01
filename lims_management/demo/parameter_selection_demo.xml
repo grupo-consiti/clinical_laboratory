@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Parámetros de tipo selección con valores críticos -->
+        
+        <!-- Prueba de embarazo -->
+        <record id="param_pregnancy_test" model="lims.analysis.parameter">
+            <field name="name">Prueba de Embarazo</field>
+            <field name="code">HCG-QUAL</field>
+            <field name="value_type">selection</field>
+            <field name="selection_values">Positivo, Negativo, Indeterminado</field>
+            <field name="description">Detección cualitativa de hCG en orina o sangre</field>
+        </record>
+        
+        <!-- HIV -->
+        <record id="param_hiv" model="lims.analysis.parameter">
+            <field name="name">HIV 1/2 Anticuerpos</field>
+            <field name="code">HIV-AB</field>
+            <field name="value_type">selection</field>
+            <field name="selection_values">No Reactivo, Reactivo, Indeterminado</field>
+            <field name="description">Detección de anticuerpos contra HIV 1 y 2</field>
+        </record>
+        
+        <!-- Hepatitis B -->
+        <record id="param_hbsag" model="lims.analysis.parameter">
+            <field name="name">HBsAg (Antígeno de superficie Hepatitis B)</field>
+            <field name="code">HBSAG</field>
+            <field name="value_type">selection</field>
+            <field name="selection_values">No Reactivo, Reactivo, Indeterminado</field>
+            <field name="description">Detección del antígeno de superficie del virus de Hepatitis B</field>
+        </record>
+        
+        <!-- VDRL -->
+        <record id="param_vdrl" model="lims.analysis.parameter">
+            <field name="name">VDRL (Sífilis)</field>
+            <field name="code">VDRL</field>
+            <field name="value_type">selection</field>
+            <field name="selection_values">No Reactivo, Reactivo, Débilmente Reactivo</field>
+            <field name="description">Prueba no treponémica para detección de sífilis</field>
+        </record>
+        
+        <!-- Grupo sanguíneo -->
+        <record id="param_blood_type" model="lims.analysis.parameter">
+            <field name="name">Grupo Sanguíneo ABO</field>
+            <field name="code">ABO</field>
+            <field name="value_type">selection</field>
+            <field name="selection_values">A, B, AB, O</field>
+            <field name="description">Determinación del grupo sanguíneo ABO</field>
+        </record>
+        
+        <!-- Factor Rh -->
+        <record id="param_rh_factor" model="lims.analysis.parameter">
+            <field name="name">Factor Rh</field>
+            <field name="code">RH</field>
+            <field name="value_type">selection</field>
+            <field name="selection_values">Positivo, Negativo</field>
+            <field name="description">Determinación del factor Rh</field>
+        </record>
+        
+        <!-- Configuración de valores de selección -->
+        
+        <!-- Valores para Prueba de embarazo -->
+        <record id="selection_pregnancy_negative" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_pregnancy_test"/>
+            <field name="value">Negativo</field>
+            <field name="sequence">10</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_pregnancy_positive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_pregnancy_test"/>
+            <field name="value">Positivo</field>
+            <field name="sequence">20</field>
+            <field name="is_normal">False</field>
+            <field name="is_critical">False</field>
+            <field name="notes_template">Prueba de embarazo positiva. Se recomienda confirmación con prueba cuantitativa de beta-hCG y control prenatal.</field>
+        </record>
+        
+        <record id="selection_pregnancy_indeterminate" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_pregnancy_test"/>
+            <field name="value">Indeterminado</field>
+            <field name="sequence">30</field>
+            <field name="is_normal">False</field>
+            <field name="is_critical">True</field>
+            <field name="notes_template">Resultado indeterminado. Se requiere repetir la prueba en 48-72 horas. Posible embarazo muy temprano o niveles bajos de hCG.</field>
+        </record>
+        
+        <!-- Valores para HIV -->
+        <record id="selection_hiv_non_reactive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_hiv"/>
+            <field name="value">No Reactivo</field>
+            <field name="sequence">10</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_hiv_reactive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_hiv"/>
+            <field name="value">Reactivo</field>
+            <field name="sequence">20</field>
+            <field name="is_normal">False</field>
+            <field name="is_critical">True</field>
+            <field name="notes_template">Resultado REACTIVO para HIV. Se requiere prueba confirmatoria (Western Blot o carga viral). Referir urgentemente a infectología. Mantener confidencialidad según protocolos.</field>
+        </record>
+        
+        <record id="selection_hiv_indeterminate" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_hiv"/>
+            <field name="value">Indeterminado</field>
+            <field name="sequence">30</field>
+            <field name="is_normal">False</field>
+            <field name="is_critical">True</field>
+            <field name="notes_template">Resultado indeterminado. Repetir prueba inmediatamente. Si persiste, realizar prueba confirmatoria. Posible seroconversión reciente.</field>
+        </record>
+        
+        <!-- Valores para Hepatitis B -->
+        <record id="selection_hbsag_non_reactive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_hbsag"/>
+            <field name="value">No Reactivo</field>
+            <field name="sequence">10</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_hbsag_reactive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_hbsag"/>
+            <field name="value">Reactivo</field>
+            <field name="sequence">20</field>
+            <field name="is_normal">False</field>
+            <field name="is_critical">True</field>
+            <field name="notes_template">HBsAg REACTIVO. Infección activa por Hepatitis B. Realizar panel completo de hepatitis. Notificar a epidemiología. Evaluar contactos.</field>
+        </record>
+        
+        <!-- Valores para VDRL -->
+        <record id="selection_vdrl_non_reactive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_vdrl"/>
+            <field name="value">No Reactivo</field>
+            <field name="sequence">10</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_vdrl_reactive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_vdrl"/>
+            <field name="value">Reactivo</field>
+            <field name="sequence">20</field>
+            <field name="is_normal">False</field>
+            <field name="is_critical">True</field>
+            <field name="notes_template">VDRL REACTIVO. Confirmar con prueba treponémica (FTA-ABS o TPHA). Evaluar títulos. Notificar a epidemiología si se confirma sífilis.</field>
+        </record>
+        
+        <record id="selection_vdrl_weakly_reactive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_vdrl"/>
+            <field name="value">Débilmente Reactivo</field>
+            <field name="sequence">30</field>
+            <field name="is_normal">False</field>
+            <field name="is_critical">False</field>
+            <field name="notes_template">VDRL débilmente reactivo. Posible falso positivo o infección tratada. Confirmar con prueba treponémica.</field>
+        </record>
+        
+        <!-- Valores para Grupo sanguíneo (ninguno es crítico) -->
+        <record id="selection_blood_a" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_blood_type"/>
+            <field name="value">A</field>
+            <field name="sequence">10</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_blood_b" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_blood_type"/>
+            <field name="value">B</field>
+            <field name="sequence">20</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_blood_ab" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_blood_type"/>
+            <field name="value">AB</field>
+            <field name="sequence">30</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_blood_o" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_blood_type"/>
+            <field name="value">O</field>
+            <field name="sequence">40</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <!-- Valores para Factor Rh -->
+        <record id="selection_rh_positive" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_rh_factor"/>
+            <field name="value">Positivo</field>
+            <field name="sequence">10</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+        </record>
+        
+        <record id="selection_rh_negative" model="lims.parameter.selection.value">
+            <field name="parameter_id" ref="param_rh_factor"/>
+            <field name="value">Negativo</field>
+            <field name="sequence">20</field>
+            <field name="is_normal">True</field>
+            <field name="is_critical">False</field>
+            <field name="notes_template">Factor Rh negativo. En embarazadas, evaluar necesidad de inmunoglobulina anti-D según protocolo.</field>
+        </record>
+    </data>
+</odoo>
